@@ -272,6 +272,7 @@
 
   <section id="s-videos" data-tab="content" style="order:11">
     <h2>Top videos</h2>
+    <div class="kpis" id="vkpis" aria-label="Videos this week at a glance" style="margin-bottom:16px"></div>
     <p class="sub" id="vid-note"></p>
     <div class="controls" id="vidplat" role="group" aria-label="Filter videos by platform">
       <button type="button" data-plat="" aria-pressed="true">All</button>
@@ -580,7 +581,7 @@
     return el("span", { class: "delta " + cls }, (cls === "up" ? "▲ " : cls === "down" ? "▼ " : "") + txt + " vs prior 7 days");
   }
   function kpi(k, v, delta, sp, d) {
-    return el("div", { class: "kpi" }, el("span", { class: "k" }, k), el("span", { class: "v" }, v), delta, d ? el("span", { class: "d" }, d) : null, sp);
+    return el("div", { class: "kpi" }, el("span", { class: "k" }, k), el("span", { class: "v" }, v), delta, d ? el("span", { class: "d", title: d }, d) : null, sp);
   }
   const rounded = (a) => (a.series || []).length > 1 && a.series.every(([, v]) => v % 1000 === 0);
   const growthAccts = (d) => d.accounts.filter((a) => a.tracked && !rounded(a));
@@ -606,7 +607,27 @@
       kpi("Engagement rate", (r7 * 100).toFixed(1) + "%", deltaEl(r7, rp, true), spark2(s14.map((x) => x.views ? x.eng / x.views * 100 : 0))),
       kpi("Posts published, 7 days", fmt.format(p7), deltaEl(p7, pp), spark2(s14.map((x) => x.published))),
       kpi("Followers", fmt.format(fol), el("span", { class: "delta " + (fch > 0 ? "up" : fch < 0 ? "down" : "flat") }, `${fch > 0 ? "▲ +" : fch < 0 ? "▼ " : ""}${fmt.format(fch)} in 7 days`), spark2(fdiff), d.accounts.some((a) => a.tracked && rounded(a)) ? "growth leaves out Kevin's LinkedIn (it only shows rounded thousands)" : "new followers per day, all tracked accounts"));
-    renderScore(d, T); renderStand(d);
+    renderScore(d, T); renderStand(d); renderVideoKpis(d);
+  }
+
+  function renderVideoKpis(d) {   // same delta tiles as the top row, videos and shorts only (v_ fields in data.daily)
+    const m = {};
+    for (const r of d.daily || []) { const o = m[r.date] || (m[r.date] = { views: 0, eng: 0, pub: 0 }); o.views += r.v_views || 0; o.eng += r.v_eng || 0; o.pub += r.v_published || 0; }
+    const T = Object.keys(m).sort().map((k) => m[k]), last = T.slice(-7), prev = T.slice(-14, -7), full = prev.length === 7;
+    const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
+    const v7 = sum(last, "views"), vp = full ? sum(prev, "views") : null, e7 = sum(last, "eng"), ep = full ? sum(prev, "eng") : null;
+    const p7 = sum(last, "pub"), pp = full ? sum(prev, "pub") : null, r7 = v7 ? e7 / v7 : 0, rp = vp ? ep / vp : null;
+    const now = Date.now(), isVid = (p) => (p.kind === "video" || p.kind === "short") && p.posted_at && p.posted_at >= "2026";
+    const inWin = (p, a, b) => { const t = Date.parse(p.posted_at); return t >= now - a * 864e5 && t < now - b * 864e5; };
+    const avgV = (a) => { const xs = a.filter((p) => n(p.views) != null); return xs.length ? xs.reduce((s, p) => s + n(p.views), 0) / xs.length : null; };
+    const a7 = avgV(d.posts.filter((p) => isVid(p) && inWin(p, 7, 0))), aP = avgV(d.posts.filter((p) => isVid(p) && inWin(p, 14, 7)));
+    const s14 = T.slice(-14);
+    document.getElementById("vkpis").replaceChildren(
+      kpi("Video views gained, 7 days", compact.format(v7), deltaEl(v7, vp), spark2(s14.map((x) => x.views))),
+      kpi("Video engagements, 7 days", fmt.format(e7), deltaEl(e7, ep), spark2(s14.map((x) => x.eng)), "likes, comments and shares"),
+      kpi("Video engagement rate", (r7 * 100).toFixed(1) + "%", deltaEl(r7, rp, true), spark2(s14.map((x) => x.views ? x.eng / x.views * 100 : 0))),
+      kpi("Videos published, 7 days", fmt.format(p7), deltaEl(p7, pp), spark2(s14.map((x) => x.pub))),
+      kpi("Views per new video", a7 == null ? "–" : fmt.format(Math.round(a7)), deltaEl(a7 || 0, aP), null, "this week's videos so far vs last week's (LinkedIn has no views)"));
   }
 
   let dayN = 30;
