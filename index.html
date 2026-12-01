@@ -86,6 +86,46 @@
   .note { color: var(--muted); font-size: 13px; margin: -4px 0 12px; line-height: 1.5; max-width: 80ch; }
   select { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 13px; }
 
+  /* 2026-12-01 UX pass: KPI tiles, sticky tabs (4 groups instead of one 16-section scroll), collapsible notes */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; min-width: 0; text-decoration: none; color: inherit; }
+  a.kpi:hover { border-color: #4A4550; }
+  .kpi .k { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .kpi .v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .kpi .d { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabs { position: sticky; top: 0; z-index: 10; margin: -12px calc(-1 * max(16px, env(safe-area-inset-left))) -18px; padding: 10px max(16px, env(safe-area-inset-left)) 8px; background: rgba(14,13,16,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+  .tabrow { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .tabrow::-webkit-scrollbar { display: none; }
+  .tabrow a { text-decoration: none; color: var(--muted); padding: 8px 14px; border-radius: 8px; font-weight: 500; white-space: nowrap; font-size: 14px; }
+  .tabrow a:hover { color: var(--fg); background: var(--panel); }
+  .tabrow a[aria-selected="true"] { color: var(--fg); background: var(--panel); box-shadow: inset 0 -2px 0 var(--red); }
+  .tabrow a:focus-visible, .jumps a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .jumps { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .jumps::-webkit-scrollbar { display: none; }
+  .jumps:empty { display: none; }
+  .jumps a { font-size: 12.5px; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .jumps a:hover { color: var(--fg); border-color: #4A4550; }
+  body[data-tab] section[data-tab] { display: none; }
+  body[data-tab="overview"] section[data-tab="overview"], body[data-tab="content"] section[data-tab="content"],
+  body[data-tab="working"] section[data-tab="working"], body[data-tab="growth"] section[data-tab="growth"] { display: block; }
+  section[hidden] { display: none !important; }
+  section { scroll-margin-top: 110px; }
+  footer { order: 99; }
+  .kpis, .tabs, header { order: 0; }
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  .wrap > * { min-width: 0; }
+  html, body { overflow-x: hidden; }
+  details.about { margin: -4px 0 12px; }
+  details.about summary { cursor: pointer; color: var(--muted); font-size: 12.5px; width: fit-content; list-style: none; }
+  details.about summary::before { content: "+ "; color: var(--red); }
+  details.about[open] summary::before { content: "− "; }
+  details.about summary::-webkit-details-marker { display: none; }
+  details.about .note { margin: 8px 0 0; }
+  button.more { margin-top: 10px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+  button.more:hover { border-color: var(--red); }
+  button.more:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  @media (max-width: 640px) { .kpi .v { font-size: 22px; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } td.post { min-width: 200px; } }
+  .empty-tab { color: var(--muted); font-size: 14px; }
 </style>
 </head>
 <body>
@@ -96,15 +136,27 @@
     <p class="lede" id="lede">Loading…</p>
   </header>
 
+  <div class="kpis" id="kpis" aria-label="This week at a glance"></div>
 
-  <section id="s-brief" hidden>
+  <nav class="tabs" id="tabs" aria-label="Dashboard sections">
+    <div class="tabrow" role="tablist">
+      <a role="tab" href="#overview" data-tab="overview">Overview</a>
+      <a role="tab" href="#content" data-tab="content">Videos &amp; posts</a>
+      <a role="tab" href="#working" data-tab="working">What's working</a>
+      <a role="tab" href="#growth" data-tab="growth">Growth &amp; niche</a>
+    </div>
+    <div class="jumps" id="jumps" aria-label="On this tab"></div>
+  </nav>
+
+
+  <section id="s-brief" data-tab="overview" style="order:1" hidden>
     <h2 id="brief-h">This week's briefing</h2>
     <div class="brief" id="brief"></div>
   </section>
 
-  <section id="s-working" hidden>
+  <section id="s-working" data-tab="working" style="order:21" hidden>
     <h2>What's working</h2>
-    <p class="note">Lift = a post's reach divided by its own account's normal (median of nearby posts), so 1.0× is an ordinary post for that account and 2.0× is double. Hit rate = share of posts at 1.5× or better. Faded rows have fewer than 4 posts: a hint, not a finding. Personal YouTube and replies are left out.</p>
+    <details class="about"><summary>How to read this</summary><p class="note">Lift = a post's reach divided by its own account's normal (median of nearby posts), so 1.0× is an ordinary post for that account and 2.0× is double. Hit rate = share of posts at 1.5× or better. Faded rows have fewer than 4 posts: a hint, not a finding. Personal YouTube and replies are left out.</p></details>
     <div class="controls" id="dimbtns" role="group" aria-label="Break results down by"></div>
     <div class="controls" id="winbtns" role="group" aria-label="Time window">
       <button type="button" data-win="dimensions" aria-pressed="true">Last 120 days</button>
@@ -113,22 +165,22 @@
     <div class="tablebox"><table id="t-dim"><thead><tr><th id="dimname">Topic</th><th class="n">Posts</th><th class="n">Median lift</th><th></th><th class="n">Hit rate</th><th class="n">Engagement</th><th class="n" title="Link + profile clicks per 1,000 impressions, @1clawAI posts from the last 30 days only">Clicks / 1k</th><th>Best example</th></tr></thead><tbody></tbody></table></div>
   </section>
 
-  <section id="s-clicks" hidden>
+  <section id="s-clicks" data-tab="working" style="order:22" hidden>
     <h2>What drives clicks</h2>
-    <p class="note" id="clicks-note">Link clicks and profile clicks are the closest we get to "this post sent people to us". X only shares them for @1clawAI posts from the last 30 days. Ranked by total clicks.</p>
+    <details class="about"><summary>How to read this</summary><p class="note" id="clicks-note">Link clicks and profile clicks are the closest we get to "this post sent people to us". X only shares them for @1clawAI posts from the last 30 days. Ranked by total clicks.</p></details>
     <div class="tablebox"><table id="t-clicks"><thead><tr><th>Post</th><th class="n">Impressions</th><th class="n">Link clicks</th><th class="n">Profile clicks</th><th class="n">Per 1k</th><th class="n">Lift</th></tr></thead><tbody></tbody></table></div>
   </section>
 
-  <section id="s-aud" hidden>
+  <section id="s-aud" data-tab="working" style="order:23" hidden>
     <h2>Who engages</h2>
-    <p class="note" id="aud-note">The people who replied to or reposted our X posts, sorted into groups from their profile and what they wrote. X doesn't show who liked a post, so likes aren't counted. Right audience = builders, security people and founders.</p>
+    <details class="about"><summary>How to read this</summary><p class="note" id="aud-note">The people who replied to or reposted our X posts, sorted into groups from their profile and what they wrote. X doesn't show who liked a post, so likes aren't counted. Right audience = builders, security people and founders.</p></details>
     <div class="cards" id="aud-cards"></div>
     <div class="tablebox"><table id="t-aud"><thead><tr><th>Post</th><th class="n">People</th><th class="n">Right audience</th><th>Who</th></tr></thead><tbody></tbody></table></div>
   </section>
 
-  <section id="s-peers" hidden>
+  <section id="s-peers" data-tab="growth" style="order:32" hidden>
     <h2>Our niche</h2>
-    <p class="note" id="peers-note">Comparable accounts on X, scored the same way as ours (each post against that account's own normal). If the whole niche had a slow week, a slow week for us isn't about our posts.</p>
+    <details class="about"><summary>How to read this</summary><p class="note" id="peers-note">Comparable accounts on X, scored the same way as ours (each post against that account's own normal). If the whole niche had a slow week, a slow week for us isn't about our posts.</p></details>
     <div class="tablebox"><table id="t-pulse"><thead><tr><th>Week</th><th class="n">Niche typical post</th><th class="n">Our typical post</th></tr></thead><tbody></tbody></table></div>
     <h3 class="sub3">Topics: niche vs us (last 45 days)</h3>
     <div class="tablebox"><table id="t-ptopics"><thead><tr><th>Topic</th><th class="n">Niche posts</th><th class="n">Niche lift</th><th class="n">Our lift</th></tr></thead><tbody></tbody></table></div>
@@ -136,45 +188,67 @@
     <div class="tablebox"><table id="t-ptop"><thead><tr><th>Post</th><th class="n">Lift</th><th class="n">Views</th></tr></thead><tbody></tbody></table></div>
   </section>
 
-  <section id="s-next" hidden>
+  <section id="s-next" data-tab="content" style="order:13" hidden>
     <h2>Up next on @1clawAI</h2>
-    <p class="note" id="next-note">Every queued post gets a predicted lift from how posts like it have done for us (topic, opening, length, hashtags, tags, link). Drafts under 0.85× get one rewrite, and the rewrite is kept only if it scores clearly higher and passes the writing check. Posts marked "repost" are proven winners from another platform.</p>
+    <details class="about"><summary>How to read this</summary><p class="note" id="next-note">Every queued post gets a predicted lift from how posts like it have done for us (topic, opening, length, hashtags, tags, link). Drafts under 0.85× get one rewrite, and the rewrite is kept only if it scores clearly higher and passes the writing check. Posts marked "repost" are proven winners from another platform.</p></details>
     <div class="tablebox"><table id="t-next"><thead><tr><th>#</th><th>Post</th><th class="n">Predicted</th><th>Why</th></tr></thead><tbody></tbody></table></div>
   </section>
 
-  <section id="s-exp" hidden>
+  <section id="s-exp" data-tab="working" style="order:26" hidden>
     <h2>Experiments</h2>
-    <p class="note">Each "test next" from the weekly briefing becomes a tracked test. Posts after the start date that did the thing are compared with the ones that didn't, on lift. A test ends after at least 6 posts on each side and 10 days, or after 28 days. A result of 1.2× or better counts as worked, and a test that worked with a wording change gets added to the rules the content generators follow.</p>
+    <details class="about"><summary>How to read this</summary><p class="note">Each "test next" from the weekly briefing becomes a tracked test. Posts after the start date that did the thing are compared with the ones that didn't, on lift. A test ends after at least 6 posts on each side and 10 days, or after 28 days. A result of 1.2× or better counts as worked, and a test that worked with a wording change gets added to the rules the content generators follow.</p></details>
     <div class="tablebox"><table id="t-exp"><thead><tr><th>Test</th><th>Started</th><th>Status</th><th class="n">Tried</th><th class="n">Others</th><th class="n">Result</th></tr></thead><tbody></tbody></table></div>
   </section>
 
-  <section id="s-trend" hidden>
+  <section id="s-trend" data-tab="working" style="order:24" hidden>
     <h2>Typical post, week by week</h2>
-    <p class="note">Median lift of the posts published each week. Above the line means that week's posts beat their accounts' normal. The newest two weeks are left out while their posts are still collecting views.</p>
+    <details class="about"><summary>How to read this</summary><p class="note">Median lift of the posts published each week. Above the line means that week's posts beat their accounts' normal. The newest two weeks are left out while their posts are still collecting views.</p></details>
     <div class="chart" id="trend"><div class="tip" id="tip"></div></div>
   </section>
 
-  <section id="s-clusters" hidden>
+  <section id="s-clusters" data-tab="working" style="order:25" hidden>
     <h2>Same message, different platforms</h2>
-    <p class="note">The same post run on more than one account. Compare lift, not raw views: each account has a different normal.</p>
+    <details class="about"><summary>How to read this</summary><p class="note">The same post run on more than one account. Compare lift, not raw views: each account has a different normal.</p></details>
     <div class="clusters" id="clusters"></div>
   </section>
 
-  <section id="s-growth" hidden>
+  <section id="s-growth" data-tab="growth" style="order:31" hidden>
     <h2>Follower gains vs what we posted</h2>
     <div class="controls"><select id="growsel" aria-label="Account"></select></div>
     <div class="tablebox"><table id="t-grow"><thead><tr><th>Day</th><th class="n">Followers</th><th class="n">Change</th><th class="n">Posts</th><th>Top post that day</th></tr></thead><tbody></tbody></table></div>
   </section>
 
-  <section id="s-1claw"><h2>1Claw accounts</h2><div class="cards" id="cards-1claw"></div></section>
-  <section id="s-personal"><h2>Personal accounts</h2><div class="cards" id="cards-personal"></div></section>
+  <section id="s-1claw" data-tab="overview" style="order:2"><h2>1Claw accounts</h2><div class="cards" id="cards-1claw"></div></section>
+  <section id="s-personal" data-tab="overview" style="order:3"><h2>Personal accounts</h2><div class="cards" id="cards-personal"></div></section>
 
-  <section id="s-gaining">
+  <section id="s-gaining" data-tab="overview" style="order:4">
     <h2>Gaining since yesterday</h2>
     <div class="tablebox"><table id="t-gain"><thead><tr><th>Post</th><th class="n">New views</th><th class="n">Total views</th><th class="n">Likes</th></tr></thead><tbody></tbody></table></div>
   </section>
 
-  <section id="s-posts">
+  <section id="s-videos" data-tab="content" style="order:11">
+    <h2>Top videos</h2>
+    <p class="sub" id="vid-note"></p>
+    <div class="controls" id="vidplat" role="group" aria-label="Filter videos by platform">
+      <button type="button" data-plat="" aria-pressed="true">All</button>
+      <button type="button" data-plat="youtube" aria-pressed="false">YouTube</button>
+      <button type="button" data-plat="tiktok" aria-pressed="false">TikTok</button>
+      <button type="button" data-plat="linkedin" aria-pressed="false">LinkedIn</button>
+    </div>
+    <div class="tablebox"><table id="t-vid"><thead><tr>
+      <th>Video</th>
+      <th class="n" data-vsort="posted_at" tabindex="0">Posted</th>
+      <th class="n active" data-vsort="views" tabindex="0">Views</th>
+      <th class="n" data-vsort="likes" tabindex="0">Likes</th>
+      <th class="n" data-vsort="comments" tabindex="0">Comments</th>
+      <th class="n" data-vsort="shares" tabindex="0">Shares</th>
+      <th class="n" data-vsort="eng" tabindex="0">Engagement</th>
+      <th class="n" data-vsort="lift" tabindex="0" title="Reach vs that account's normal. Compares fairly across platforms.">Lift</th>
+    </tr></thead><tbody></tbody></table></div>
+    <button type="button" class="more" id="vid-more" hidden></button>
+  </section>
+
+  <section id="s-posts" data-tab="content" style="order:12">
     <h2>Posts</h2>
     <div class="controls" id="filters" role="group" aria-label="Filter posts by time">
       <button type="button" data-days="7" aria-pressed="true">Last 7 days</button>
@@ -193,9 +267,10 @@
       <th class="n">Day 1 / 3 / 7</th>
       <th class="n" data-sort="clicks" tabindex="0" title="Link / profile clicks (@1clawAI, last 30 days)">Clicks</th>
     </tr></thead><tbody></tbody></table></div>
+    <button type="button" class="more" id="posts-more" hidden></button>
   </section>
 
-  <section id="s-yt" hidden>
+  <section id="s-yt" data-tab="content" style="order:14" hidden>
     <h2>Personal YouTube (kept out of the 1Claw trends)</h2>
     <div class="tablebox"><table id="t-yt"><thead><tr><th>Video</th><th class="n">Views</th><th class="n">Likes</th></tr></thead><tbody></tbody></table></div>
   </section>
@@ -285,7 +360,7 @@
       return (n(bv) ?? -1) - (n(av) ?? -1);
     });
     const tb = document.querySelector("#t-posts tbody");
-    tb.replaceChildren(...(rows.length ? rows.slice(0, 150).map((p) => el("tr", null,
+    tb.replaceChildren(...(rows.length ? rows.slice(0, postsAll ? 150 : 15).map((p) => el("tr", null,
       postCell(p),
       el("td", { class: "n" }, p.posted_at ? p.posted_at.slice(0, 10) : "–"),
       el("td", { class: "n" }, show(p.views)),
@@ -297,6 +372,7 @@
       el("td", { class: "n sub" }, ["d1", "d3", "d7"].map((k) => p.vel[k] == null ? "–" : compact.format(p.vel[k])).join(" / ")),
       el("td", { class: "n sub" }, p.pc == null ? "–" : `${p.lc == null ? "–" : p.lc} / ${p.pc}`))) :
       [el("tr", null, el("td", { colspan: "10", class: "sub" }, "No tracked posts in this window."))]));
+    moreBtn("posts-more", Math.min(rows.length, 150), 15, postsAll, () => { postsAll = !postsAll; renderPosts(); });
   }
 
   function render(d) {
@@ -307,13 +383,8 @@
     const weekViews = week.reduce((s, p) => s + (n(p.views) || 0), 0);
     const top = week.slice().sort((a, b) => (n(b.views) || 0) - (n(a.views) || 0))[0];
     const lede = document.getElementById("lede");
-    lede.replaceChildren(
-      el("b", null, fmt.format(total)), ` followers across ${tracked.length} tracked accounts. `,
-      el("b", null, fmt.format(week.length)), " posts in the last 7 days drew ",
-      el("b", null, compact.format(weekViews)), " views",
-      top ? "; the top one was " : ".",
-      top ? el("a", { href: top.url, target: "_blank", rel: "noopener" }, `${PLAT[top.platform]} ${top.handle} (${compact.format(n(top.views) || 0)})`) : null,
-      top ? "." : null);
+    lede.replaceChildren("Every 1Claw and personal account, snapshotted daily. Updated ",
+      el("b", null, new Date(d.generated_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })), ".");
 
     for (const g of ["1claw", "personal"]) {
       document.getElementById("cards-" + g).replaceChildren(...d.accounts.filter((a) => a.group === g).map(card));
@@ -326,6 +397,9 @@
       [el("tr", null, el("td", { colspan: "4", class: "sub" }, "Needs two daily snapshots. Check back tomorrow."))]));
 
     renderPosts();
+    renderVideos();
+    renderKpis(d);
+    showTab(document.body.dataset.tab || curTab());
     const when = new Date(d.generated_at);
     document.getElementById("foot").textContent =
       `Updated ${when.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}. Snapshots taken daily since ${d.first_date}. ` +
@@ -349,6 +423,102 @@
     th.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
   });
 
+
+
+  // Top videos (Kevin 2026-12-01): every 2026 video/short on YouTube, TikTok and LinkedIn.
+  // Old personal YouTube uploads (no 2026 date) stay out. LinkedIn reports no views, so it ranks by likes + comments.
+  let vidPlat = "", vidSort = "views", vidAll = false, postsAll = false;
+  function renderVideos() {
+    if (!DATA) return;
+    const LB = (INS && INS.lift_by_url) || {};
+    let vs = DATA.posts.filter((p) => (p.kind === "video" || p.kind === "short") && p.posted_at && p.posted_at >= "2026-01-01")
+      .map((p) => ({ ...p, lift: (LB[p.url] || {}).lift ?? null,
+        eng: n(p.views) ? ((n(p.likes) || 0) + (n(p.comments) || 0) + (n(p.shares) || 0)) / n(p.views) : null,
+        li: (n(p.likes) || 0) + 3 * (n(p.comments) || 0) }));
+    const avg = (pl, k) => { const a = vs.filter((p) => pl(p) && n(p[k]) != null); return a.length ? Math.round(a.reduce((s, p) => s + n(p[k]), 0) / a.length) : null; };
+    const yt = avg((p) => p.platform === "youtube" && p.kind === "short", "views"), tt = avg((p) => p.platform === "tiktok", "views"), ll = avg((p) => p.platform === "linkedin", "likes");
+    document.getElementById("vid-note").textContent = `${vs.length} videos since Jan 1. Average views: YouTube Shorts ${yt == null ? "–" : fmt.format(yt)}, TikTok ${tt == null ? "–" : fmt.format(tt)}. LinkedIn shows no views, only likes (average ${ll == null ? "–" : ll}), so in the LinkedIn view it ranks by likes plus comments.`;
+    if (vidPlat) vs = vs.filter((p) => p.platform === vidPlat);
+    vs.sort((a, b) => {
+      if (vidSort === "posted_at") return String(b.posted_at).localeCompare(String(a.posted_at));
+      if (vidSort === "views" && vidPlat === "linkedin") return b.li - a.li;
+      return (n(b[vidSort]) ?? -1) - (n(a[vidSort]) ?? -1);
+    });
+    document.querySelector("#t-vid tbody").replaceChildren(...(vs.length ? vs.slice(0, vidAll ? 60 : 10).map((p) => el("tr", null,
+      postCell(p),
+      el("td", { class: "n" }, p.posted_at.slice(0, 10)),
+      el("td", { class: "n" }, show(p.views)),
+      el("td", { class: "n" }, show(p.likes)),
+      el("td", { class: "n" }, show(p.comments)),
+      el("td", { class: "n" }, show(p.shares)),
+      el("td", { class: "n" }, p.eng === null ? "–" : (p.eng * 100).toFixed(1) + "%"),
+      el("td", { class: "n" }, liftTxt(p.lift)))) :
+      [el("tr", null, el("td", { colspan: "8", class: "sub" }, "No videos tracked yet."))]));
+    moreBtn("vid-more", vs.length, 10, vidAll, () => { vidAll = !vidAll; renderVideos(); });
+  }
+  function moreBtn(id, total, shown, open, fn) {
+    const b = document.getElementById(id); if (!b) return;
+    b.hidden = total <= shown; b.textContent = open ? "Show fewer" : `Show all ${total}`; b.onclick = fn;
+  }
+  document.getElementById("vidplat").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-plat]"); if (!b) return;
+    vidPlat = b.dataset.plat;
+    document.querySelectorAll("#vidplat button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderVideos();
+  });
+  document.querySelectorAll("th[data-vsort]").forEach((th) => {
+    const go = () => { vidSort = th.dataset.vsort; document.querySelectorAll("th[data-vsort]").forEach((x) => x.classList.toggle("active", x === th)); renderVideos(); };
+    th.addEventListener("click", go);
+    th.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+
+
+  // ---- tabs + jump chips + KPI tiles (2026-12-01 UX pass) ----
+  const TAB_NAMES = ["overview", "content", "working", "growth"];
+  function curTab() { const h = location.hash.slice(1); if (TAB_NAMES.includes(h)) return h;
+    const s = h && document.getElementById(h); return (s && s.dataset.tab) || (function () { try { return localStorage.getItem("st-tab"); } catch (e) { return null; } })() || "overview"; }
+  function showTab(t, scroll) {
+    if (!TAB_NAMES.includes(t)) t = "overview";
+    document.body.dataset.tab = t;
+    document.querySelectorAll("#tabs [data-tab]").forEach((a) => a.setAttribute("aria-selected", String(a.dataset.tab === t)));
+    const secs = [...document.querySelectorAll(`section[data-tab="${t}"]`)].filter((s) => !s.hidden).sort((a, b) => (parseInt(a.style.order) || 0) - (parseInt(b.style.order) || 0));
+    document.getElementById("jumps").replaceChildren(...(secs.length > 1 ? secs.map((s) => el("a", { href: "#" + s.id }, (s.querySelector("h2") || {}).textContent || s.id)) : []));
+    try { localStorage.setItem("st-tab", t); } catch (e) {}
+    if (scroll) window.scrollTo({ top: document.getElementById("kpis").offsetTop - 8, behavior: "smooth" });
+  }
+  document.getElementById("tabs").addEventListener("click", (e) => {
+    const a = e.target.closest("a"); if (!a) return;
+    e.preventDefault();
+    if (a.dataset.tab) { history.replaceState(null, "", "#" + a.dataset.tab); showTab(a.dataset.tab, true); }
+    else { const s = document.querySelector(a.getAttribute("href")); if (s) { history.replaceState(null, "", a.getAttribute("href")); s.scrollIntoView({ behavior: "smooth" }); } }
+  });
+  window.addEventListener("hashchange", () => showTab(curTab()));
+  // sections unhide as their data arrives: refresh the jump chips when that happens
+  new MutationObserver(() => showTab(document.body.dataset.tab || curTab())).observe(document.querySelector(".wrap"), { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  showTab(curTab());
+  { const h = location.hash.slice(1), s = h && !TAB_NAMES.includes(h) && document.getElementById(h); if (s) setTimeout(() => s.scrollIntoView(), 400); }
+
+  function kpi(k, v, d, href) {
+    const kids = [el("span", { class: "k" }, k), el("span", { class: "v" }, v), el("span", { class: "d", title: d || "" }, d || "")];
+    return href ? el("a", { class: "kpi", href, target: "_blank", rel: "noopener" }, ...kids) : el("div", { class: "kpi" }, ...kids);
+  }
+  function renderKpis(d) {
+    const tracked = d.accounts.filter((a) => a.tracked);
+    const total = tracked.reduce((s, a) => s + (n(a.followers) || 0), 0);
+    const wk = d.posts.filter((p) => p.platform !== "youtube" || p.kind === "short").filter((p) => p.posted_at && Date.parse(p.posted_at) >= Date.now() - 7 * 864e5);
+    const views = wk.reduce((s, p) => s + (n(p.views) || 0), 0);
+    const best = wk.slice().sort((a, b) => (n(b.views) || 0) - (n(a.views) || 0))[0];
+    const vids = d.posts.filter((p) => (p.kind === "video" || p.kind === "short") && p.posted_at && Date.parse(p.posted_at) >= Date.now() - 30 * 864e5);
+    const bv = vids.slice().sort((a, b) => (n(b.views) || 0) - (n(a.views) || 0))[0];
+    const tiles = [
+      kpi("Followers", fmt.format(total), `across ${tracked.length} tracked accounts`),
+      kpi("Posts, last 7 days", fmt.format(wk.length), "videos and posts, all platforms"),
+      kpi("Views, last 7 days", compact.format(views), "as each platform reports them"),
+    ];
+    if (best) tiles.push(kpi("Top post this week", compact.format(n(best.views) || 0) + " views", `${PLAT[best.platform] || best.platform}: ${best.text || ""}`, best.url));
+    if (bv) tiles.push(kpi("Top video, 30 days", compact.format(n(bv.views) || 0) + " views", `${PLAT[bv.platform] || bv.platform}: ${bv.text || ""}`, bv.url));
+    document.getElementById("kpis").replaceChildren(...tiles);
+  }
 
   function link(url, text) { return el("a", { href: url, target: "_blank", rel: "noopener" }, text); }
 
@@ -512,7 +682,7 @@
     document.getElementById("s-working").hidden = false;
     document.getElementById("dimbtns").replaceChildren(...DIMS.map((d) => el("button", { type: "button", "data-dim": d, "aria-pressed": String(d === dim) }, DIMLABEL[d] || cap(d))));
     renderDim(); renderTrend(ins.weekly_lift); renderClusters(ins.clusters); renderGrowth(ins.growth); renderYT(ins.personal_youtube); renderClicks(ins.clicks); renderExps(ins.experiments); renderAud(ins.audience); renderPeers(ins.peers);
-    if (DATA) renderPosts();
+    if (DATA) { renderPosts(); renderVideos(); }
   }
   document.getElementById("dimbtns").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-dim]"); if (!b) return; dim = b.dataset.dim;
