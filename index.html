@@ -377,6 +377,13 @@
         el("div", { class: "num" }, "Not tracked yet"),
         el("div", { class: "sub" }, a.note || ""));
     }
+    if (rounded(a)) {   // LinkedIn only shows this profile's followers in rounded thousands (4K, 5K): no real growth to chart
+      return el("a", { class: "card", href: a.url, target: "_blank", rel: "noopener" },
+        el("div", { class: "who" }, el("span", null, a.handle), el("span", { class: "plat" }, PLAT[a.platform] || a.platform)),
+        el("div", { class: "num" }, compact.format(n(a.followers) || 0) + "+"),
+        el("div", { class: "sub" }, "followers"),
+        el("div", { class: "sub" }, "LinkedIn only shows this in rounded thousands, so weekly growth isn't tracked"));
+    }
     return el("a", { class: "card", href: a.url, target: "_blank", rel: "noopener" },
       el("div", { class: "who" }, el("span", null, a.handle), el("span", { class: "plat" }, PLAT[a.platform] || a.platform)),
       el("div", { class: "num" }, show(a.followers)),
