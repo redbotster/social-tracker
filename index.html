@@ -125,6 +125,28 @@
   button.more:hover { border-color: var(--red); }
   button.more:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   @media (max-width: 640px) { .kpi .v { font-size: 22px; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } td.post { min-width: 200px; } }
+
+  /* 2026-12-01 metrics pass: delta tiles with sparklines, daily stacked chart, scorecard, standouts.
+     Platform colors validated (dataviz validator, dark, surface #17151A): all checks pass. */
+  :root { --c-x: #338ced; --c-tiktok: #e76624; --c-youtube: #00a888; --c-linkedin: #d28e05; }
+  .kpi .delta { font-size: 13px; font-variant-numeric: tabular-nums; }
+  .kpi .delta.flat { color: var(--muted); }
+  .kpi svg.spark { height: 28px; margin-top: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+  .chart .plot svg { width: 100%; height: 220px; display: block; }
+  .plot text { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
+  .tip .row { display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+  .tip .row b { font-weight: 500; margin-left: 12px; }
+  .stand { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .sc { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; text-decoration: none; color: inherit; min-width: 0; }
+  a.sc:hover { border-color: #4A4550; }
+  .sc .k { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .sc .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sc .t { font-size: 14px; line-height: 1.4; max-height: 2.8em; overflow: hidden; }
+  .sc .m { font-size: 12.5px; color: var(--muted); }
+  td .plat-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
   .empty-tab { color: var(--muted); font-size: 14px; }
 </style>
 </head>
@@ -149,9 +171,31 @@
   </nav>
 
 
-  <section id="s-brief" data-tab="overview" style="order:1" hidden>
+  <section id="s-brief" data-tab="working" style="order:19" hidden>
     <h2 id="brief-h">This week's briefing</h2>
     <div class="brief" id="brief"></div>
+  </section>
+
+  <section id="s-daily" data-tab="overview" style="order:1">
+    <h2>Views gained per day, by platform</h2>
+    <div class="controls" id="dayrange" role="group" aria-label="Days shown">
+      <button type="button" data-n="7" aria-pressed="false">7 days</button>
+      <button type="button" data-n="14" aria-pressed="false">14 days</button>
+      <button type="button" data-n="30" aria-pressed="true">All</button>
+    </div>
+    <div class="chart" id="daily"><div class="legend" id="daily-legend"></div><div class="plot" id="daily-plot"></div><div class="tip" id="daily-tip"></div></div>
+    <details class="about"><summary>Show as a table</summary><div class="tablebox" style="margin-top:8px"><table id="t-daily"><thead></thead><tbody></tbody></table></div></details>
+    <details class="about"><summary>How to read this</summary><p class="note">Each bar is the views all our tracked posts picked up that day (growth since the previous daily snapshot), stacked by platform. Old personal YouTube uploads are left out. LinkedIn doesn't share view counts, so it isn't in this chart.</p></details>
+  </section>
+
+  <section id="s-score" data-tab="overview" style="order:2">
+    <h2>Platform scorecard, last 7 days</h2>
+    <div class="tablebox"><table id="t-score"><thead><tr><th>Platform</th><th class="n">Followers</th><th class="n">Posts</th><th class="n">Views gained</th><th class="n">vs prior 7 days</th><th class="n">Engagement rate</th><th>Best post this week</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="s-stand" data-tab="overview" style="order:3">
+    <h2>This week's standouts</h2>
+    <div class="stand" id="stand"></div>
   </section>
 
   <section id="s-working" data-tab="working" style="order:21" hidden>
@@ -400,6 +444,7 @@
     renderVideos();
     renderKpis(d);
     showTab(document.body.dataset.tab || curTab());
+    renderDaily();
     const when = new Date(d.generated_at);
     document.getElementById("foot").textContent =
       `Updated ${when.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}. Snapshots taken daily since ${d.first_date}. ` +
@@ -484,6 +529,7 @@
     const secs = [...document.querySelectorAll(`section[data-tab="${t}"]`)].filter((s) => !s.hidden).sort((a, b) => (parseInt(a.style.order) || 0) - (parseInt(b.style.order) || 0));
     document.getElementById("jumps").replaceChildren(...(secs.length > 1 ? secs.map((s) => el("a", { href: "#" + s.id }, (s.querySelector("h2") || {}).textContent || s.id)) : []));
     try { localStorage.setItem("st-tab", t); } catch (e) {}
+    if (t === "overview" && typeof renderDaily === "function") setTimeout(renderDaily, 0);
     if (scroll) window.scrollTo({ top: document.getElementById("kpis").offsetTop - 8, behavior: "smooth" });
   }
   document.getElementById("tabs").addEventListener("click", (e) => {
@@ -498,26 +544,157 @@
   showTab(curTab());
   { const h = location.hash.slice(1), s = h && !TAB_NAMES.includes(h) && document.getElementById(h); if (s) setTimeout(() => s.scrollIntoView(), 400); }
 
-  function kpi(k, v, d, href) {
-    const kids = [el("span", { class: "k" }, k), el("span", { class: "v" }, v), el("span", { class: "d", title: d || "" }, d || "")];
-    return href ? el("a", { class: "kpi", href, target: "_blank", rel: "noopener" }, ...kids) : el("div", { class: "kpi" }, ...kids);
+  // ---- metrics (2026-12-01 metrics pass) ----
+  const PCOL = { x: "var(--c-x)", tiktok: "var(--c-tiktok)", youtube: "var(--c-youtube)", linkedin: "var(--c-linkedin)" };
+  const PORDER = ["x", "tiktok", "youtube", "linkedin"];
+  const dayKey = (t) => new Date(t).toISOString().slice(0, 10);
+  function dailyTotals(d) {   // date -> {views, eng, published, byPlat}
+    const m = {};
+    for (const r of d.daily || []) {
+      const o = m[r.date] || (m[r.date] = { date: r.date, views: 0, eng: 0, published: 0, by: {} });
+      o.views += r.views; o.eng += r.eng; o.published += r.published; o.by[r.platform] = r.views;
+    }
+    return Object.values(m).sort((a, b) => a.date.localeCompare(b.date));
+  }
+  function spark2(vals) {
+    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "spark"); svg.setAttribute("viewBox", "0 0 200 28"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+    if (vals.length < 2) return svg;
+    const mx = Math.max(...vals, 1), pts = vals.map((v, i) => [i * 200 / (vals.length - 1), 26 - (v / mx) * 24]);
+    const pl = document.createElementNS(NS, "polyline"); pl.setAttribute("points", pts.map((q) => q.join(",")).join(" "));
+    pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "#E21D20"); pl.setAttribute("stroke-width", "2"); pl.setAttribute("vector-effect", "non-scaling-stroke");
+    svg.append(pl); return svg;
+  }
+  function deltaEl(cur, prev, isRate) {
+    if (prev == null || !isFinite(prev) || prev === 0) return el("span", { class: "delta flat" }, "no prior week yet");
+    const ch = isRate ? (cur - prev) * 100 : (cur - prev) / prev * 100;
+    const txt = isRate ? `${ch >= 0 ? "+" : ""}${ch.toFixed(1)} pts` : `${ch >= 0 ? "+" : ""}${Math.round(ch)}%`;
+    const cls = Math.abs(ch) < (isRate ? 0.1 : 1) ? "flat" : ch > 0 ? "up" : "down";
+    return el("span", { class: "delta " + cls }, (cls === "up" ? "▲ " : cls === "down" ? "▼ " : "") + txt + " vs prior 7 days");
+  }
+  function kpi(k, v, delta, sp, d) {
+    return el("div", { class: "kpi" }, el("span", { class: "k" }, k), el("span", { class: "v" }, v), delta, d ? el("span", { class: "d" }, d) : null, sp);
+  }
+  const rounded = (a) => (a.series || []).length > 1 && a.series.every(([, v]) => v % 1000 === 0);
+  const growthAccts = (d) => d.accounts.filter((a) => a.tracked && !rounded(a));
+  function followerDaily(d) {   // total followers per day across tracked accounts that have that day
+    const m = {};
+    for (const a of growthAccts(d).filter((a) => a.series)) for (const [dt, v] of a.series) m[dt] = (m[dt] || 0) + v;
+    const days = Object.keys(m).sort(); return days.map((dt) => m[dt]);
   }
   function renderKpis(d) {
-    const tracked = d.accounts.filter((a) => a.tracked);
-    const total = tracked.reduce((s, a) => s + (n(a.followers) || 0), 0);
-    const wk = d.posts.filter((p) => p.platform !== "youtube" || p.kind === "short").filter((p) => p.posted_at && Date.parse(p.posted_at) >= Date.now() - 7 * 864e5);
-    const views = wk.reduce((s, p) => s + (n(p.views) || 0), 0);
-    const best = wk.slice().sort((a, b) => (n(b.views) || 0) - (n(a.views) || 0))[0];
+    const T = dailyTotals(d), last = T.slice(-7), prev = T.slice(-14, -7);
+    const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
+    const v7 = sum(last, "views"), vp = prev.length === 7 ? sum(prev, "views") : null;
+    const e7 = sum(last, "eng"), ep = prev.length === 7 ? sum(prev, "eng") : null;
+    const p7 = sum(last, "published"), pp = prev.length === 7 ? sum(prev, "published") : null;
+    const r7 = v7 ? e7 / v7 : 0, rp = vp ? ep / vp : null;
+    const fol = d.accounts.filter((a) => a.tracked).reduce((s, a) => s + (n(a.followers) || 0), 0);
+    const fch = growthAccts(d).reduce((s, a) => s + (n(a.change_7d) || 0), 0);
+    const fs = followerDaily(d).slice(-14), fdiff = fs.slice(1).map((v, i) => Math.max(0, v - fs[i]));
+    const s14 = T.slice(-14);
+    document.getElementById("kpis").replaceChildren(
+      kpi("Views gained, 7 days", compact.format(v7), deltaEl(v7, vp), spark2(s14.map((x) => x.views))),
+      kpi("Engagements, 7 days", fmt.format(e7), deltaEl(e7, ep), spark2(s14.map((x) => x.eng)), "likes, comments and shares"),
+      kpi("Engagement rate", (r7 * 100).toFixed(1) + "%", deltaEl(r7, rp, true), spark2(s14.map((x) => x.views ? x.eng / x.views * 100 : 0))),
+      kpi("Posts published, 7 days", fmt.format(p7), deltaEl(p7, pp), spark2(s14.map((x) => x.published))),
+      kpi("Followers", fmt.format(fol), el("span", { class: "delta " + (fch > 0 ? "up" : fch < 0 ? "down" : "flat") }, `${fch > 0 ? "▲ +" : fch < 0 ? "▼ " : ""}${fmt.format(fch)} in 7 days`), spark2(fdiff), d.accounts.some((a) => a.tracked && rounded(a)) ? "growth leaves out Kevin's LinkedIn (it only shows rounded thousands)" : "new followers per day, all tracked accounts"));
+    renderScore(d, T); renderStand(d);
+  }
+
+  let dayN = 30;
+  function renderDaily() {
+    if (!DATA) return;
+    const box = document.getElementById("daily-plot"), W = box.clientWidth; if (!W) return;
+    const T = dailyTotals(DATA).slice(-dayN), plats = PORDER.filter((pl) => pl !== "linkedin" && T.some((t) => t.by[pl]));
+    document.getElementById("daily-legend").replaceChildren(...plats.map((pl) => el("span", null, el("i", { class: "sw", style: `background:${PCOL[pl]}` }), PLAT[pl])));
+    const H = 220, L = 44, R = 8, TOP = 8, B = 24, NS = "http://www.w3.org/2000/svg";
+    const mx = Math.max(...T.map((t) => t.views), 1), nice = Math.pow(10, Math.floor(Math.log10(mx))), top = Math.ceil(mx / nice) * nice;
+    const y = (v) => TOP + (H - TOP - B) * (1 - v / top), bw = (W - L - R) / T.length, gap = Math.min(8, bw * 0.3);
+    const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Daily views gained, stacked by platform");
+    const mk = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    for (let i = 0; i <= 4; i++) { const v = top * i / 4, yy = y(v);
+      svg.append(mk("line", { x1: L, x2: W - R, y1: yy, y2: yy, stroke: "#2A272E", "stroke-width": 1 }));
+      const t = mk("text", { x: L - 6, y: yy + 4, "text-anchor": "end" }); t.textContent = compact.format(v); svg.append(t); }
+    const tip = document.getElementById("daily-tip");
+    T.forEach((t, i) => {
+      const x = L + i * bw + gap / 2, w = bw - gap; let acc = 0;
+      const segs = plats.filter((pl) => t.by[pl] > 0);
+      segs.forEach((pl, k) => {
+        const v = t.by[pl], y0 = y(acc), y1 = y(acc + v); acc += v;
+        const h = Math.max(0, y0 - y1 - (k < segs.length - 1 ? 0 : 0)), isTop = k === segs.length - 1, r = Math.min(4, w / 2, h);
+        const yTop = y1 + (k > 0 ? 0 : 0), hh = Math.max(0, y0 - yTop - (k > 0 ? 2 : 0));
+        const d = isTop ? `M${x},${yTop + hh} V${yTop + r} Q${x},${yTop} ${x + r},${yTop} H${x + w - r} Q${x + w},${yTop} ${x + w},${yTop + r} V${yTop + hh} Z`
+                        : `M${x},${yTop + hh} V${yTop} H${x + w} V${yTop + hh} Z`;
+        svg.append(mk("path", { d, fill: PCOL[pl] }));
+      });
+      const every = Math.max(1, Math.ceil(T.length / Math.max(3, Math.floor((W - L) / 62))));
+      if ((T.length - 1 - i) % every === 0) {
+        const lb = mk("text", { x: x + w / 2, y: H - 6, "text-anchor": "middle" }); lb.textContent = new Date(t.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }); svg.append(lb); }
+      const hit = mk("rect", { x: L + i * bw, y: TOP, width: bw, height: H - TOP - B, fill: "transparent", tabindex: 0 });
+      const show = (ev) => {
+        tip.replaceChildren(el("div", null, el("b", null, new Date(t.date + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) + " · " + fmt.format(t.views) + " views")),
+          ...plats.filter((pl) => t.by[pl]).reverse().map((pl) => el("div", { class: "row" }, el("span", null, el("i", { class: "sw", style: `background:${PCOL[pl]};margin-right:6px` }), PLAT[pl]), el("b", null, fmt.format(t.by[pl])))),
+          el("div", { class: "row", style: "color:var(--muted)" }, el("span", null, "Posts published"), el("b", null, String(t.published))));
+        const bb = document.getElementById("daily").getBoundingClientRect(), cx = ev.clientX != null && ev.clientX ? ev.clientX - bb.left : (x / W) * bb.width;
+        tip.style.left = Math.max(8, Math.min(cx + 12, bb.width - 200)) + "px"; tip.style.top = "40px"; tip.style.opacity = 1; hit.setAttribute("fill", "rgba(255,255,255,.04)");
+      };
+      const hide = () => { tip.style.opacity = 0; hit.setAttribute("fill", "transparent"); };
+      hit.addEventListener("mousemove", show); hit.addEventListener("focus", show); hit.addEventListener("mouseleave", hide); hit.addEventListener("blur", hide);
+      svg.append(hit);
+    });
+    box.replaceChildren(svg);
+    // table view
+    document.querySelector("#t-daily thead").replaceChildren(el("tr", null, el("th", null, "Day"), ...plats.map((pl) => el("th", { class: "n" }, PLAT[pl])), el("th", { class: "n" }, "Total"), el("th", { class: "n" }, "Engagements"), el("th", { class: "n" }, "Published")));
+    document.querySelector("#t-daily tbody").replaceChildren(...T.slice().reverse().map((t) => el("tr", null, el("td", null, t.date), ...plats.map((pl) => el("td", { class: "n" }, fmt.format(t.by[pl] || 0))), el("td", { class: "n" }, fmt.format(t.views)), el("td", { class: "n" }, fmt.format(t.eng)), el("td", { class: "n" }, String(t.published)))));
+  }
+  document.getElementById("dayrange").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-n]"); if (!b) return; dayN = Number(b.dataset.n);
+    document.querySelectorAll("#dayrange button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); renderDaily();
+  });
+  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderDaily, 150); });
+
+  function renderScore(d, T) {
+    const wk = Date.now() - 7 * 864e5, cut7 = T.slice(-7), cutP = T.slice(-14, -7);
+    const rows = PORDER.map((pl) => {
+      const accts = d.accounts.filter((a) => a.tracked && a.platform === pl);
+      const fol = accts.reduce((s, a) => s + (n(a.followers) || 0), 0), fch = accts.filter((a) => !rounded(a)).reduce((s, a) => s + (n(a.change_7d) || 0), 0);
+      const daily = (d.daily || []).filter((r) => r.platform === pl), dates7 = new Set(cut7.map((t) => t.date)), datesP = new Set(cutP.map((t) => t.date));
+      const v7 = daily.filter((r) => dates7.has(r.date)).reduce((s, r) => s + r.views, 0), vP = daily.filter((r) => datesP.has(r.date)).reduce((s, r) => s + r.views, 0);
+      const e7 = daily.filter((r) => dates7.has(r.date)).reduce((s, r) => s + r.eng, 0), p7 = daily.filter((r) => dates7.has(r.date)).reduce((s, r) => s + r.published, 0);
+      const posts = d.posts.filter((p) => p.platform === pl && p.posted_at && Date.parse(p.posted_at) >= wk && !(pl === "youtube" && p.kind === "video" && p.posted_at < "2026"));
+      const best = posts.slice().sort((a, b) => pl === "linkedin" ? ((n(b.likes) || 0) + 3 * (n(b.comments) || 0)) - ((n(a.likes) || 0) + 3 * (n(a.comments) || 0)) : (n(b.views) || 0) - (n(a.views) || 0))[0];
+      return { pl, fol, fch, p7, v7, vP, e7, best, has: accts.length || posts.length };
+    }).filter((r) => r.has);
+    document.querySelector("#t-score tbody").replaceChildren(...rows.map((r) => el("tr", null,
+      el("td", null, el("span", { class: "plat-name" }, el("i", { class: "sw", style: `background:${PCOL[r.pl]}` }), PLAT[r.pl])),
+      el("td", { class: "n" }, r.fol ? fmt.format(r.fol) : "–", r.fch ? el("div", { class: "sub " + (r.fch > 0 ? "up" : "down") }, (r.fch > 0 ? "+" : "") + fmt.format(r.fch)) : null),
+      el("td", { class: "n" }, String(r.p7)),
+      el("td", { class: "n" }, r.pl === "linkedin" ? el("span", { class: "sub", title: "LinkedIn doesn't share view counts" }, "no views data") : fmt.format(r.v7)),
+      el("td", { class: "n" }, r.pl === "linkedin" || !r.vP ? "–" : (() => { const c = Math.round((r.v7 - r.vP) / r.vP * 100); return el("span", { class: c > 0 ? "up" : c < 0 ? "down" : "" }, (c > 0 ? "▲ +" : c < 0 ? "▼ " : "") + c + "%"); })()),
+      el("td", { class: "n" }, r.pl === "linkedin" ? el("span", { class: "sub" }, fmt.format(r.e7) + " reactions") : r.v7 ? (r.e7 / r.v7 * 100).toFixed(1) + "%" : "–"),
+      el("td", { class: "post" }, r.best ? el("a", { href: r.best.url, target: "_blank", rel: "noopener" }, r.best.text || "(untitled)") : el("span", { class: "sub" }, "nothing posted")))));
+  }
+
+  function renderStand(d) {
+    const wk = Date.now() - 7 * 864e5, LB = (INS && INS.lift_by_url) || {};
+    const fresh = d.posts.filter((p) => p.posted_at && Date.parse(p.posted_at) >= wk && !(p.platform === "youtube" && p.kind === "video" && p.posted_at < "2026"));
+    const by = (k) => fresh.filter((p) => n(p[k]) != null).sort((a, b) => n(b[k]) - n(a[k]))[0];
     const vids = d.posts.filter((p) => (p.kind === "video" || p.kind === "short") && p.posted_at && Date.parse(p.posted_at) >= Date.now() - 30 * 864e5);
-    const bv = vids.slice().sort((a, b) => (n(b.views) || 0) - (n(a.views) || 0))[0];
-    const tiles = [
-      kpi("Followers", fmt.format(total), `across ${tracked.length} tracked accounts`),
-      kpi("Posts, last 7 days", fmt.format(wk.length), "videos and posts, all platforms"),
-      kpi("Views, last 7 days", compact.format(views), "as each platform reports them"),
-    ];
-    if (best) tiles.push(kpi("Top post this week", compact.format(n(best.views) || 0) + " views", `${PLAT[best.platform] || best.platform}: ${best.text || ""}`, best.url));
-    if (bv) tiles.push(kpi("Top video, 30 days", compact.format(n(bv.views) || 0) + " views", `${PLAT[bv.platform] || bv.platform}: ${bv.text || ""}`, bv.url));
-    document.getElementById("kpis").replaceChildren(...tiles);
+    const topVid = vids.sort((a, b) => (n(b.views) || 0) - (n(a.views) || 0))[0];
+    const lifted = fresh.map((p) => ({ ...p, lift: (LB[p.url] || {}).lift })).filter((p) => p.lift != null).sort((a, b) => b.lift - a.lift)[0];
+    const gain = d.posts.filter((p) => n(p.views_gain) > 0).sort((a, b) => n(b.views_gain) - n(a.views_gain))[0];
+    const talk = fresh.filter((p) => n(p.comments) != null).sort((a, b) => n(b.comments) - n(a.comments))[0];
+    const card = (k, v, p, m) => p ? el("a", { class: "sc", href: p.url, target: "_blank", rel: "noopener" }, el("span", { class: "k" }, k), el("span", { class: "v" }, v),
+      el("span", { class: "t" }, p.text || "(untitled)"), el("span", { class: "m" }, el("i", { class: "sw", style: `background:${PCOL[p.platform] || "#888"};margin-right:6px;vertical-align:-1px` }), `${PLAT[p.platform] || p.platform} · ${p.handle}${m ? " · " + m : ""}`)) : null;
+    document.getElementById("stand").replaceChildren(...[
+      card("Most views", compact.format(n(by("views")?.views) || 0) + " views", by("views")),
+      card("Beat its account's normal by the most", lifted ? lifted.lift.toFixed(2) + "× lift" : "", lifted, "lift = reach vs that account's usual"),
+      card("Most comments", (n(talk?.comments) || 0) + " comments", talk && n(talk.comments) > 0 ? talk : null),
+      card("Gaining fastest today", "+" + fmt.format(n(gain?.views_gain) || 0) + " views", gain, "since yesterday"),
+      card("Top video, 30 days", compact.format(n(topVid?.views) || 0) + " views", topVid),
+    ].filter(Boolean));
   }
 
   function link(url, text) { return el("a", { href: url, target: "_blank", rel: "noopener" }, text); }
@@ -682,7 +859,7 @@
     document.getElementById("s-working").hidden = false;
     document.getElementById("dimbtns").replaceChildren(...DIMS.map((d) => el("button", { type: "button", "data-dim": d, "aria-pressed": String(d === dim) }, DIMLABEL[d] || cap(d))));
     renderDim(); renderTrend(ins.weekly_lift); renderClusters(ins.clusters); renderGrowth(ins.growth); renderYT(ins.personal_youtube); renderClicks(ins.clicks); renderExps(ins.experiments); renderAud(ins.audience); renderPeers(ins.peers);
-    if (DATA) { renderPosts(); renderVideos(); }
+    if (DATA) { renderPosts(); renderVideos(); renderStand(DATA); }
   }
   document.getElementById("dimbtns").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-dim]"); if (!b) return; dim = b.dataset.dim;
