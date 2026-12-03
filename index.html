@@ -209,6 +209,16 @@
     <div class="tablebox"><table id="t-dim"><thead><tr><th id="dimname">Topic</th><th class="n">Posts</th><th class="n">Median lift</th><th></th><th class="n">Hit rate</th><th class="n">Engagement</th><th class="n" title="Link + profile clicks per 1,000 impressions, @1clawAI posts from the last 30 days only">Clicks / 1k</th><th>Best example</th></tr></thead><tbody></tbody></table></div>
   </section>
 
+  <section id="s-report" data-tab="working" style="order:21" hidden>
+    <h2>Report link test</h2>
+    <details class="about"><summary>How to read this</summary><p class="note">Since Dec 3, every third founder post on Kevin's LinkedIn ends with a link to 1claw.co/report, and one Origami play sends it in the follow-up of one of its two versions. These tables compare posts and messages with the link against those without. Clicks are in 1claw.co's Google Analytics: Acquisition, Traffic acquisition, campaign "report", split by source (linkedin, origami) and content (one tag per post or play).</p></details>
+    <h3 class="sub" style="margin:14px 0 6px;font-weight:500">LinkedIn posts</h3>
+    <div class="tablebox"><table id="t-rep-li"><thead><tr><th></th><th class="n">Posts</th><th class="n">Avg reactions</th><th class="n">Avg comments</th></tr></thead><tbody></tbody></table></div>
+    <div class="tablebox"><table id="t-rep-posts"><thead><tr><th>Post with the link</th><th class="n">Reactions</th><th class="n">Comments</th></tr></thead><tbody></tbody></table></div>
+    <h3 class="sub" style="margin:14px 0 6px;font-weight:500">Origami follow-ups</h3>
+    <div class="tablebox"><table id="t-rep-og"><thead><tr><th>Play</th><th>Version</th><th class="n">Follow-ups sent</th><th class="n">Replies after</th><th class="n">Reply rate</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
   <section id="s-clicks" data-tab="working" style="order:22" hidden>
     <h2>What drives clicks</h2>
     <details class="about"><summary>How to read this</summary><p class="note" id="clicks-note">Link clicks and profile clicks are the closest we get to "this post sent people to us". X only shares them for @1clawAI posts from the last 30 days. Ranked by total clicks.</p></details>
@@ -451,6 +461,7 @@
     renderPosts();
     renderVideos();
     renderKpis(d);
+    renderReport(d.report);
     showTab(document.body.dataset.tab || curTab());
     renderDaily();
     const when = new Date(d.generated_at);
@@ -590,6 +601,26 @@
     for (const a of growthAccts(d).filter((a) => a.series)) for (const [dt, v] of a.series) m[dt] = (m[dt] || 0) + v;
     const days = Object.keys(m).sort(); return days.map((dt) => m[dt]);
   }
+  function renderReport(r) {
+    if (!r || !(r.placements || []).length) return;
+    document.getElementById("s-report").hidden = false;
+    const n = v => v == null ? "–" : fmt.format(v);
+    const td = (t, cls) => { const e = document.createElement("td"); if (cls) e.className = cls; e.textContent = t; return e; };
+    const fill = (id, rows) => { const tb = document.querySelector("#" + id + " tbody"); tb.innerHTML = "";
+      rows.forEach(cells => { const tr = document.createElement("tr"); cells.forEach(c => tr.appendChild(c)); tb.appendChild(tr); }); };
+    const li = r.linkedin || {};
+    fill("t-rep-li", [[td("With report link"), td(n(li.with_n), "n"), td(n(li.with_likes), "n"), td(n(li.with_comments), "n")],
+                      [td("Without (since Nov 16)"), td(n(li.without_n), "n"), td(n(li.without_likes), "n"), td(n(li.without_comments), "n")]]);
+    const ps = (li.posts || []).map(p => { const c = document.createElement("td"); const a = document.createElement("a");
+      a.href = p.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = p.date + "  " + p.text; c.appendChild(a);
+      return [c, td(n(p.likes), "n"), td(n(p.comments), "n")]; });
+    fill("t-rep-posts", ps.length ? ps : [[td("None posted yet. The next founder post gets the link."), td(""), td("")]]);
+    const og = [];
+    (r.origami || []).forEach(x => x.arms.forEach(a => og.push([td(x.where.split(",")[0]), td(a.arm), td(n(a.sent), "n"), td(n(a.replied), "n"),
+      td(a.sent ? Math.round(100 * a.replied / a.sent) + "%" : "–", "n")])));
+    fill("t-rep-og", og);
+  }
+
   function renderKpis(d) {
     const T = dailyTotals(d), last = T.slice(-7), prev = T.slice(-14, -7);
     const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
