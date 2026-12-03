@@ -211,7 +211,10 @@
 
   <section id="s-report" data-tab="working" style="order:21" hidden>
     <h2>Report link test</h2>
-    <details class="about"><summary>How to read this</summary><p class="note">Since Dec 3, every third founder post on Kevin's LinkedIn ends with a link to 1claw.co/report, and one Origami play sends it in the follow-up of one of its two versions. These tables compare posts and messages with the link against those without. Clicks are in 1claw.co's Google Analytics: Acquisition, Traffic acquisition, campaign "report", split by source (linkedin, origami) and content (one tag per post or play).</p></details>
+    <details class="about"><summary>How to read this</summary><p class="note">Since Dec 3, every third founder post on Kevin's LinkedIn ends with a link to 1claw.co/report, and one Origami play sends it in the follow-up of one of its two versions. These tables compare posts and messages with the link against those without. Every link goes through book.1claw.co/r/report, which counts the click (link preview bots are ignored) and forwards to 1claw.co/report. The same clicks also show in 1claw.co's Google Analytics under campaign "report", where the team can see what visitors did next.</p></details>
+    <div class="kpis" id="rep-kpis" style="margin:8px 0 4px"></div>
+    <h3 class="sub" style="margin:14px 0 6px;font-weight:500">Clicks by placement</h3>
+    <div class="tablebox"><table id="t-rep-clicks"><thead><tr><th>Where</th><th>Channel</th><th class="n">Clicks</th><th>First click</th><th>Last click</th></tr></thead><tbody></tbody></table></div>
     <h3 class="sub" style="margin:14px 0 6px;font-weight:500">LinkedIn posts</h3>
     <div class="tablebox"><table id="t-rep-li"><thead><tr><th></th><th class="n">Posts</th><th class="n">Avg reactions</th><th class="n">Avg comments</th></tr></thead><tbody></tbody></table></div>
     <div class="tablebox"><table id="t-rep-posts"><thead><tr><th>Post with the link</th><th class="n">Reactions</th><th class="n">Comments</th></tr></thead><tbody></tbody></table></div>
@@ -608,6 +611,14 @@
     const td = (t, cls) => { const e = document.createElement("td"); if (cls) e.className = cls; e.textContent = t; return e; };
     const fill = (id, rows) => { const tb = document.querySelector("#" + id + " tbody"); tb.innerHTML = "";
       rows.forEach(cells => { const tr = document.createElement("tr"); cells.forEach(c => tr.appendChild(c)); tb.appendChild(tr); }); };
+    const cl = r.clicks || [];
+    const tot = cl.reduce((a, c) => a + c.clicks, 0), liC = cl.filter(c => c.source === "linkedin").reduce((a, c) => a + c.clicks, 0);
+    const kp = document.getElementById("rep-kpis"); kp.innerHTML = "";
+    [["Report clicks", tot], ["From LinkedIn", liC], ["From Origami", tot - liC], ["Placements", (r.placements || []).length]].forEach(([l, v]) => {
+      const d = document.createElement("div"); d.className = "kpi"; const a = document.createElement("div"); a.className = "k"; a.textContent = l;
+      const b = document.createElement("div"); b.className = "v"; b.textContent = fmt.format(v); d.append(a, b); kp.appendChild(d); });
+    fill("t-rep-clicks", cl.length ? cl.map(c => [td(c.where || c.head || c.tag), td(c.source + " " + c.medium), td(n(c.clicks), "n"), td(c.first), td(c.last)])
+                                    : [[td("No clicks yet."), td(""), td(""), td(""), td("")]]);
     const li = r.linkedin || {};
     fill("t-rep-li", [[td("With report link"), td(n(li.with_n), "n"), td(n(li.with_likes), "n"), td(n(li.with_comments), "n")],
                       [td("Without (since Nov 16)"), td(n(li.without_n), "n"), td(n(li.without_likes), "n"), td(n(li.without_comments), "n")]]);
