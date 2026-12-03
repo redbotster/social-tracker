@@ -176,6 +176,14 @@
     <div class="brief" id="brief"></div>
   </section>
 
+  <section id="s-coach" data-tab="overview" style="order:0" hidden>
+    <h2>This morning</h2>
+    <p id="coach-head" style="font-size:16px;font-weight:600;margin:4px 0 6px"></p>
+    <p id="coach-read" class="note" style="margin:0 0 12px"></p>
+    <ol id="coach-today" style="margin:0;padding-left:20px"></ol>
+    <details class="about" style="margin-top:10px"><summary>Earlier moves, watch list and dashboard idea</summary><div id="coach-more" class="note"></div></details>
+  </section>
+
   <section id="s-daily" data-tab="overview" style="order:1">
     <h2>Views gained per day, by platform</h2>
     <div class="controls" id="dayrange" role="group" aria-label="Days shown">
@@ -632,6 +640,27 @@
     fill("t-rep-og", og);
   }
 
+  function renderCoach(c) {
+    if (!c || !c.headline) return;
+    document.getElementById("s-coach").hidden = false;
+    document.getElementById("coach-head").textContent = c.headline;
+    document.getElementById("coach-read").textContent = (c.read || "") + (c.date ? "  (Written " + c.date + ", data through " + (c.data_date || "?") + ".)" : "");
+    const ol = document.getElementById("coach-today"); ol.innerHTML = "";
+    (c.today || []).forEach(m => {
+      const li = document.createElement("li"); li.style.margin = "0 0 10px";
+      const b = document.createElement("b"); b.textContent = m.move; li.appendChild(b);
+      const tag = document.createElement("span"); tag.className = "sub"; tag.textContent = "  " + (m.metric || ""); li.appendChild(tag);
+      const w = document.createElement("div"); w.className = "note"; w.textContent = m.why || ""; li.appendChild(w);
+      const h = document.createElement("div"); h.textContent = m.how || "";
+      h.style.cssText = "white-space:pre-wrap;border-left:3px solid #E21D20;padding:6px 10px;margin-top:4px;background:rgba(255,255,255,.03)";
+      li.appendChild(h); ol.appendChild(li);
+    });
+    const more = document.getElementById("coach-more"); more.innerHTML = "";
+    const add = (t, x) => { if (!x) return; const p = document.createElement("p"); const b = document.createElement("b"); b.textContent = t + ": "; p.append(b, document.createTextNode(x)); more.appendChild(p); };
+    (c.followup || []).forEach(f => add(f.move, f.result));
+    add("Watch tomorrow", c.watch); add("Dashboard idea", c.dashboard_idea);
+  }
+
   function renderKpis(d) {
     const T = dailyTotals(d), last = T.slice(-7), prev = T.slice(-14, -7);
     const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
@@ -939,6 +968,7 @@
     const b = e.target.closest("button[data-win]"); if (!b || !INS) return; win = b.dataset.win;
     document.querySelectorAll("#winbtns button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); renderDim();
   });
+  fetch("coach.json?v=" + Date.now()).then((r) => (r.ok ? r.json() : null)).then((c) => c && renderCoach(c)).catch(() => {});
   fetch("upnext.json?v=" + Date.now()).then((r) => (r.ok ? r.json() : null)).then((u) => u && renderNext(u)).catch(() => {});
   fetch("insights.json?v=" + Date.now()).then((r) => (r.ok ? r.json() : null)).then((ins) => ins && renderInsights(ins)).catch(() => {});
   fetch("data.json?v=" + Date.now()).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
