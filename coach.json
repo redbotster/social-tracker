@@ -1,53 +1,13 @@
 {
- "date": "2026-12-03",
- "data_date": "2026-12-03",
- "headline": "Your only LinkedIn post that clearly broke out this week was the old NGINX lightboard video (17 likes, 3 comments, about 4x your 3.8 like average), so make more founder video and treat yesterday's 201% views spike with caution until we know where it came from.",
- "read": "Views were 3,725 against a 1,236 average and engagements were 123 against 57, even though only 1 post went out (Thursday has no X queue slot and nothing was posted by hand). The per post gains add up to only about 125 views, while X shows 2,073 and YouTube 1,357, so most of the spike comes from content the post list doesn't show, probably older videos and tweets, and it may not repeat. LinkedIn views read 0 because they aren't collected, so treat LinkedIn as untracked. Followers grew by 20 and YouTube led the week with 23. Origami positive replies fell from 10 to 7 week over week on almost the same reach (103 vs 106).",
- "wins": [
-  {
-   "what": "The NGINX lightboard video on Kevin's personal LinkedIn got 17 likes and 3 comments. That is the best LinkedIn post in the window, while the automated text posts got 0 to 4 likes.",
-   "why_it_worked": "It is Kevin on camera, in first person, telling a personal story with no product pitch. That matches what the weekly briefing found: founder presence and video beat text.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_the-powerful-efficient-nginx-architecture-activity-7533585068901060609-9uFT"
-  },
-  {
-   "what": "The @1clawAI AI sprawl post reached 528 views at 1.73x normal reach and was still picking up 19 views a day three days later.",
-   "why_it_worked": "It asks for a number every reader can count for themselves and points to a free tool. This one beat the usual weakness of question hooks because it is concrete and easy to answer.",
-   "url": "https://x.com/1clawAI/status/2127478535224721447"
+ "date": "2026-12-04",
+ "data_date": "2026-12-04",
+ "type": "error",
+ "error": {
+  "type": "invalid_request_error",
+  "message": "Claude Code 2.1.92 does not support this model; version 2.1.280 or newer is required. Run 'claude update', or update the Claude desktop app, then try again.",
+  "details": {
+   "error_code": "claude_code_version_too_old"
   }
- ],
- "misses": [
-  {
-   "what": "The 'How does your AI know it's talking to you' post went out with near identical copy on X, TikTok, YouTube and LinkedIn. On @DevSecOpz it got 0.64x normal reach (173 views) with 5 hashtags.",
-   "lesson": "Copying the same text everywhere with a question opener and stacked hashtags is exactly what the briefing says to stop. Write a separate first line for each platform, and on X open with an announcement or a story.",
-   "url": "https://x.com/DevSecOpz/status/2127765141160677751"
-  },
-  {
-   "what": "The automated incident posts on Kevin's LinkedIn (React2Keys, 1Password) each got 0.25x normal reach. The cross post test has a 0.3 ratio after 2 tries.",
-   "lesson": "News rewrites are not working on Kevin's personal profile, while personal posts are (NGINX video, the event post at 2.0x). It is early, but if the next two tries in the test also come in under 0.5x, end it.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_this-week-a-campaign-called-react2keys-stole-activity-7533154703015264256-Lea7"
-  }
- ],
- "today": [
-  {
-   "move": "Record one 60 second lightboard or whiteboard clip in the style of the NGINX video",
-   "why": "The NGINX lightboard post got 17 likes and 3 comments, about 4x your average. The briefing says video beats text by about 20%, and text is still 70% of output. Today you posted 1 thing and none of it was video.",
-   "how": "Film it on your phone at a whiteboard or lightboard and do one take. Script: 'Years ago I stood at a lightboard and explained how NGINX sits in front of your servers and handles the traffic. Today the hard problem is different. Your AI agents are holding API keys, database passwords and tokens. If someone tricks the agent, they walk away with everything it holds. So here is the model we built at 1Claw. The agent never holds the raw key. 1Claw sits in between, checks who is asking and what they are allowed to do, and only then lets the request through. Same idea as NGINX in front of your servers, just for agents.' Upload it natively to LinkedIn with the caption 'Back at the lightboard. Same idea as the NGINX video, new problem.' and to YouTube Shorts with the title 'The NGINX lesson that applies to AI agents'. Use different words on each platform.",
-   "metric": "engagement"
-  },
-  {
-   "move": "Publish one LinkedIn post with the tracked threat report link to start the report link test",
-   "why": "The report link test has 0 LinkedIn posts with the link out of 41, so it hasn't started. The briefing says number hooks drive traffic, and clicks will show up in the tracker through the tracked link.",
-   "how": "Post it after 2pm so it doesn't compete with the automated morning post. Paste: 'Two campaigns in the last week went straight at the tools developers trust most. React2Keys took more than 50,000 credentials from 400 organizations in 10 days. TrojanPony hid an infostealer inside fake Claude Code plugins on GitHub. In both cases the prize was the same thing: keys and tokens sitting where software could reach them. I talk to engineering and security leads every week, and almost none of them know how many credentials their agents can touch right now. We keep a running threat report on these attacks. It is free here: book.1claw.co/r/report?s=linkedin&m=manual&c=20261203'",
-   "metric": "report clicks"
-  },
-  {
-   "move": "Answer yesterday's 3 non positive Origami replies with one casual question",
-   "why": "Yesterday 31 people were reached, 4 replied and only 1 was positive. Positive replies fell from 10 to 7 week over week on nearly the same reach, so turning a neutral reply into a conversation is the cheapest way to win leads back.",
-   "how": "Send a version of this to anyone who replied neutrally or said 'not now': 'Totally fair, appreciate you getting back to me. Out of curiosity, how is your team handling the keys and tokens your agents use today? Is it something you are actively looking at, or more of a next year problem?' If someone said a clear no, send only: 'Understood, thanks for the straight answer. Good luck with the rest of the quarter.' Don't include a link.",
-   "metric": "leads"
-  }
- ],
- "followup": [],
- "dashboard_idea": "For each platform, add an 'unattributed views' line: platform views minus the sum of per post views gained that day. Yesterday about 3,300 of 3,725 views had no post behind them, and right now we can't tell an older video taking off from a counting glitch. Collecting LinkedIn impressions would also close the 0 views gap.",
- "watch": "Clicks on book.1claw.co/r/report?s=linkedin&m=manual&c=20261203. Progress is LinkedIn with_n moving from 0 to 1 and at least 5 clicks within 24 hours. Fewer than 2 clicks means the report needs a stronger reason to click than the link alone."
+ },
+ "request_id": "req_011Chgj8qpvnLisTsXW23ZcV"
 }
