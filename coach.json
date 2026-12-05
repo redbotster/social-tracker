@@ -1,13 +1,66 @@
 {
  "date": "2026-12-05",
  "data_date": "2026-12-05",
- "type": "error",
- "error": {
-  "type": "invalid_request_error",
-  "message": "Claude Code 2.1.92 does not support this model; version 2.1.280 or newer is required. Run 'claude update', or update the Claude desktop app, then try again.",
-  "details": {
-   "error_code": "claude_code_version_too_old"
+ "headline": "Origami outreach roughly doubled week over week (144 people reached, 22 replies, 13 positive versus 69, 9 and 6 the week before) and there are 21 meetings booked for the next 14 days, so today's most valuable work is getting yesterday's 4 positive replies onto the calendar.",
+ "read": "Views rose 57% to 2,584 and engagements rose 33% to 89, even though the tracker shows zero posts yesterday. That lift is almost all YouTube (1,504 views): the Dec 3 credit card short gained 104 views and the Dec 2 leaked secret short gained 27, so older videos are still pulling reach. Data note: yesterday was a Saturday, so no X slot was expected, but the daily LinkedIn flow shows no post and only one Dec 4 post appears anywhere, so check whether the automation ran or the tracker missed it before reading anything into the zero.",
+ "wins": [
+  {
+   "what": "YouTube short 'Does your AI Agent have a credit card?' on @kevinjonescreates reached 1,015 views in two days and was yesterday's top gainer at +104. The same clip on TikTok (+43) and X (+40) were the next two gainers.",
+   "why_it_worked": "It names one concrete scenario (an agent holding a card) and it is video. That fits the weekly briefing: video beats text by about 20% with triple the breakout rate. It is also driving the strongest follower growth, with YouTube up 25 this week, more than any other account.",
+   "url": "https://www.youtube.com/shorts/OtDpY14gZ9c"
+  },
+  {
+   "what": "Kevin's x402 workshop post on @DevSecOpz hit 1.93x lift with 20 likes and 5 comments. The 'Going live in 5 mins' post on @1clawAI hit 2.88x lift.",
+   "why_it_worked": "Founder visibly present at a live event, with an announcement opener and no bold claim. That is the highest reach content type in the briefing.",
+   "url": "https://x.com/DevSecOpz/status/2128227500840890374"
   }
- },
- "request_id": "req_011ChicwmWTz37UvXHZUaLNG"
+ ],
+ "misses": [
+  {
+   "what": "Video posts cross posted to Kevin's LinkedIn got nothing. The x402 workshop post got 0 likes (0.0 lift), and the 'Has your AI agent leaked a key' post got 0 likes with five hashtags and a product line. The cross post test is running at 0.5x.",
+   "lesson": "Stop cross posting education and product clips to LinkedIn as is. On LinkedIn, lead with the specific thing that happened, write in first person, and use no hashtags. The same clip works on YouTube and TikTok because the format suits those platforms.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_402-reasons-your-ai-agent-needs-a-wallet-activity-7533992005853425664-sx1b"
+  },
+  {
+   "what": "The 1Claw company page post 'building the security layer AI needs' ran at 0.12 lift with 1 like.",
+   "lesson": "Generic mission copy dies on the company page. Give the page specific incidents or event moments, not positioning statements.",
+   "url": "https://www.linkedin.com/posts/1claw_1claw-is-building-the-security-layer-ai-needs-activity-7534036933732225026-gW5q"
+  }
+ ],
+ "today": [
+  {
+   "move": "Answer yesterday's 4 positive Origami replies and steer each one toward a call",
+   "why": "Yesterday brought 6 replies, 4 of them positive. Reply rate this week is about 15% versus 13% the week before. With 21 meetings already booked, the funnel works, and a positive reply left unanswered over a weekend is the easiest lead to lose.",
+   "how": "In Origami, open the 4 positive threads from yesterday. If someone already asked to talk, send: 'Happy to. Grab whatever time works for you here: book.1claw.co. Looking forward to it.' For everyone else, send: 'Thanks for getting back to me. Curious where you are with this. Are your agents touching real credentials or payments yet, or is it still mostly internal testing?' Then send the booking link only after they answer and show interest.",
+   "metric": "leads"
+  },
+  {
+   "move": "Record a 60 second part 2 of the credit card short",
+   "why": "The credit card short is the top gainer on YouTube (+104), TikTok (+43) and X (+40), and YouTube is the fastest growing account (+25 followers this week). A sequel catches viewers while the first one is still climbing. This is new, not a repeat of the Dec 3 lightboard move.",
+   "how": "Film on your phone, one take. Script: 'Three days ago I asked if your AI agent should have a credit card. Over a thousand of you watched, so here is how I would actually do it. One, the agent never sees the real card number. Two, it gets a card with a hard spend limit. Three, the secret sits in a vault the agent cannot read, it only gets to use it. Four, every purchase is logged so a human can check it. Part 3 is what happens when someone tries to trick the agent into spending. Follow so you catch it.' Upload to YouTube Shorts and TikTok. Do not cross post it to LinkedIn.",
+   "metric": "followers"
+  },
+  {
+   "move": "Post one first person LinkedIn post about the video result, with the tracked report link",
+   "why": "The report link test has only 1 LinkedIn post with the link (1 like, 1 click) against 44 without, so it cannot tell us anything yet. The writer rules say first person and specific openers do best on LinkedIn, and this post uses a real number from this week.",
+   "how": "Paste on your personal LinkedIn, no hashtags: 'On Thursday I posted a 60 second video asking whether an AI agent should be allowed to hold a credit card. It passed 1,000 views on YouTube in two days, more than anything I have written here this month.\n\nThe real question is not whether agents can pay. It is what happens to the card number once the agent has it.\n\nHere is how I think about it. The agent should never see the real card. It gets a card with a spend limit, the secret stays in a vault it cannot read, and every purchase is logged so a person can check it.\n\nWe wrote up the agent attack patterns we are seeing in a short report: book.1claw.co/r/report?s=linkedin&m=manual&c=20261205'",
+   "metric": "report clicks"
+  }
+ ],
+ "followup": [
+  {
+   "move": "Record one 60 second lightboard or whiteboard clip in the style of the NGINX video",
+   "result": "There is no sign it happened. The tracker shows no new video after Dec 3, and the Dec 3 credit card short is not lightboard style. It is not worth forcing now, because the phone shot shorts are working. Today's part 2 replaces it."
+  },
+  {
+   "move": "Publish one LinkedIn post with the tracked threat report link to start the report link test",
+   "result": "It happened. The Dec 4 Alibaba Cloud CLI post went out with the link and got 1 like, 0 comments and 1 click, versus a 3.8 like average without the link. That is one post, so it is too early to tell. Today's post adds a second data point."
+  },
+  {
+   "move": "Answer yesterday's 3 non positive Origami replies with one casual question",
+   "result": "The tracker cannot tell whether those threads were answered or turned positive. Overall, positive replies rose to 13 this week from 6, but that cannot be credited to this move."
+  }
+ ],
+ "dashboard_idea": "Tag every book.1claw.co booking with its source (Origami thread, LinkedIn post, X, YouTube, or direct) and show a reply to meeting conversion rate next to the Origami numbers. Then we know which of the 21 meetings came from outreach and which came from content.",
+ "watch": "Meetings booked in the next 14 days. Progress means 23 or more tomorrow, which would show yesterday's 4 positive replies turning into calls. Also check that the LinkedIn flow posted today; a second day at zero means the automation broke."
 }
