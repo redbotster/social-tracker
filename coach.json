@@ -1,6 +1,6 @@
 {
- "date": "2026-12-04",
- "data_date": "2026-12-04",
+ "date": "2026-12-05",
+ "data_date": "2026-12-05",
  "type": "error",
  "error": {
   "type": "invalid_request_error",
@@ -9,5 +9,5 @@
    "error_code": "claude_code_version_too_old"
   }
  },
- "request_id": "req_011Chgj8qpvnLisTsXW23ZcV"
+ "request_id": "req_011ChicwmWTz37UvXHZUaLNG"
 }
