@@ -1,78 +1,90 @@
 {
- "date": "2026-12-06",
- "data_date": "2026-12-06",
- "headline": "Last week was the best lead week on record: 14 positive Origami replies against 6 the week before, and 22 meetings are booked. Today's job is to keep the replies moving and make a part 2 of the Perplexity story, our best content this week.",
- "read": "Views fell 17% and posts fell 88%, but that is the Sunday pattern. The X queue only posts Mon/Wed/Fri, no video went out, and the only post was one automated LinkedIn post. X still pulled 648 views on Friday's posts, and LinkedIn shows 0 views because the tracker does not collect LinkedIn impressions, so ignore that zero. Nothing posted on Dec 5 or 6 shows up in the post list, so it is either a quiet weekend or the list is lagging.",
+ "date": "2026-12-07",
+ "data_date": "2026-12-07",
+ "headline": "Nothing was posted yesterday on any platform, and no LinkedIn post has appeared since Dec 4, so check that the automations are running before anything else; the wallet Short is still growing without new posts behind it.",
+ "read": "Views rose 29% to 2,370, but 1,665 of those came from YouTube, mostly the wallet Short adding 271 views on its second day. Engagements fell 8% to 67 because nothing new went out: posts dropped from an average of 8.1 to 0, and LinkedIn had only 3 engagements. Yesterday was a Monday, so the 1pm X post and the daily LinkedIn post should both have run, which means either the automations stalled or the tracker missed them.",
  "wins": [
   {
-   "what": "The Perplexity and Cairn story is our best content this week. It has 1,363 views and 27 likes on YouTube Shorts, 313 views on TikTok (still gaining 35 a day, our top gainer yesterday) and 229 views with 11 likes on X.",
-   "why_it_worked": "It opens with a named company and a story, which is exactly what the briefing's writer rules say works. Video beat text again.",
-   "url": "https://www.youtube.com/shorts/IWI1hp0rFOc"
+   "what": "YouTube Short 'Would you give your AI agent a wallet?' reached 1,008 views and added 271 yesterday, more than any other post. It also helped bring 9 new YouTube subscribers yesterday, the most of any account.",
+   "why_it_worked": "It asks one simple yes or no question about a new idea, and it follows the credit card Short. YouTube keeps pushing it after day 2 even though the same clip stalled on TikTok at 133 views.",
+   "url": "https://www.youtube.com/shorts/Dt7Ayevg7wc"
   },
   {
-   "what": "Origami last 7 days: 144 people reached, 24 replies, 14 positive. The 7 days before: 69 reached, 9 replies, 6 positive. 22 meetings are booked for the next 14 days.",
-   "why_it_worked": "Outreach volume doubled and reply rate held at about 17%. Answering replies quickly with a question kept conversations going all the way to a booked call.",
-   "url": "https://book.1claw.co"
+   "what": "Origami had 15 positive replies in the last 7 days, up from 10. Replies went from 16 to 25, and 22 meetings are booked for the next 14 days.",
+   "why_it_worked": "Short replies that open with a question, plus steering positive replies toward a call, are turning more replies into meetings.",
+   "url": ""
   }
  ],
  "misses": [
   {
-   "what": "The same Perplexity video went to Kevin's LinkedIn with the same copy and 5 hashtags on the same day. It got 1 like, against 313 views on TikTok. The credit card video cross post did the same: 1 like, lift 0.25.",
-   "lesson": "The briefing's stop list says no stacked hashtags on LinkedIn and no identical copy across platforms on the same day. Video cross posts to LinkedIn need their own first person opening line with no hashtags, or they should be skipped.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_hack-hacks-aiagents-activity-7534618396756357120-LVaq"
+   "what": "The Alibaba Cloud CLI post on Kevin's LinkedIn named the victim and the attack in sentence one, but it scored 0.25x, got 1 like and drove 1 report click. It went out the same day as two other Kevin posts and the company post.",
+   "lesson": "Four posts in one day split the reach, and the link in the post body probably cut distribution too. Keep Kevin's profile to one post a day, and put the tracked report link in the first comment instead of the post.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_alibaba-clouds-official-cli-returned-error-activity-7534604409134145538-AHOv"
   },
   {
-   "what": "The report link test has 1 LinkedIn post with the link (1 like, 1 click) against 47 without. The Origami test has only 1 send in each arm.",
-   "lesson": "This is far too small to read anything from. Treat it as no result yet. Don't count the 1 like against the link.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_alibaba-clouds-official-cli-returned-error-activity-7534604409134145538-AHOv"
+   "what": "The 1Claw Academy long videos got 31 and 10 views. Shorts from the same week got 1,008 and 1,382.",
+   "lesson": "The Academy content is fine, but the long format is not finding viewers. Cut each Academy video into one 60 second Short that opens with the single most surprising line.",
+   "url": "https://www.youtube.com/watch?v=rncrpIZGGiA"
   }
  ],
  "today": [
   {
-   "move": "Answer yesterday's 2 Origami replies with one question each",
-   "why": "This is a repeat because it worked: positive replies went from 6 to 14 week over week and 22 meetings are booked. Yesterday brought 2 replies, 1 of them positive.",
-   "how": "Positive reply (no booking link unless they asked for a call): \"Thanks for getting back to me. Out of curiosity, how are your agents getting API keys today? Env files, a vault, something else?\" If they already asked for a call, send: \"Happy to. Grab whatever time works here: book.1claw.co\". Non positive reply: \"Fair enough, appreciate you saying so. Is agent security on your radar yet, or is it still early for your team?\"",
-   "metric": "leads"
+   "move": "Confirm the X queue and the LinkedIn flow actually posted",
+   "why": "Yesterday showed 0 posts against an average of 8.1. The tracker has no LinkedIn post since Dec 4 and no Monday X post, even though both are scheduled. If the automations stalled, everything else this week runs on old posts.",
+   "how": "1. Open x.com/1clawAI and check for a post on Dec 7 around 1pm PT. 2. Open your LinkedIn activity and the 1Claw page and check for posts on Dec 5, 6 and 7. 3. If they are live, the tracker missed them, so flag the collector. If they are missing, check the X queue and the founder brief flow logs for the failure and post the next queued item by hand. 4. While you are in the queue, confirm the contest post is still set to run through Dec 15.",
+   "metric": "engagement"
   },
   {
-   "move": "Record a 60 second part 2 of the Perplexity and Cairn short",
-   "why": "It is our top video on YouTube (1,363 views) and TikTok (313, still gaining 35 a day). The credit card part 2 from Dec 5 never got made, so put that effort into the stronger story instead.",
-   "how": "Check the numbers against your Dec 3 LinkedIn post source first. Script: \"Last week I told you an AI agent went after Perplexity and Perplexity hit back. Here is the part nobody talked about. It ran for two weeks. At its peak it sent 48,000 requests in 13 minutes. And it was hunting for Amazon Bedrock access. Keys. If your agent keeps its keys in an env file, that is exactly what a tool like this finds. The fix is simple. Your agent should be able to use a key without ever seeing it. Follow for part 3, where I show you what that looks like.\" Post it to TikTok, YouTube Shorts and X. On LinkedIn, post it with no hashtags and this opening line: \"I made a short on the Perplexity attack last week and it became my most watched video this month. This is the follow up.\"",
+   "move": "Pin a comment on the wallet Short and record a 60 second answer video",
+   "why": "The wallet Short gained 271 views yesterday and is the only post still growing quickly. A pinned comment that promises a part 2 turns those viewers into subscribers while they are watching. YouTube already gave you 9 followers yesterday, the most of any account.",
+   "how": "Pinned comment to paste: \"My answer: yes, but only if the agent can spend without ever seeing the key. Part 2 shows how that works. Subscribe so you catch it.\"  Video hook to open with: \"I gave my AI agent a wallet. Here are the three things it is not allowed to do.\" Then cover three points in about 15 seconds each, using your real setup: it never sees the private key, it has a daily limit, and anything bigger asks me first. Close with: \"That is how I say yes to the wallet question.\" Upload it as a YouTube Short first, then add it to the X queue.",
    "metric": "followers"
   },
   {
-   "move": "Reply to the 3 comments on the contest posts and quote the extension post with an 8 days left reminder",
-   "why": "The contest extension post (an announcement hook) has a lift of 1.51 and is still gaining 24 views a day. The weekend project post has 2 comments that need answers. The contest ends Dec 15.",
-   "how": "Reply to each commenter: \"Thanks for jumping in. What are you building? Drop the repo here and we will take a look.\" Then quote the extension post with: \"8 days left in the 1Claw creator contest. Building something still earns the most points, and there is no daily limit. Ends December 15.\"",
-   "metric": "engagement"
+   "move": "Answer yesterday's Origami reply with one question",
+   "why": "This is a repeat. Answering every reply with a casual question has run alongside positive replies rising from 10 to 15 week over week and 22 meetings booked, so keep doing it. Only 1 reply came in yesterday, so this takes 5 minutes.",
+   "how": "Paste and adjust to their message: \"Thanks for getting back to me. Out of curiosity, are your agents touching API keys or credentials in production yet, or is it still mostly testing?\" Do not include a link unless they ask for a call.",
+   "metric": "leads"
   }
  ],
  "followup": [
   {
    "move": "Record one 60 second lightboard or whiteboard clip in the style of the NGINX video (Dec 3)",
-   "result": "No lightboard clip shows up. The closest thing is the 1Claw Academy video from Dec 4 ('What a secret is and why secrets leak'), which has 20 views. Too early to tell."
+   "result": "There is no lightboard clip in the data. The only new long videos are the two Academy videos, and they got 31 and 10 views."
   },
   {
    "move": "Publish one LinkedIn post with the tracked threat report link (Dec 3)",
-   "result": "It happened through the Dec 4 Alibaba founder brief post: 1 like, 0 comments, 1 click. One post is too small to judge."
+   "result": "It happened. The Alibaba post went out Dec 4 with the founder brief tag and got 1 like and 1 click. With 1 post against 48, the test still has too few posts to judge."
   },
   {
    "move": "Answer yesterday's 3 non positive Origami replies with one casual question (Dec 3)",
-   "result": "No way to confirm it happened. Weekly replies rose from 9 to 24 and positive replies from 6 to 14, but that can't be tied to these 3."
+   "result": "There is no reply level data to confirm it, but replies rose from 16 to 25 week over week."
   },
   {
-   "move": "Answer yesterday's 4 positive Origami replies and steer each one toward a call (Dec 5)",
-   "result": "Probably happened, and the result looks good: 22 meetings booked in the next 14 days. There is no earlier meeting count to compare against, so this can't be fully credited."
+   "move": "Answer the 4 positive Origami replies and steer each one toward a call (Dec 5)",
+   "result": "It looks like it worked. Positive replies are up 50% and 22 meetings are booked for the next 14 days."
   },
   {
-   "move": "Record a 60 second part 2 of the credit card short (Dec 5)",
-   "result": "Did not happen. No TikTok or YouTube posts on Dec 5 or 6. Today's move replaces it with the stronger Perplexity story."
+   "move": "Record a 60 second part 2 of the credit card Short (Dec 5)",
+   "result": "It happened as the wallet Short on Dec 5, and it was the best move of the week: 1,008 YouTube views and the top gainer yesterday. The TikTok version only reached 133."
   },
   {
    "move": "Post one first person LinkedIn post about the video result, with the tracked report link (Dec 5)",
-   "result": "No such post shows up in the data. Not done, or not tracked yet."
+   "result": "It did not happen. There is no Kevin LinkedIn post after Dec 4."
+  },
+  {
+   "move": "Answer yesterday's 2 Origami replies with one question each (Dec 6)",
+   "result": "Too early to tell. Positive replies were 0 yesterday from 1 reply."
+  },
+  {
+   "move": "Record a 60 second part 2 of the Perplexity and Cairn Short (Dec 6)",
+   "result": "It did not happen. Nothing was posted on Dec 6 or 7. Today's wallet follow up replaces it, because the wallet Short has more momentum: 271 views yesterday against 19 for Cairn."
+  },
+  {
+   "move": "Reply to the 3 contest comments and quote the extension post with an 8 days left reminder (Dec 6)",
+   "result": "No quote post appears in the data. The weekend project contest post still shows 2 comments and 0.9x lift."
   }
  ],
- "dashboard_idea": "Pull LinkedIn impressions for Kevin's posts and the 1Claw page. Right now LinkedIn reports 0 views but 23 engagements, which throws off total views and makes the 4.18% engagement rate wrong. It also means the LinkedIn experiments, like the report link test and the cross post test, can only be judged on likes.",
- "watch": "Origami positive replies tomorrow. Yesterday was Sunday with 0 people reached. Last week averaged 2 positive replies a day, so 2 or more on Monday means the pace is holding."
+ "dashboard_idea": "Add a pipeline health row that compares expected and actual posts for each automated flow every day (X queue Mon/Wed/Fri, daily LinkedIn, contest post) and turns red when one misses. A posting gap would then show up the same day instead of as a 100% drop in posts that might just be a collection failure.",
+ "watch": "Kevin's LinkedIn post count for Dec 8. Progress means at least 1 LinkedIn post shows up and the missing Monday X post is either confirmed live or sent, so tomorrow's scoreboard shows posts above 0."
 }
