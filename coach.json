@@ -1,90 +1,90 @@
 {
- "date": "2026-12-07",
- "data_date": "2026-12-07",
- "headline": "Nothing was posted yesterday on any platform, and no LinkedIn post has appeared since Dec 4, so check that the automations are running before anything else; the wallet Short is still growing without new posts behind it.",
- "read": "Views rose 29% to 2,370, but 1,665 of those came from YouTube, mostly the wallet Short adding 271 views on its second day. Engagements fell 8% to 67 because nothing new went out: posts dropped from an average of 8.1 to 0, and LinkedIn had only 3 engagements. Yesterday was a Monday, so the 1pm X post and the daily LinkedIn post should both have run, which means either the automations stalled or the tracker missed them.",
+ "date": "2026-12-08",
+ "data_date": "2026-12-08",
+ "headline": "The Perplexity hack Short on YouTube is your only post still climbing. It gained 355 views yesterday, reached 1,687, and brought in most of your 11 new followers, so give it a part 2 today.",
+ "read": "Views fell 40% and engagements fell 30%, mostly because you published 4 posts yesterday against a 7.6 average, one per platform. YouTube carried the day with 491 views, almost all from the Perplexity Short, and YouTube added 9 of the 11 new followers. LinkedIn shows 0 views only because the tracker does not collect LinkedIn impressions. That is a missing number, not a drop, and LinkedIn still had 15 engagements.",
  "wins": [
   {
-   "what": "YouTube Short 'Would you give your AI agent a wallet?' reached 1,008 views and added 271 yesterday, more than any other post. It also helped bring 9 new YouTube subscribers yesterday, the most of any account.",
-   "why_it_worked": "It asks one simple yes or no question about a new idea, and it follows the credit card Short. YouTube keeps pushing it after day 2 even though the same clip stalled on TikTok at 133 views.",
-   "url": "https://www.youtube.com/shorts/Dt7Ayevg7wc"
+   "what": "The Perplexity hack Short on @kevinjonescreates: 1,687 views, 26 likes, 355 views gained yesterday, and the account's best follower day (+9). The same clip on TikTok got 289 views and 18 likes, the best TikTok result this week.",
+   "why_it_worked": "It names a real incident people are already talking about and asks a question viewers can answer. The Academy videos posted the same days got 6 to 51 views.",
+   "url": "https://www.youtube.com/shorts/vsuIUBnYWw8"
   },
   {
-   "what": "Origami had 15 positive replies in the last 7 days, up from 10. Replies went from 16 to 25, and 22 meetings are booked for the next 14 days.",
-   "why_it_worked": "Short replies that open with a question, plus steering positive replies toward a call, are turning more replies into meetings.",
-   "url": ""
+   "what": "The Dec 7 LinkedIn post on new research about models doing requests they first refused got 5 comments, the most of any recent post, plus 1 tracked report click.",
+   "why_it_worked": "It opens with a specific new finding, not a question or a category claim. That matches the weekly briefing: announcement hooks run 1.43x and question hooks run 0.87x.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_new-research-published-today-shows-that-ai-activity-7535690829097717761-S27s"
   }
  ],
  "misses": [
   {
-   "what": "The Alibaba Cloud CLI post on Kevin's LinkedIn named the victim and the attack in sentence one, but it scored 0.25x, got 1 like and drove 1 report click. It went out the same day as two other Kevin posts and the company post.",
-   "lesson": "Four posts in one day split the reach, and the link in the post body probably cut distribution too. Keep Kevin's profile to one post a day, and put the tracked report link in the first comment instead of the post.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_alibaba-clouds-official-cli-returned-error-activity-7534604409134145538-AHOv"
+   "what": "The wallet topic was recycled across platforms with heavy hashtags. The Dec 8 X post 'People are giving AI agents actual crypto wallets' carried 5 hashtags and got 171 views and 5 likes. The TikTok version ran 0.58x and the LinkedIn cross post ran 0.75x.",
+   "lesson": "The cross post test is at 0.48x of normal after 7 tries. That is enough evidence to stop porting the X wallet copy to LinkedIn and TikTok, and to drop the hashtag blocks.",
+   "url": "https://x.com/1clawAI/status/2130126921950470513"
   },
   {
-   "what": "The 1Claw Academy long videos got 31 and 10 views. Shorts from the same week got 1,008 and 1,382.",
-   "lesson": "The Academy content is fine, but the long format is not finding viewers. Cut each Academy video into one 60 second Short that opens with the single most surprising line.",
-   "url": "https://www.youtube.com/watch?v=rncrpIZGGiA"
+   "what": "The Pipedream LinkedIn post (Dec 6) got 0 likes and 1 comment, even though its first line named a real incident.",
+   "lesson": "It went out on a Saturday. Named incident posts that scored 4 to 11x went out on weekdays. Keep Kevin's own incident posts to weekdays before you decide the format stopped working.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_pipedream-took-its-entire-integration-platform-activity-7535328986156052480-_lGb"
   }
  ],
  "today": [
   {
-   "move": "Confirm the X queue and the LinkedIn flow actually posted",
-   "why": "Yesterday showed 0 posts against an average of 8.1. The tracker has no LinkedIn post since Dec 4 and no Monday X post, even though both are scheduled. If the automations stalled, everything else this week runs on old posts.",
-   "how": "1. Open x.com/1clawAI and check for a post on Dec 7 around 1pm PT. 2. Open your LinkedIn activity and the 1Claw page and check for posts on Dec 5, 6 and 7. 3. If they are live, the tracker missed them, so flag the collector. If they are missing, check the X queue and the founder brief flow logs for the failure and post the next queued item by hand. 4. While you are in the queue, confirm the contest post is still set to run through Dec 15.",
-   "metric": "engagement"
-  },
-  {
-   "move": "Pin a comment on the wallet Short and record a 60 second answer video",
-   "why": "The wallet Short gained 271 views yesterday and is the only post still growing quickly. A pinned comment that promises a part 2 turns those viewers into subscribers while they are watching. YouTube already gave you 9 followers yesterday, the most of any account.",
-   "how": "Pinned comment to paste: \"My answer: yes, but only if the agent can spend without ever seeing the key. Part 2 shows how that works. Subscribe so you catch it.\"  Video hook to open with: \"I gave my AI agent a wallet. Here are the three things it is not allowed to do.\" Then cover three points in about 15 seconds each, using your real setup: it never sees the private key, it has a daily limit, and anything bigger asks me first. Close with: \"That is how I say yes to the wallet question.\" Upload it as a YouTube Short first, then add it to the X queue.",
+   "move": "Record a 60 second part 2 of the Perplexity Short and post it to YouTube and TikTok",
+   "why": "I suggested this on Dec 6 and it has not happened yet. I am repeating it because the original is still gaining (355 views yesterday) and YouTube is the only account that added real followers (+9 in a day, +18 this week). A part 2 catches that traffic while it is still live.",
+   "how": "Title: 'Perplexity hack, part 2: how would you catch it on your own agents?' Script: 'Last week I asked what helped Perplexity catch the attack. Here is my answer. Stop the video, look at your own setup, and tell me if you could answer three things tonight. Which agent holds which key. Where that key was used from in the last hour. How fast you could turn it off. If you cannot answer all three, that is the gap attackers use. Tell me in the comments which one you could not answer.' On the part 1 Short, pin a comment that says: 'Part 2 is up, link in the description.' Add no hashtags beyond what TikTok needs for the upload.",
    "metric": "followers"
   },
   {
-   "move": "Answer yesterday's Origami reply with one question",
-   "why": "This is a repeat. Answering every reply with a casual question has run alongside positive replies rising from 10 to 15 week over week and 22 meetings booked, so keep doing it. Only 1 reply came in yesterday, so this takes 5 minutes.",
-   "how": "Paste and adjust to their message: \"Thanks for getting back to me. Out of curiosity, are your agents touching API keys or credentials in production yet, or is it still mostly testing?\" Do not include a link unless they ask for a call.",
-   "metric": "leads"
+   "move": "Reply to all 5 comments on the Dec 7 LinkedIn research post",
+   "why": "It has 5 comments against a 1.3 comment average on posts without the report link, and it already drove 1 report click. If you reply to every comment, the thread grows and LinkedIn keeps showing the post.",
+   "how": "Give every commenter a short reply that ends with a question, for example: 'Thanks for reading this one. In your experience, does the refusal flip show up more with long conversations or with tool calls?' To anyone who asks for more, or who sounds like they own security at their company: 'We collected the agent incidents we tracked this year in one place, if it helps: book.1claw.co/r/report?s=linkedin&m=manual&c=20261208'",
+   "metric": "engagement"
+  },
+  {
+   "move": "Write one native LinkedIn post on the Perplexity hack, posted today, a weekday",
+   "why": "The weekly briefing found that named incident posts written for LinkedIn run 4 to 11x normal, while cross posted copy runs 0.44x. Perplexity is your proven topic this week, and the report link has only 2 posts in the test, so it needs more.",
+   "how": "Paste this, and add one concrete number about the attack to sentence one if you have it: 'Perplexity was hit by attackers last week and caught it fast enough to push back in public. Most companies learn about a breach weeks later from a customer or a researcher.\n\nI asked people on YouTube what they think helped Perplexity catch it, and 1,600 of them watched. My answer is simple. They could see what was happening while it happened.\n\nIf your AI agents hold API keys, ask your team one question this week. If one of those keys got used from somewhere new tonight, who would know, and how fast?\n\nWe track incidents like this one in our threat report: book.1claw.co/r/report?s=linkedin&m=manual&c=20261208'",
+   "metric": "report clicks"
   }
  ],
  "followup": [
   {
-   "move": "Record one 60 second lightboard or whiteboard clip in the style of the NGINX video (Dec 3)",
-   "result": "There is no lightboard clip in the data. The only new long videos are the two Academy videos, and they got 31 and 10 views."
+   "move": "Answer yesterday's 4 positive Origami replies and steer each one toward a call (Dec 5)",
+   "result": "I cannot confirm each reply from this data. Leads look healthy: 16 meetings booked for the next 14 days, and 12 positive replies this week against 11 last week. Reach grew faster than replies, though (122 people vs 86), so the positive reply rate fell from about 13% to about 10%."
   },
   {
-   "move": "Publish one LinkedIn post with the tracked threat report link (Dec 3)",
-   "result": "It happened. The Alibaba post went out Dec 4 with the founder brief tag and got 1 like and 1 click. With 1 post against 48, the test still has too few posts to judge."
+   "move": "Record a 60 second part 2 of the credit card short (Dec 5)",
+   "result": "No part 2 appears in the posts, so it did not happen. I am dropping it in favor of the Perplexity part 2, which has much more momentum."
   },
   {
-   "move": "Answer yesterday's 3 non positive Origami replies with one casual question (Dec 3)",
-   "result": "There is no reply level data to confirm it, but replies rose from 16 to 25 week over week."
-  },
-  {
-   "move": "Answer the 4 positive Origami replies and steer each one toward a call (Dec 5)",
-   "result": "It looks like it worked. Positive replies are up 50% and 22 meetings are booked for the next 14 days."
-  },
-  {
-   "move": "Record a 60 second part 2 of the credit card Short (Dec 5)",
-   "result": "It happened as the wallet Short on Dec 5, and it was the best move of the week: 1,008 YouTube views and the top gainer yesterday. The TikTok version only reached 133."
-  },
-  {
-   "move": "Post one first person LinkedIn post about the video result, with the tracked report link (Dec 5)",
-   "result": "It did not happen. There is no Kevin LinkedIn post after Dec 4."
+   "move": "Post a first person LinkedIn post about the video result, with the tracked report link (Dec 5)",
+   "result": "Did not happen. The only report clicks came from automated founder brief posts (1 on Dec 4, 1 on Dec 7), and the manual link has 0 clicks. Today's third move does this job."
   },
   {
    "move": "Answer yesterday's 2 Origami replies with one question each (Dec 6)",
-   "result": "Too early to tell. Positive replies were 0 yesterday from 1 reply."
+   "result": "I cannot confirm it from this data. Replies stayed steady: 4 yesterday from 39 people reached, 1 of them positive."
   },
   {
-   "move": "Record a 60 second part 2 of the Perplexity and Cairn Short (Dec 6)",
-   "result": "It did not happen. Nothing was posted on Dec 6 or 7. Today's wallet follow up replaces it, because the wallet Short has more momentum: 271 views yesterday against 19 for Cairn."
+   "move": "Record a 60 second part 2 of the Perplexity and Cairn short (Dec 6)",
+   "result": "Did not happen, and it is still worth doing. Part 1 is your top gainer, so it is back as today's first move."
   },
   {
    "move": "Reply to the 3 contest comments and quote the extension post with an 8 days left reminder (Dec 6)",
-   "result": "No quote post appears in the data. The weekend project contest post still shows 2 comments and 0.9x lift."
+   "result": "An 'Eight days left' post went out on Dec 7 (214 views, 1 comment), but it looks like the automated contest post, not a quote from Kevin. I see no sign the replies helped: the contest posts are not in yesterday's top gainers."
+  },
+  {
+   "move": "Confirm the X queue and the LinkedIn flow actually posted (Dec 7)",
+   "result": "Done, and both flows are running. X posted Dec 7 and Dec 8, and LinkedIn posted Dec 7 and Dec 8. The Dec 8 X wallet post had 5 hashtags, so check the queue copy for hashtag blocks."
+  },
+  {
+   "move": "Pin a comment on the wallet Short and record a 60 second answer video (Dec 7)",
+   "result": "No answer video appears. The wallet Short gained only 2 views yesterday, so the topic has run its course and I am not repeating this."
+  },
+  {
+   "move": "Answer yesterday's Origami reply with one question (Dec 7)",
+   "result": "I cannot confirm it. Yesterday had 4 replies and 1 positive, which is in line with the week."
   }
  ],
- "dashboard_idea": "Add a pipeline health row that compares expected and actual posts for each automated flow every day (X queue Mon/Wed/Fri, daily LinkedIn, contest post) and turns red when one misses. A posting gap would then show up the same day instead of as a 100% drop in posts that might just be a collection failure.",
- "watch": "Kevin's LinkedIn post count for Dec 8. Progress means at least 1 LinkedIn post shows up and the missing Monday X post is either confirmed live or sent, so tomorrow's scoreboard shows posts above 0."
+ "dashboard_idea": "Pull LinkedIn impressions for Kevin's personal posts. Right now every LinkedIn post shows null views and the platform reports 0, which skews the daily views total and leaves lift with almost no data on your highest value channel.",
+ "watch": "Watch YouTube followers on @kevinjonescreates. If the Perplexity part 2 is live and the account adds 9 or more again tomorrow, the follow up is carrying the momentum. If it drops under 5, the first video was a one off."
 }
