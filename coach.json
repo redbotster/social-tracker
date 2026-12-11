@@ -1,90 +1,78 @@
 {
- "date": "2026-12-10",
- "data_date": "2026-12-10",
- "headline": "LinkedIn has had no new post since Dec 8, which most likely means the daily founder brief flow stopped two days ago. Fixing it is worth more today than anything else.",
- "read": "Views fell 56% to 873. Posts fell by the same amount, 3 against a usual 6.7, so the drop is about volume and not about reach. LinkedIn reports no views at all, so it can't explain the change either way. Engagement held at 65 against 70 only because older LinkedIn posts still earned 34 engagements with nothing new going out. Origami reached 0 people yesterday and positive replies fell from 12 to 8 week over week, so the lead pipeline is slowing at the same moment as LinkedIn.",
+ "date": "2026-12-11",
+ "data_date": "2026-12-11",
+ "headline": "Nothing new posted on Friday, a day when the X queue, the contest post and the LinkedIn brief were all due, and that gap explains most of the 39% drop in views.",
+ "read": "Views fell to 955 against a 1573 average and engagements fell to 45 against 62, because the tracker recorded 0 posts against a normal 7.1. Everything that moved came from older posts: the Dec 10 X post 'Hackers are getting creative' gained 61 views, and the Dec 9 contest post and the 'Claimed!' post gained 24 each. Followers grew 12 for the day and 59 for the week, led by Instagram (+8) and TikTok (+3), while @DevSecOpz is the only account shrinking (-1 day, -4 week). LinkedIn views are not collected, so the LinkedIn view figure of 0 means no data, not no reach.",
  "wins": [
   {
-   "what": "The Dec 7 LinkedIn post on new research showing models carry out requests they refused at the chat layer reached 2.0x lift. It got 5 comments, the most of any recent post, and one tracked report click.",
-   "why_it_worked": "It was written fresh for LinkedIn and opened with a specific finding, not a question. That is exactly the pattern the weekly briefing says runs 4 to 11x.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_new-research-published-today-shows-that-ai-activity-7535690829097717761-S27s"
+   "what": "The Dec 10 @1clawAI post 'Hackers are getting creative with AI vulnerabilities' was the top gainer yesterday, with 243 views (+61), 9 likes and 1 comment. The YouTube Short version picked up 9 views too.",
+   "why_it_worked": "It names concrete attack tricks people can picture, morse code and hidden text your agent sees but you don't, instead of making a category claim. That is the specific style the weekly briefing says to lead with.",
+   "url": "https://x.com/1clawAI/status/2130817923769835882"
   },
   {
-   "what": "The Perplexity hack TikTok reached 1.37x lift with 22 likes, the best liked post of the week.",
-   "why_it_worked": "It is about a named incident that people had already heard of. Named incidents beat generic product claims on every platform here.",
-   "url": "https://www.tiktok.com/@1clawai/video/7716284842362653965"
+   "what": "There are 15 meetings booked on book.1claw.co for the next 14 days, even though Origami reached half as many people this week.",
+   "why_it_worked": "Last week's outreach produced 15 positive replies, and those are turning into calls now. It also means the calendar is full right now while next week's pipeline is thinning.",
+   "url": "https://book.1claw.co"
   }
  ],
  "misses": [
   {
-   "what": "Two of the five LinkedIn posts on Dec 8 got 0 likes and 0 comments: the cross posted 'What makes an AI agent dangerous?' with five hashtags and the one line 'We are live!'. Only the Hex.pm incident post got any traction, and it got just 3 likes.",
-   "lesson": "Copying an X post to LinkedIn, opening with a question and using a pile of hashtags is the formula for zero that the briefing already named. One native incident post beats several cross posts.",
+   "what": "Two LinkedIn posts from Dec 8, 'What makes an AI agent dangerous?' and 'We are live!', got 0 likes and 0 comments each (0.0 lift). Over the same days, the natively written crypto wallet post got 2 comments at 1.33x.",
+   "lesson": "Copy carried over from X with 5 hashtags scores zero on LinkedIn, exactly as the briefing warned. Only post on LinkedIn what was written for LinkedIn.",
    "url": "https://www.linkedin.com/posts/kevinjones-crypto_secure-infosec-aiagent-activity-7536144253803098113-6bHy"
   },
   {
-   "what": "Automation went quiet. No LinkedIn post appears for Dec 9 or Dec 10, no @1clawAI X post appears for Wednesday Dec 9, and Origami reached 0 people yesterday.",
-   "lesson": "When a flow fails, nothing alerts us and the drop shows up in the numbers days later. The Dec 9 move to check the posts did not catch it.",
-   "url": ""
+   "what": "Origami positive replies fell from 15 to 6 week over week, and people reached fell from 148 to 73. Yesterday it reached 15 people and got 1 reply and 0 positive replies.",
+   "lesson": "The calendar looks full today because of last week. Unless volume comes back and the 6 positive replies get worked, the calendar for the week of Dec 21 will be thin.",
+   "url": "n/a"
   }
  ],
  "today": [
   {
-   "move": "Get the LinkedIn founder brief flow posting again today",
-   "why": "The last LinkedIn post in the tracker is from Dec 8, and LinkedIn posts read 0 yesterday. LinkedIn still brought in 34 of yesterday's 65 engagements from old posts alone. The Dec 9 move was only to check, and it did not produce a post, so today the goal is to fix it.",
-   "how": "1. Open the run history for the founder brief and founder voice flows and look at the Dec 9 and Dec 10 runs. 2. Read the error: expired LinkedIn auth, an empty brief or a failed step. Fix it, then rerun so a post goes out before noon PT. 3. While you are in there, open the Origami campaign and see why it reached 0 people yesterday, for example paused, out of credits or a disconnected sender. 4. If the LinkedIn post won't go out within 20 minutes, stop and flag it so tomorrow's report can tell you how to work around it.",
+   "move": "Confirm that Friday's X queue post, contest post and LinkedIn brief actually went out",
+   "why": "The tracker shows 0 posts on Dec 11 across X, TikTok, YouTube and LinkedIn, on a Friday when the X queue and the contest post (running through Dec 15) were both due. This repeats the Dec 9 check on purpose, because a blank day across every platform is either a failed automation or a broken scrape, and the contest only has 3 days left.",
+   "how": "Open x.com/1clawAI and Kevin's LinkedIn activity page and look for Dec 11 posts. If they are there, the tracker missed them: tell whoever maintains the tracker so it can be fixed. If the contest post did not go out, paste this on @1clawAI: 'Three days left in the 1Claw contest. One post a day on X and one on LinkedIn through Dec 15 still adds up to real points. Ship a project on 1Claw, tag @1clawAI and we will boost it.'",
    "metric": "engagement"
   },
   {
-   "move": "DM the people who commented on the Dec 7 research post",
-   "why": "This post drew 5 comments, more than any other recent post. People who comment on a named research finding are the warmest prospects you have. Positive Origami replies fell from 12 to 8, so manual DMs to engaged people help fill that gap. No earlier morning suggested this.",
-   "how": "Open the Dec 7 post and send each commenter who is not already a customer this message: \"Hi {first name}, thanks for jumping into the thread on models following instructions hidden inside documents. Curious, is your team already letting agents read files or web pages from outside sources, or is that still off limits?\" Do not pitch and do not include a link. Only if someone asks for more, send book.1claw.co/r/report?s=linkedin&m=manual&c=20261210",
+   "move": "Send one question to each of the 6 Origami positive replies from the last 7 days that has no meeting booked yet",
+   "why": "Positive replies fell from 15 to 6 week over week. These 6 are the warmest leads you have, and each one that goes quiet is a lost meeting for the week of Dec 21.",
+   "how": "In Origami, filter replies from the last 7 days to positive only. Cross off anyone already on the calendar. Send this to the rest, with no link unless they already asked for a call: 'Hey {first name}, quick one. Are your agents touching API keys or wallets in production yet, or is that still in testing?'",
    "metric": "leads"
   },
   {
-   "move": "Post one named incident from @DevSecOpz on X and answer every reply",
-   "why": "@DevSecOpz is the only account losing followers: down 3 yesterday and down 2 this week, while @1clawAI gained 13. It has nothing in the recent data, so the account has gone quiet. The briefing says opening with a specific number and victim beats question hooks, 1.43x against 0.87x, and that X posts should be 120 to 240 characters.",
-   "how": "Post from @DevSecOpz with no hashtags and no link: \"A security researcher's AI agent sent 69 live exploit requests to Hex.pm's production package registry on November 23. If an agent of yours did that tonight, who on your team would find out first, and how?\" Then use the rest of the 20 minutes to reply to every response under it.",
+   "move": "Quote post the winning 'Hackers are getting creative' post from @DevSecOpz, and reply to its 1 comment",
+   "why": "It is the best performer of the week (+61 views yesterday) and is still climbing. @DevSecOpz is down 4 followers this week, and the Dec 10 plan to post a named incident from that account never shows up in the data. A quote post takes 2 minutes instead of writing one from scratch.",
+   "how": "From @DevSecOpz, quote this post: https://x.com/1clawAI/status/2130817923769835882. Paste: 'Hidden text is the one that worries me most. White on white text or zero width characters on a web page. You see nothing, your agent reads it and follows it. Treat everything an agent reads as untrusted input.' Then open the post's 1 comment and answer it from @1clawAI with a real reply, not a like.",
    "metric": "followers"
   }
  ],
  "followup": [
   {
-   "move": "Confirm the X queue and the LinkedIn flow actually posted (Dec 7)",
-   "result": "Posts went out on Dec 7 and Dec 8, so it was fine that day. The flows appear to have broken after that, on Dec 9."
+   "move": "Get the LinkedIn founder brief flow posting again today (Dec 10)",
+   "result": "Partly. The Kong MCP server post went out Dec 10 with 2 likes, 0 comments and 1 report click. Nothing was recorded for Dec 11, so the flow may have stalled again or the scrape missed it."
   },
   {
-   "move": "Pin a comment on the wallet Short and record a 60 second answer video (Dec 7)",
-   "result": "No answer video appears in the data. The wallet Short is stuck at 115 views and 1 like. It did not happen, or it did not register."
+   "move": "Post one named incident from @DevSecOpz on X and answer every reply (Dec 10)",
+   "result": "No sign it happened. The tracker has no @DevSecOpz post, and the account went from -4 to -1 for the day. Today's quote post is the quicker version."
   },
   {
-   "move": "Answer yesterday's Origami reply with one question (Dec 7)",
-   "result": "This can't be checked in the data. Replies held steady, 17 against 18, but positive replies fell from 12 to 8."
+   "move": "DM the people who commented on the Dec 7 research post (Dec 10)",
+   "result": "Too early to tell. Origami shows 1 reply and 0 positive replies yesterday, and the data can't separate those DMs from the automated outreach."
   },
   {
    "move": "Record a 60 second part 2 of the Perplexity Short (Dec 8)",
-   "result": "No part 2 appears on YouTube or TikTok. It did not happen, even though part 1 was the strongest TikTok at 1.37x."
-  },
-  {
-   "move": "Reply to all 5 comments on the Dec 7 LinkedIn research post (Dec 8)",
-   "result": "The post still shows 5 comments. If Kevin had replied, the count would be higher, so this most likely did not happen. Today's DM move reaches the same people a different way."
+   "result": "Did not happen. No Perplexity follow up appears on YouTube or TikTok. The Dec 10 'Hackers are getting creative' Short did go out and is the best performer of the week, so short videos on specific attack tricks are still working."
   },
   {
    "move": "Write one native LinkedIn post on the Perplexity hack (Dec 8)",
-   "result": "Did not happen. Dec 8 got four cross posts and short posts instead, and three of them scored 0 to 2 likes."
-  },
-  {
-   "move": "Check whether yesterday's scheduled posts went out, and post the Pipedream rewrite if LinkedIn missed (Dec 9)",
-   "result": "No Pipedream post appears and LinkedIn has had no new post since Dec 8. Not done, and the gap is now two days."
-  },
-  {
-   "move": "Reply to the comment on the Perplexity Short and pin a comment pointing to the Academy lab (Dec 9)",
-   "result": "The TikTok shows 0 comments in the tracker, so this can't be checked."
+   "result": "Not in the tracker. No Perplexity post appears on Kevin's LinkedIn."
   },
   {
    "move": "Answer yesterday's 1 Origami reply with one question (Dec 9)",
-   "result": "Too early to tell. There was 1 reply yesterday and no positive replies."
+   "result": "Can't verify. Positive replies for the week are 6, down from 15, so whether it happened or not it did not change the trend."
   }
  ],
- "dashboard_idea": "Add a flow heartbeat row to the top of the dashboard. For each automated flow (X queue, LinkedIn founder brief, Origami sends, contest post), show the last successful run time and turn it red when a scheduled slot is missed. Right now a two day LinkedIn outage only shows up as a dip in views.",
- "watch": "LinkedIn posts tomorrow. Progress is at least 1 new post that earns at least 3 comments, which would show the flow is back and that a native incident post is still pulling its weight."
+ "dashboard_idea": "Add an 'expected vs actual posts' row for each automation, each day (X queue Mon/Wed/Fri, contest post, LinkedIn founder brief). A day like Friday would then show red instead of quietly appearing as 0 posts. It should also tell apart 'automation did not post' from 'tracker did not scrape', which also covers the missing LinkedIn view counts.",
+ "watch": "Posts count for Dec 12. Progress means at least 1 post recorded, plus at least 1 new Origami positive reply from today's 6 follow ups."
 }
