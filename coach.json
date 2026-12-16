@@ -1,82 +1,90 @@
 {
- "date": "2026-12-15",
- "data_date": "2026-12-15",
- "headline": "Origami reached 26 people in the last 7 days against 122 the week before, and positive replies fell from 13 to 1. This is the third morning it has been flagged and it is still broken, so January's calendar will be close to empty once these 10 booked calls are done.",
- "read": "Views were down 20% (986 vs 1,233) and engagements down 37% (35 vs 55.7). The Dec 12 posts have stopped gaining and the Dec 15 posts are less than a day old. YouTube carried the day with 438 views, most of them from the lethal trifecta Short (161 gained yesterday). Followers rose 32 this week, all on YouTube (+15), Instagram (+14) and TikTok (+12), while @DevSecOpz lost 9 and @1clawAI lost 2. Two data notes: LinkedIn shows 0 views because it does not report impressions, so judge it on likes. The tracker counted one YouTube and one TikTok post on Dec 15 but captured no text for either, so I can't tell what they were.",
+ "date": "2026-12-16",
+ "data_date": "2026-12-16",
+ "headline": "Yesterday was your best day in the tracker at 3,662 views, three times the 7 day average. @1clawAI also told people \"Something BIG is coming tomorrow\", and tomorrow is today, a Thursday with no queued X post, so Kevin has to post the reveal by hand.",
+ "read": "Views rose 204% and engagements 192% on 7 posts, against a normal 5.9. YouTube Shorts brought in about half the views (1,818) and X brought in 1,396, led by the teaser and the @OfficialSanta post. LinkedIn shows 0 views because the tracker doesn't collect LinkedIn impressions, so only its 33 engagements are real. Followers grew by 13, with the company LinkedIn page up 8. @DevSecOpz is still down 8 for the week. Yesterday's posts are less than a day old, so their numbers will keep climbing.",
  "wins": [
   {
-   "what": "The lethal trifecta Short on @kevinjonescreates has 1,195 views, 25 likes and 4 comments in about a day. It was the top gainer yesterday with 161 new views. The same video on TikTok has 328 views, 12 likes and 2 comments.",
-   "why_it_worked": "It names one clear idea and asks viewers to check their own agent against it. People can answer in their head and in the comments, and it got the most comments of anything posted this week.",
-   "url": "https://www.youtube.com/shorts/s4Bq0bPDV0Y"
+   "what": "The @1clawAI teaser \"Something BIG is coming tomorrow?\" got 567 views and 5 comments in under a day. That is the most views and the most comments of any X post in the last 3 days.",
+   "why_it_worked": "It is announcement framing, which the weekly briefing names as your best X hook. It also left an open loop that people answered in the replies.",
+   "url": "https://x.com/1clawAI/status/2132996620132487184"
   },
   {
-   "what": "10 meetings are booked on book.1claw.co for the next 14 days.",
-   "why_it_worked": "This is what the prior week of Origami produced: 122 reached, 22 replies, 13 positive. It shows the outreach works when it is actually sending.",
-   "url": "https://book.1claw.co"
+   "what": "YouTube Shorts are your strongest channel. The encryption Short was the top gainer yesterday with 141 new views. The lethal trifecta Short is at 1,222 views and 26 likes, and YouTube added 17 followers this week.",
+   "why_it_worked": "Shorts keep reaching new people for days after posting, while X posts fade after day one. The same clip posted to X got 57 new views yesterday, against 141 on YouTube.",
+   "url": "https://www.youtube.com/shorts/9kfLRdinze4"
   }
  ],
  "misses": [
   {
-   "what": "Origami outreach has nearly stopped. 3 people were reached yesterday and 26 over 7 days, against about 17 a day the week before. That gave 1 positive reply in 7 days versus 13.",
-   "lesson": "The calendar runs about a week behind outreach. Every quiet day now is a missing call next week. It needs fixing before any content work.",
-   "url": "https://book.1claw.co"
+   "what": "The encryption Short caption went to Kevin's LinkedIn unchanged, as a question with five hashtags. It got 2 likes and 0 comments.",
+   "lesson": "This is exactly the bottom 10 pattern from the weekly briefing. When a Short goes to LinkedIn, rewrite the caption as a plain statement with no hashtags, or don't post it there.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_hacks-hack-hackers-activity-7538395429600952320-1avA"
   },
   {
-   "what": "Video cross posts on LinkedIn keep opening with a short question and piling on hashtags. 'What does your agent have access to?' got 4 likes, and the 'Hackers love AI Agents' post with 5 hashtags ran at 0.75 lift. The Dec 15 X queue post repeats the pattern: a question under 120 characters with 5 hashtags.",
-   "lesson": "The briefing confirmed this across two tests: question openers on LinkedIn get about a quarter of normal reach, and 3 or more hashtags cost about 10 points. Video captions need the same writer rules as text posts: lead with the fact, 120+ characters, 0 to 2 hashtags.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_what-does-your-agent-have-access-to-activity-7538069332510052352-wiZQ"
+   "what": "Origami leads fell sharply. In the last 7 days you got 4 replies and 1 positive reply from 44 people, against 21 replies and 12 positive from 104 the week before.",
+   "lesson": "This is not just lower volume. The reply rate dropped from 20% to 9%, and the positive rate dropped from 12% to 2%. Now that sends have restarted, check whether the audience or the opening message changed from the week that worked.",
+   "url": ""
   }
  ],
  "today": [
   {
-   "move": "Spend 15 minutes in Origami Autopilot finding exactly why sends stopped, then fix it",
-   "why": "26 reached in 7 days versus 122, and 3 yesterday. This has been on the list since Dec 12 and still isn't done. I am repeating it because it never happened, not because it failed. Instead of 'find out why', here is a checklist.",
-   "how": "Open Origami Autopilot and check these in order, stopping at the first one that explains it. 1. To dos and approvals: approve any held messages. 2. Plays: if 'Security leaders who reacted to AI agent posts' or another play is paused for running out of leads, fetch more leads on it and resume. 3. Daily budget and credits: top up if empty. 4. Sender: make sure your LinkedIn account is connected and not limited. Then reply to the 1 positive reply from this week if it hasn't been answered yet: 'Thanks for getting back to me. What are you using agents for right now, and how are you handling the keys they need to get work done?'",
-   "metric": "leads"
-  },
-  {
-   "move": "Post the lethal trifecta as a long native LinkedIn post written by you",
-   "why": "The trifecta is your best idea this week (1,195 YouTube views, 4 comments). The article test has run 27 days with 0 tries, and the two articles on record averaged nearly 3x median reach. This post also follows the LinkedIn rules: story opening, no question opener, no hashtags, well over 120 characters. I left out the report link because link posts averaged 2.2 likes against 4.1 without.",
-   "how": "Paste this:\n\nOur lethal trifecta Short just passed 1,000 views on YouTube in two days, so here is the longer version.\n\nAn AI agent becomes dangerous when it has three things at once.\n\n1. Access to private data, like your inbox, your code, or your customer records.\n2. Exposure to untrusted content, like a web page, a PDF, or an email from a stranger.\n3. A way to send data out, like a web request, an email, or a pull request.\n\nAny one of these is fine. Two is manageable. With all three, a single hidden instruction in a web page can tell your agent to collect secrets and send them to an attacker. The agent is not broken when this happens. It is doing exactly what it was told, just by the wrong person.\n\nMost teams I talk to built all three into their first agent without noticing, because each one shows up as a useful feature.\n\nThe answer is not to give up on agents. It is to break the chain. Keep long lived keys out of the agent entirely, scope every credential to one task, and put a check in front of anything that sends data outside.\n\nIf you have an agent in production, which of the three would you remove first?",
+   "move": "Post the reveal as a quote of the teaser, and answer the 5 comments",
+   "why": "The teaser has 567 views and 5 comments, and it promised something today. There is no queued X post on Thursday, so if Kevin doesn't post it, nothing goes out. Announcement framing is your best X hook, beating bold claims by 0.29 median lift.",
+   "how": "1. Reply now to each of the 5 commenters: \"Going live in a few hours. Any guesses what it is?\" 2. When it's ready, quote the teaser from @1clawAI. Fill in the brackets: \"It's live. [Name] is now available: [one sentence on what it does for an AI agent, with a number if you have one]. Thanks to everyone who guessed in the replies.\" Use 1 hashtag at most. 3. Go back to each commenter: \"It's out, link in the quote above. Would love your take.\" 4. Quote it from @DevSecOpz with one plain line: \"We've been building this for a while. Happy to answer questions here.\"",
    "metric": "engagement"
   },
   {
-   "move": "Quote the @1clawAI trifecta post from @DevSecOpz with your own take",
-   "why": "@DevSecOpz lost 9 followers this week, the worst of any account. The trifecta video drew 10 likes on @1clawAI but never reached your personal followers. A personal take that leads with the fact and runs over 120 characters, with no hashtags, follows the X writer rules.",
-   "how": "On X as @DevSecOpz, quote https://x.com/1clawAI/status/2132304159336460660 with:\n\nSimon Willison calls it the lethal trifecta: an agent that can read your private data, reads untrusted content, and can send data out. Most first agents I review have all three. Remove one before you ship.\n\nThen reply to the 1 comment on the Dec 15 @1clawAI post while you're on X.",
-   "metric": "followers"
+   "move": "Pin a question comment on the encryption Short on YouTube",
+   "why": "It gained 141 views yesterday, the most of any post, but has only 3 likes and no comments. The trifecta Short, which has comments, earned 26 likes on 1,222 views. YouTube is also your fastest growing account, up 17 followers this week.",
+   "how": "Open https://www.youtube.com/shorts/9kfLRdinze4 and post this comment, then pin it: \"Most agents we look at hold one API key that can reach everything. If a single prompt injection lands, that key is gone. How many keys does your agent hold right now: one, a few, or no idea?\" Reply to every answer today with one follow-up question.",
+   "metric": "engagement"
+  },
+  {
+   "move": "Answer yesterday's Origami reply and compare this week's opener with the prior week's",
+   "why": "Sends restarted, with 26 people reached yesterday, but only 1 reply came in. The positive rate fell from 12% to 2%, so the message or the audience changed.",
+   "how": "1. Answer the reply within the hour: \"Thanks for getting back to me. Curious, how are your agents getting credentials today, env vars or something more locked down?\" 2. In Origami, put the opening message and the target list from the week before Dec 9 next to the current ones. If either changed, switch back to the old version and leave it for 3 days.",
+   "metric": "leads"
   }
  ],
  "followup": [
   {
-   "move": "Find out why Origami reach dropped / get Origami sending again (Dec 12 and Dec 14)",
-   "result": "Not done. Reach went from 122 to 26 over 7 days, and yesterday was 3. Positive replies are 1 versus 13. Repeated today with a specific checklist."
-  },
-  {
-   "move": "Answer the positive Origami replies (Dec 12 and Dec 14)",
-   "result": "Can't verify from the data. Only 1 positive reply came in during the last 7 days, so it is one message to check today."
-  },
-  {
-   "move": "Record and post hacker trick number two as a Short (Dec 12 and Dec 13)",
-   "result": "No trick two post shows up. The trifecta Short went out on Dec 14 instead and became the top gainer, so the slot was not wasted. Dropping trick two in favor of the trifecta."
-  },
-  {
-   "move": "Record and post part two of the lethal trifecta Short (Dec 14)",
-   "result": "Unclear. One YouTube and one TikTok post went out Dec 15, but the tracker has no text for them. The only Dec 15 post with text is the X 'agent encryption' video. If part two isn't recorded yet, it is still worth doing this week."
-  },
-  {
-   "move": "Pin a comment on the 'Hackers know some tricks' Short and on the trifecta Short, and reply to all comments (Dec 12 and Dec 14)",
-   "result": "Can't tell. The tracker doesn't record your own replies or pins. Trifecta comments are still 4 on YouTube and 2 on TikTok."
+   "move": "Record and post hacker trick number two as a Short (Dec 13)",
+   "result": "This probably happened as the Dec 15 encryption Short. It has 375 YouTube views and was yesterday's top gainer, but only 119 views on TikTok."
   },
   {
    "move": "Write a short native LinkedIn post about the contest closing (Dec 13)",
-   "result": "Not done. No contest post appears on LinkedIn, and the contest closes today, so this one is moot."
+   "result": "No contest post shows up in the LinkedIn data, so it looks like this did not happen."
   },
   {
-   "move": "Send one question before each booked call (Dec 13)",
-   "result": "No data either way. With 10 calls booked, it is still worth doing if you skipped it."
+   "move": "Send one question before each call to people booked on book.1claw.co (Dec 13)",
+   "result": "There's no data on this. 9 meetings are booked for the next 14 days, so it's still worth doing."
+  },
+  {
+   "move": "Get Origami sending again and answer the 2 positive replies (Dec 14)",
+   "result": "Sending is back: 26 people were reached yesterday, more than half of the week's 44. Replies have not recovered (1 reply, 0 positive)."
+  },
+  {
+   "move": "Record and post part two of the lethal trifecta Short (Dec 14)",
+   "result": "No part two was posted. Part one is still your top Short at 1,222 views, so it remains a good idea, but it has been suggested twice and not done."
+  },
+  {
+   "move": "Pin a comment on the trifecta Short and reply to all 6 comments (Dec 14)",
+   "result": "This can't be checked from the data. The Short shows 4 comments on YouTube and 2 on TikTok."
+  },
+  {
+   "move": "Spend 15 minutes in Origami Autopilot finding why sends stopped, then fix it (Dec 15)",
+   "result": "This worked. 26 people were reached yesterday, after 18 in the 6 days before."
+  },
+  {
+   "move": "Post the lethal trifecta as a long native LinkedIn post written by you (Dec 15)",
+   "result": "This did not happen. The only LinkedIn posts on Dec 15 were the hashtag cross post and the company post."
+  },
+  {
+   "move": "Quote the @1clawAI trifecta post from @DevSecOpz with your own take (Dec 15)",
+   "result": "No @DevSecOpz posts appear. That account is flat today and down 8 for the week."
   }
  ],
- "dashboard_idea": "Pull Origami status per campaign every day: messages sent, whether the play is active or paused and why (out of leads, budget, approval needed, sender limited), and how many messages are waiting for approval. The drop has been visible for 4 mornings, but only as a falling total with no cause. With the cause on the board, the fix becomes a 2 minute action instead of an investigation.",
- "watch": "Origami people reached tomorrow. Progress is 15 or more in a day, back near last week's pace of about 17 a day. Anything under 5 means the fix didn't take."
+ "dashboard_idea": "Collect LinkedIn impressions for Kevin's posts and the company page. Today they show as 0 or null, which hides LinkedIn's real reach, drags the overall engagement rate down, and means new LinkedIn posts never get a lift score. Also add a flag for whether each post was automated or written by Kevin, so the two can be compared.",
+ "watch": "Origami replies tomorrow. If sends stay above 20 a day, progress is at least 2 replies and 1 positive reply in a single day, which would mean the rate is recovering and not just the volume."
 }
