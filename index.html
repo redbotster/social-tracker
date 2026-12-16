@@ -35,6 +35,15 @@
   .num { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .sub { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .up { color: var(--up); } .down { color: var(--down); }
+  .score { display: inline-block; min-width: 34px; padding: 2px 6px; border-radius: 6px; font-weight: 600; color: #FAFAFA; text-align: center; font-variant-numeric: tabular-nums; }
+  .score.new { background: #2A272E; color: var(--muted); font-weight: 500; }
+  .heat { border-collapse: separate; border-spacing: 3px; width: 100%; font-size: 13px; }
+  .heat td { text-align: center; padding: 8px 4px; border-radius: 6px; color: #FAFAFA; font-variant-numeric: tabular-nums; }
+  .heat td.empty { background: #1A181D; color: #5A5560; }
+  .heat th { color: var(--muted); font-weight: 500; font-size: 12px; padding: 4px; }
+  .heat td small { display: block; opacity: .75; font-size: 11px; }
+  .scale { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin: 8px 0; }
+  .scale i { display: inline-block; width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, hsl(120 60% 40%), hsl(60 70% 42%), hsl(0 76% 50%)); }
   .card.pending { border-style: dashed; }
   .card.pending .num { font-size: 15px; font-weight: 500; color: var(--muted); }
   svg.spark { width: 100%; height: 36px; display: block; }
@@ -295,6 +304,7 @@
     <h2>Top videos</h2>
     <div class="kpis" id="vkpis" aria-label="Videos this week at a glance" style="margin-bottom:16px"></div>
     <p class="sub" id="vid-note"></p>
+    <div class="scale"><span>Score</span><span>1</span><i></i><span>100 (best)</span><span>· vs the same platform and format; items under a day old show "new"</span></div>
     <div class="controls" id="vidplat" role="group" aria-label="Filter videos by platform">
       <button type="button" data-plat="" aria-pressed="true">All</button>
       <button type="button" data-plat="youtube" aria-pressed="false">YouTube</button>
@@ -304,14 +314,29 @@
     <div class="tablebox"><table id="t-vid"><thead><tr>
       <th>Video</th>
       <th class="n" data-vsort="posted_at" tabindex="0">Posted</th>
-      <th class="n active" data-vsort="views" tabindex="0">Views</th>
+      <th class="n" data-vsort="views" tabindex="0">Views</th>
       <th class="n" data-vsort="likes" tabindex="0">Likes</th>
       <th class="n" data-vsort="comments" tabindex="0">Comments</th>
       <th class="n" data-vsort="shares" tabindex="0">Shares</th>
       <th class="n" data-vsort="eng" tabindex="0">Engagement</th>
       <th class="n" data-vsort="lift" tabindex="0" title="Reach vs that account's normal. Compares fairly across platforms.">Lift</th>
+      <th class="n active" data-vsort="score" tabindex="0" title="Overall score, 1 to 100, against other content on the same platform and format. 100 (red) is the best.">Score</th>
     </tr></thead><tbody></tbody></table></div>
     <button type="button" class="more" id="vid-more" hidden></button>
+  </section>
+
+  <section id="s-times" data-tab="content" style="order:11">
+    <h2>Best times to post</h2>
+    <p class="sub" id="times-note"></p>
+    <div class="controls" id="timeplat" role="group" aria-label="Filter times by platform">
+      <button type="button" data-plat="" aria-pressed="true">All</button>
+      <button type="button" data-plat="tiktok" aria-pressed="false">TikTok</button>
+      <button type="button" data-plat="youtube" aria-pressed="false">YouTube</button>
+      <button type="button" data-plat="linkedin" aria-pressed="false">LinkedIn</button>
+      <button type="button" data-plat="x" aria-pressed="false">X</button>
+    </div>
+    <div class="tablebox" style="padding:8px"><table class="heat" id="t-heat"><thead></thead><tbody></tbody></table></div>
+    <details class="about"><summary>How to read this</summary><p class="note">Each cell is the median score of everything posted in that day and time slot (Central time), with the number of posts under it. Score is 1 to 100 against other content on the same platform and format, so platforms compare fairly. Cells with one post are a hint, not a rule. Slots: Early is 5 to 9 AM, Morning 9 to noon, Midday noon to 3 PM, Afternoon 3 to 6 PM, Evening 6 to 10 PM, Late 10 PM to 5 AM.</p></details>
   </section>
 
   <section id="s-posts" data-tab="content" style="order:12">
@@ -323,6 +348,7 @@
     </div>
     <div class="tablebox"><table id="t-posts"><thead><tr>
       <th>Post</th>
+      <th class="n" data-sort="score" tabindex="0" title="Overall score, 1 to 100, against other content on the same platform and format. 100 (red) is the best.">Score</th>
       <th class="n" data-sort="posted_at" tabindex="0">Posted</th>
       <th class="n active" data-sort="views" tabindex="0">Views</th>
       <th class="n" data-sort="likes" tabindex="0">Likes</th>
@@ -376,11 +402,12 @@
     const xy = pts.map((p, i) => [ (i / (pts.length - 1)) * 196 + 2, 32 - ((n(p[1]) - lo) / span) * 28 ]);
     const line = document.createElementNS(NS, "polyline");
     line.setAttribute("points", xy.map((p) => p.join(",")).join(" "));
-    line.setAttribute("fill", "none"); line.setAttribute("stroke", "#E21D20"); line.setAttribute("stroke-width", "1.5");
+    const upC = vals[vals.length - 1] > vals[0] ? "#3FB37F" : "#E21D20";
+    line.setAttribute("fill", "none"); line.setAttribute("stroke", upC); line.setAttribute("stroke-width", "1.5");
     line.setAttribute("vector-effect", "non-scaling-stroke");
     const dot = document.createElementNS(NS, "circle");
     const last = xy[xy.length - 1];
-    dot.setAttribute("cx", last[0]); dot.setAttribute("cy", last[1]); dot.setAttribute("r", "2.5"); dot.setAttribute("fill", "#E21D20");
+    dot.setAttribute("cx", last[0]); dot.setAttribute("cy", last[1]); dot.setAttribute("r", "2.5"); dot.setAttribute("fill", upC);
     svg.append(line, dot);
     svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Followers over time");
     return svg;
@@ -421,12 +448,74 @@
       el("a", { href: p.url, target: "_blank", rel: "noopener" }, p.text || "(untitled)"));
   }
 
+  // ---- overall score (1-100) + posting times (2026-12-15) ----
+  const CT = "America/Chicago";
+  const ctParts = (iso) => { if (!iso || iso.length <= 10) return null; const d = new Date(iso); if (isNaN(d)) return null;
+    const f = new Intl.DateTimeFormat("en-US", { timeZone: CT, weekday: "short", hour: "numeric", hour12: false }).formatToParts(d);
+    const g = (t) => (f.find((x) => x.type === t) || {}).value; return { wd: g("weekday"), h: parseInt(g("hour")) % 24 }; };
+  const whenTxt = (iso) => { if (!iso) return "–"; if (iso.length <= 10) return iso;
+    const d = new Date(iso); if (isNaN(d)) return iso.slice(0, 10);
+    return new Intl.DateTimeFormat("en-US", { timeZone: CT, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(d) + " CT"; };
+  const scoreColor = (v) => `hsl(${Math.round(120 * (1 - (v - 1) / 99))} ${v > 50 ? 76 : 60}% ${v > 50 ? 46 : 38}%)`;
+  let SCORES = null;
+  function buildScores() {
+    SCORES = {};
+    const grp = {};
+    const fam = (p) => p.platform + ":" + ((p.kind === "video" || p.kind === "short") ? p.kind : "post");
+    const engc = (p) => (n(p.likes) || 0) + 3 * (n(p.comments) || 0) + 2 * (n(p.shares) || 0);
+    for (const p of DATA.posts) { if (p.platform === "youtube" && (p.posted_at || "") < "2026") continue; (grp[fam(p)] = grp[fam(p)] || []).push(p); }
+    const pct = (arr, v) => { if (arr.length < 2) return 0.5; let lo = 0, eq = 0; for (const a of arr) { if (a < v) lo++; else if (a === v) eq++; } return (lo + 0.5 * (eq - 1)) / (arr.length - 1); };
+    for (const ps of Object.values(grp)) {
+      const views = ps.map((p) => n(p.views)).filter((v) => v != null), engs = ps.map(engc);
+      for (const p of ps) {
+        const pe = pct(engs, engc(p)), pv = n(p.views) != null && views.length > 1 ? pct(views, n(p.views)) : null;
+        const raw = pv == null ? pe : 0.6 * pv + 0.4 * pe;
+        const young = p.posted_at && Date.now() - Date.parse(p.posted_at) < 864e5;
+        SCORES[p.url] = young ? "new" : Math.max(1, Math.min(100, Math.round(1 + 99 * raw)));
+      }
+    }
+  }
+  const scoreOf = (p) => { if (!SCORES) buildScores(); const v = SCORES[p.url]; return v === undefined ? null : v; };
+  const scoreNum = (p) => { const v = scoreOf(p); return typeof v === "number" ? v : null; };
+  function scoreCell(p) {
+    const v = scoreOf(p);
+    if (v === null) return el("td", { class: "n" }, "–");
+    if (v === "new") return el("td", { class: "n" }, el("span", { class: "score new", title: "Under a day old, not scored yet" }, "new"));
+    return el("td", { class: "n" }, el("span", { class: "score", style: `background:${scoreColor(v)}`, title: `Score ${v} of 100` }, v));
+  }
+  let timePlat = "";
+  const SLOTS = [["Early", 5, 9], ["Morning", 9, 12], ["Midday", 12, 15], ["Afternoon", 15, 18], ["Evening", 18, 22], ["Late", 22, 29]];
+  const slotOf = (h) => SLOTS.findIndex(([, a, b]) => (h >= a && h < b) || (h + 24 >= a && h + 24 < b));
+  function renderTimes() {
+    if (!DATA) return;
+    const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], cells = {};
+    let used = 0;
+    for (const p of DATA.posts) {
+      if (timePlat && p.platform !== timePlat) continue;
+      const s = scoreNum(p), t = ctParts(p.posted_at); if (s == null || !t) continue;
+      const k = t.wd + "|" + slotOf(t.h); (cells[k] = cells[k] || []).push(s); used++;
+    }
+    const med = (a) => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+    document.querySelector("#t-heat thead").replaceChildren(el("tr", null, el("th", null, ""), ...SLOTS.map(([nm]) => el("th", null, nm))));
+    document.querySelector("#t-heat tbody").replaceChildren(...DAYS.map((d) => el("tr", null, el("th", { style: "text-align:left" }, d),
+      ...SLOTS.map((_, i) => { const a = cells[d + "|" + i]; if (!a) return el("td", { class: "empty" }, "·");
+        const m = Math.round(med(a)); return el("td", { style: `background:${scoreColor(Math.max(1, m))}`, title: `${d} ${SLOTS[i][0]}: median score ${m} from ${a.length} post${a.length > 1 ? "s" : ""}` }, m, el("small", null, a.length + (a.length > 1 ? " posts" : " post"))); }))));
+    const ranked = Object.entries(cells).filter(([, a]) => a.length >= 2).map(([k, a]) => [k, med(a), a.length]).sort((x, y) => y[1] - x[1]);
+    const nm = (k) => { const [d, i] = k.split("|"); return `${d} ${SLOTS[i][0].toLowerCase()}`; };
+    const best = ranked.slice(0, 3).map(([k, m, c]) => `${nm(k)} (${Math.round(m)}, ${c} posts)`), worst = ranked.slice(-2).reverse().map(([k, m, c]) => `${nm(k)} (${Math.round(m)})`);
+    document.getElementById("times-note").textContent = used ? `Based on ${used} posts with an exact posting time. Strongest slots with at least 2 posts: ${best.join(", ") || "not enough data yet"}.${ranked.length > 4 ? " Weakest: " + worst.join(", ") + "." : ""}` : "No posts with an exact posting time yet.";
+  }
+  document.getElementById("timeplat").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-plat]"); if (!b) return;
+    timePlat = b.dataset.plat; document.querySelectorAll("#timeplat button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); renderTimes();
+  });
+
   function renderPosts() {
     const cut = days ? Date.now() - days * 864e5 : 0;
     let rows = DATA.posts.filter((p) => p.platform !== "youtube" && (!days || (p.posted_at && Date.parse(p.posted_at) >= cut)));
     const LB = (INS && INS.lift_by_url) || {};
     rows = rows.map((p) => ({ ...p, lift: (LB[p.url] || {}).lift ?? null, vel: (LB[p.url] || {}).vel || {}, promoted: (LB[p.url] || {}).promoted, lc: (LB[p.url] || {}).link_clicks, pc: (LB[p.url] || {}).profile_clicks,
-      clicks: (LB[p.url] || {}).profile_clicks == null ? null : ((LB[p.url] || {}).link_clicks || 0) + (LB[p.url] || {}).profile_clicks, eng: n(p.views) ? ((n(p.likes) || 0) + (n(p.comments) || 0) + (n(p.shares) || 0)) / n(p.views) : null }));
+      clicks: (LB[p.url] || {}).profile_clicks == null ? null : ((LB[p.url] || {}).link_clicks || 0) + (LB[p.url] || {}).profile_clicks, score: scoreNum(p), eng: n(p.views) ? ((n(p.likes) || 0) + (n(p.comments) || 0) + (n(p.shares) || 0)) / n(p.views) : null }));
     rows.sort((a, b) => {
       const av = a[sortKey], bv = b[sortKey];
       if (sortKey === "posted_at") return String(bv || "").localeCompare(String(av || ""));
@@ -435,7 +524,8 @@
     const tb = document.querySelector("#t-posts tbody");
     tb.replaceChildren(...(rows.length ? rows.slice(0, postsAll ? 150 : 15).map((p) => el("tr", null,
       postCell(p),
-      el("td", { class: "n" }, p.posted_at ? p.posted_at.slice(0, 10) : "–"),
+      scoreCell(p),
+      el("td", { class: "n" }, whenTxt(p.posted_at)),
       el("td", { class: "n" }, show(p.views)),
       el("td", { class: "n" }, show(p.likes)),
       el("td", { class: "n" }, show(p.comments)),
@@ -444,7 +534,7 @@
       el("td", { class: "n" }, p.promoted ? el("span", { class: "pill paid", title: p.promoted === "confirmed" ? "Paid promotion (X confirms). Lift uses organic views only." : "Looks paid: huge views with almost no engagement. Not scored." }, p.promoted === "confirmed" ? "paid" : "paid?") : null, p.promoted === "likely" ? "" : liftTxt(p.lift)),
       el("td", { class: "n sub" }, ["d1", "d3", "d7"].map((k) => p.vel[k] == null ? "–" : compact.format(p.vel[k])).join(" / ")),
       el("td", { class: "n sub" }, p.pc == null ? "–" : `${p.lc == null ? "–" : p.lc} / ${p.pc}`))) :
-      [el("tr", null, el("td", { colspan: "10", class: "sub" }, "No tracked posts in this window."))]));
+      [el("tr", null, el("td", { colspan: "11", class: "sub" }, "No tracked posts in this window."))]));
     moreBtn("posts-more", Math.min(rows.length, 150), 15, postsAll, () => { postsAll = !postsAll; renderPosts(); });
   }
 
@@ -469,8 +559,10 @@
       el("td", { class: "n up" }, "+" + fmt.format(n(p.views_gain))), el("td", { class: "n" }, show(p.views)), el("td", { class: "n" }, show(p.likes)))) :
       [el("tr", null, el("td", { colspan: "4", class: "sub" }, "Needs two daily snapshots. Check back tomorrow."))]));
 
+    SCORES = null;
     renderPosts();
     renderVideos();
+    renderTimes();
     renderKpis(d);
     renderReport(d.report);
     showTab(document.body.dataset.tab || curTab());
@@ -502,14 +594,14 @@
 
   // Top videos (Kevin 2026-12-01): every 2026 video/short on YouTube, TikTok and LinkedIn.
   // Old personal YouTube uploads (no 2026 date) stay out. LinkedIn reports no views, so it ranks by likes + comments.
-  let vidPlat = "", vidSort = "views", vidAll = false, postsAll = false;
+  let vidPlat = "", vidSort = "score", vidAll = false, postsAll = false;
   function renderVideos() {
     if (!DATA) return;
     const LB = (INS && INS.lift_by_url) || {};
     let vs = DATA.posts.filter((p) => (p.kind === "video" || p.kind === "short") && p.posted_at && p.posted_at >= "2026-01-01")
       .map((p) => ({ ...p, lift: (LB[p.url] || {}).lift ?? null,
         eng: n(p.views) ? ((n(p.likes) || 0) + (n(p.comments) || 0) + (n(p.shares) || 0)) / n(p.views) : null,
-        li: (n(p.likes) || 0) + 3 * (n(p.comments) || 0) }));
+        li: (n(p.likes) || 0) + 3 * (n(p.comments) || 0), score: scoreNum(p) }));
     const avg = (pl, k) => { const a = vs.filter((p) => pl(p) && n(p[k]) != null); return a.length ? Math.round(a.reduce((s, p) => s + n(p[k]), 0) / a.length) : null; };
     const yt = avg((p) => p.platform === "youtube" && p.kind === "short", "views"), tt = avg((p) => p.platform === "tiktok", "views"), ll = avg((p) => p.platform === "linkedin", "likes");
     document.getElementById("vid-note").textContent = `${vs.length} videos since Jan 1. Average views: YouTube Shorts ${yt == null ? "–" : fmt.format(yt)}, TikTok ${tt == null ? "–" : fmt.format(tt)}. LinkedIn shows no views, only likes (average ${ll == null ? "–" : ll}), so in the LinkedIn view it ranks by likes plus comments.`;
@@ -521,14 +613,15 @@
     });
     document.querySelector("#t-vid tbody").replaceChildren(...(vs.length ? vs.slice(0, vidAll ? 60 : 10).map((p) => el("tr", null,
       postCell(p),
-      el("td", { class: "n" }, p.posted_at.slice(0, 10)),
+      el("td", { class: "n" }, whenTxt(p.posted_at)),
       el("td", { class: "n" }, show(p.views)),
       el("td", { class: "n" }, show(p.likes)),
       el("td", { class: "n" }, show(p.comments)),
       el("td", { class: "n" }, show(p.shares)),
       el("td", { class: "n" }, p.eng === null ? "–" : (p.eng * 100).toFixed(1) + "%"),
-      el("td", { class: "n" }, liftTxt(p.lift)))) :
-      [el("tr", null, el("td", { colspan: "8", class: "sub" }, "No videos tracked yet."))]));
+      el("td", { class: "n" }, liftTxt(p.lift)),
+      scoreCell(p))) :
+      [el("tr", null, el("td", { colspan: "9", class: "sub" }, "No videos tracked yet."))]));
     moreBtn("vid-more", vs.length, 10, vidAll, () => { vidAll = !vidAll; renderVideos(); });
   }
   function moreBtn(id, total, shown, open, fn) {
@@ -592,7 +685,7 @@
     if (vals.length < 2) return svg;
     const mx = Math.max(...vals, 1), pts = vals.map((v, i) => [i * 200 / (vals.length - 1), 26 - (v / mx) * 24]);
     const pl = document.createElementNS(NS, "polyline"); pl.setAttribute("points", pts.map((q) => q.join(",")).join(" "));
-    pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "#E21D20"); pl.setAttribute("stroke-width", "2"); pl.setAttribute("vector-effect", "non-scaling-stroke");
+    pl.setAttribute("fill", "none"); pl.setAttribute("stroke", vals[vals.length - 1] > vals[0] ? "#3FB37F" : "#E21D20"); pl.setAttribute("stroke-width", "2"); pl.setAttribute("vector-effect", "non-scaling-stroke");
     svg.append(pl); return svg;
   }
   function deltaEl(cur, prev, isRate) {
