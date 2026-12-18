@@ -1,90 +1,82 @@
 {
- "date": "2026-12-17",
- "data_date": "2026-12-17",
- "headline": "Your best X post of the week, the teaser \"Something BIG is coming tomorrow?\" (952 views, 7 comments), promised a reveal for yesterday, but the tracker shows zero posts on any platform, so post the payoff first thing.",
- "read": "Views were 33% above average (2,158 vs 1,620), almost all from two @1clawAI posts on X: the teaser and the Santa post gained 818 views between them. The YouTube API key Short added another 200. Engagements were flat (+3%) because nothing new went out. The tracker logged 0 posts against a 7 a day average, and that includes the daily automated LinkedIn post, so either the flows did not run or the scrape missed them. LinkedIn views show 0 because LinkedIn does not report views, so that is not a drop. On leads, Origami is sending again (32 people reached yesterday), but the reply rate fell from 19% the prior week (18 of 95) to 7% this week (5 of 69).",
+ "date": "2026-12-18",
+ "data_date": "2026-12-18",
+ "headline": "No posts went out on any account on Dec 17 or Dec 18, even though Dec 18 was a Friday with a scheduled 1pm X slot and a daily LinkedIn post, so check the pipelines before Monday's slot is missed too.",
+ "read": "Views were up 25% and engagements up 69% with zero new posts. All of it came from Dec 15 and 16 posts still collecting: the Santa reveal on @1clawAI (+93 views) and three YouTube Shorts (+128 views between them). LinkedIn shows 0 views because it doesn't report views, not because reach fell. On LinkedIn it logged 13 engagements. Origami had its best day in two weeks with 7 replies from 33 people (21%, against 14% over the last 7 days). But @1clawAI lost 3 followers on a day it got 1,677 views, so reach on X is not turning into follows.",
  "wins": [
   {
-   "what": "The @1clawAI teaser and Santa posts hit 952 and 916 views. The last few X posts got 263 to 394. The teaser also drew 7 comments, the most on any post in the window.",
-   "why_it_worked": "Curiosity and timing, with no hashtags. The Santa post tagged a big account at a seasonal moment. Both were short, which goes against the 120 character rule, so this is worth noting: a cliffhanger works even when it is short.",
-   "url": "https://x.com/1clawAI/status/2132996620132487184"
+   "what": "Santa reveal video on @1clawAI: 1,009 views, 20 likes, 3.04 lift, still the top gainer two days later with +93 views",
+   "why_it_worked": "It went out hours after the 'Something BIG is coming' teaser, which had pulled 8 comments, so people were already waiting for it. It was framed as a reveal, which matches the briefing's finding that announcement framing beats bold claims on X.",
+   "url": "https://x.com/1clawAI/status/2133008232629305605"
   },
   {
-   "what": "The YouTube Short \"What is an API key and how many does my AI agent need?\" got 776 views and 13 likes in about a day. YouTube is the fastest growing account: +17 followers this week and +4 yesterday.",
-   "why_it_worked": "It is a plain beginner question with a concrete answer. That format carries on YouTube, where the lethal trifecta Short is also your top post at 1,129 views.",
-   "url": "https://www.youtube.com/shorts/9b7kbISrOH8"
+   "what": "Kevin's LinkedIn post welcoming interns Evanston Luu and Mikhail Shkaralevich: 33 likes, 6 comments, 11.14 lift",
+   "why_it_worked": "It was a story and announcement post that named real people, who then had a reason to engage and share. It had no question opener and no pile of hashtags. That is the exact opposite of the bottom 10 pattern.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_1claw-welcometotheteam-ai-activity-7538738989076246529-M9Dd"
   }
  ],
  "misses": [
   {
-   "what": "The reveal the teaser promised for yesterday does not show up in the tracker. The 7 people who commented have nothing to click.",
-   "lesson": "Queue the payoff post at the same time as the teaser. A teaser with no reveal teaches people to ignore the next one.",
-   "url": "https://x.com/1clawAI/status/2132996620132487184"
+   "what": "'What does your agent encryption look like? #hacks #hack #hackers #agenticai #chatgpt' cross posted to Kevin's LinkedIn: 2 likes, 0 comments, 0.5 lift",
+   "lesson": "It is a short question with 5 hashtags, the exact pattern the weekly briefing says to stop on LinkedIn. The video captions are still being copied to LinkedIn as is. Either strip LinkedIn from that cross post flow or give it a one line story opener with no hashtags.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_hacks-hack-hackers-activity-7538395429600952320-1avA"
   },
   {
-   "what": "The LinkedIn post \"What does your agent encryption look like? #hacks #hack #hackers...\" got 2 likes at 0.5 lift. The same caption on TikTok ran at 0.47.",
-   "lesson": "This is the exact pattern the briefing says to stop: a short question with lots of hashtags, copied from X. The AI Hulud incident post that opened with the facts ran at 2.0 lift on the same account that week.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_hacks-hack-hackers-activity-7538395429600952320-1avA"
+   "what": "@1clawAI went down 3 followers yesterday and 5 this week, while its two best posts in weeks (3.04 and 2.95 lift) kept getting views",
+   "lesson": "Viral posts with no reason to follow just give you views. Profile visitors need a pinned post and a clear line on what they get by following.",
+   "url": "https://x.com/1clawAI/status/2132996620132487184"
   }
  ],
  "today": [
   {
-   "move": "Post the reveal as a quote of the teaser on @1clawAI and answer all 7 comments",
-   "why": "The teaser is your top post this week (952 views, 7 comments) and is still gaining views (+385 yesterday). Each new viewer finds a promise with no payoff. I suggested this on 12-16, but there is no sign it happened, so I am repeating it.",
-   "how": "1. Open the teaser. If the reveal is already there and the tracker just missed it, skip to step 3. 2. Quote the teaser with this text, filling in the bracket: \"It's here. [Name of the thing] is now live. [One sentence on what it does for teams running AI agents.] Thank you to everyone who replied yesterday and waited for this.\" Use no hashtags. Add an image if you have one, because that also counts for the X image test. 3. Reply to each of the 7 comments: \"It's live. Full details here: [link to your quote post]. Curious what you think.\" 4. Also answer the 2 comments on the Santa post.",
+   "move": "Find out why nothing posted on Dec 17 and 18",
+   "why": "The tracker shows 0 posts yesterday against a 7 day average of 7.3. The newest post anywhere is from Dec 16, including the founder brief (PostHog, Dec 16). Dec 18 was a Friday, so the 1pm X queue slot should have fired, and LinkedIn should have posted on both days. Engagement held up yesterday only because of the Dec 16 posts, and that tail is fading.",
+   "how": "1. Open x.com/1clawAI and Kevin's LinkedIn activity page. 2. If you see a Friday 1pm X post or a Dec 17 or 18 LinkedIn post, the tracker missed them, so flag the scraper. 3. If they are not there, open the X queue and check it isn't empty now that the contest post ended Dec 15. Then open the founder brief run log for Dec 17 and 18, find the failed run and rerun it. 4. Make sure Monday's 1pm X slot has a post in the queue.",
    "metric": "engagement"
   },
   {
-   "move": "Answer yesterday's positive Origami reply, then switch the opener back to the one that ran Dec 3 to 10",
-   "why": "The reply rate fell from 19% to 7% and positive replies fell from 10 to 2, even though sends are back. Volume is fine now. The message is the problem.",
-   "how": "1. Reply to the positive reply: \"Thanks for getting back to me. What does your setup look like today for keeping agent credentials out of prompts and code?\" Only send book.1claw.co if they already asked for a call. 2. Open the campaign in Origami. If the old opener is still saved, set it live again. If it is not, use this one: \"Hi {first_name}, curious how your team is handling credentials for the AI agents you have running. Are they sitting in env files or somewhere more locked down?\" 3. Write down the date you switched so tomorrow's reply rate can be compared against it.",
+   "move": "Answer all 7 Origami replies from yesterday, the 2 positive ones first",
+   "why": "Yesterday brought 7 replies and 2 positive replies from 33 people. That is more than half of the week's 11 replies in one day. Positive replies fell from 9 in the prior week to 4 this week, so these 2 matter. The 4 meetings on the calendar came from replies like these.",
+   "how": "If they asked for a call: 'Great, grab whatever time works for you here: book.1claw.co. Anything you want me to look at before we talk?'\nIf they were positive but did not ask for a call: 'Glad it landed. What are you building with agents right now, and who on your team owns the keys they use?'\nIf they were neutral or curious: 'Thanks for getting back to me. Quick question, how are your agents getting their API keys today? Env files, a vault, something else?'",
    "metric": "leads"
   },
   {
-   "move": "Record a short follow-up to the API key Short and post it to YouTube first",
-   "why": "YouTube gained +17 followers this week, the most of any account, and the API key Short gained 200 views yesterday. A direct follow-up catches people while the first one is still being pushed. This is a new Short, not the trifecta part two from 12-14 that was never made.",
-   "how": "Script, about 35 seconds: \"Yesterday I asked how many API keys your AI agent needs. The honest answer is fewer than it has. Here is a quick check. Open your agent config. Count every key it can read. Now count the keys it actually used this week. Every key in that gap is free access for an attacker if your agent gets prompt injected. Comment your two numbers.\" YouTube title: \"How many API keys does your AI agent actually use? #aisecurity\". Then pin this comment: \"What were your two numbers? Keys it can read versus keys it used this week.\" Post the same video to TikTok next, with no more than 2 hashtags.",
+   "move": "Pin the Santa reveal on @1clawAI and add a reply that gives people a reason to follow",
+   "why": "@1clawAI is down 5 followers this week, even though the Santa post (1,009 views, 3.04 lift) still gained 93 views yesterday. People clicking through from it land on a profile that gives them nothing to follow for.",
+   "how": "1. On the Santa post, open the three dot menu and choose Pin to profile. 2. Reply to the post with: 'We post short, plain English breakdowns of how AI agents get hacked and how to stop it, three times a week. Follow @1clawAI if that is useful.' 3. Answer the 2 comments on the Santa post and any of the 8 on the teaser you haven't answered yet.",
    "metric": "followers"
   }
  ],
  "followup": [
   {
-   "move": "Get Origami sending again and answer the 2 positive replies (12-14)",
-   "result": "Sending is fixed: 32 people were reached yesterday, against 69 for the whole week. Yesterday brought 2 replies and 1 positive."
+   "move": "Dec 15: Spend 15 minutes in Origami Autopilot finding why sends stopped, then fix it",
+   "result": "Worked. 33 people were reached yesterday, about 40% of the week's 81, and 7 replies came in. Sends are running again."
   },
   {
-   "move": "Record and post part two of the lethal trifecta Short (12-14)",
-   "result": "Did not happen. Nothing in the last 3 days is a trifecta part two."
+   "move": "Dec 15: Post the lethal trifecta as a long native LinkedIn post written by you",
+   "result": "Didn't happen. No trifecta post shows up on Dec 15 to 18. Your intern welcome post, which got 11.14 lift, shows that a post you write yourself in story form is worth doing."
   },
   {
-   "move": "Pin a comment on the trifecta Short and reply to all 6 comments (12-14)",
-   "result": "Can't tell. The Short now shows 4 comments, and its gain yesterday was negative (a recount), so there is no clear signal."
+   "move": "Dec 15: Quote the @1clawAI trifecta post from @DevSecOpz with your own take",
+   "result": "Can't tell. The tracker shows no @DevSecOpz posts. @DevSecOpz is +2 followers on the day and down 3 on the week."
   },
   {
-   "move": "Spend 15 minutes in Origami Autopilot finding why sends stopped, then fix it (12-15)",
-   "result": "Worked. Sends resumed. Not worth repeating."
+   "move": "Dec 16 and 17: Post the reveal as a quote of the teaser and answer the comments",
+   "result": "The reveal went out Dec 16 as the Santa post, hours after the teaser, and hit 3.04 lift. It wasn't a quote of the teaser, and nothing new went out on Dec 17. Comments on the teaser grew to 8. Today's move picks it up from there with the pin."
   },
   {
-   "move": "Post the lethal trifecta as a long native LinkedIn post written by you (12-15)",
-   "result": "Did not happen. No such post is tracked."
+   "move": "Dec 16: Pin a question comment on the encryption Short on YouTube",
+   "result": "No visible effect. The encryption Short gained 1 view yesterday and the tracker doesn't report its comments."
   },
   {
-   "move": "Quote the @1clawAI trifecta post from @DevSecOpz with your own take (12-15)",
-   "result": "No sign it happened. @DevSecOpz is down 6 followers this week."
+   "move": "Dec 17: Answer the positive Origami reply, then switch the opener back to the Dec 3 to 10 version",
+   "result": "Promising but only one day of data. Yesterday's reply rate was 21%, close to the prior week's 23% and well above this week's 14%. If the opener was switched on Dec 17, keep it."
   },
   {
-   "move": "Post the reveal as a quote of the teaser, and answer the 5 comments (12-16)",
-   "result": "No posts were tracked yesterday, so it looks like this did not happen. It is repeated today because the teaser is still your top post."
-  },
-  {
-   "move": "Pin a question comment on the encryption Short on YouTube (12-16)",
-   "result": "Too early to tell. The Short gained 44 views yesterday and has 3 likes."
-  },
-  {
-   "move": "Answer yesterday's Origami reply and compare this week's opener with the prior week's (12-16)",
-   "result": "The comparison is now clear: 7% reply rate versus 19%. Today's move acts on it."
+   "move": "Dec 17: Record a short follow up to the API key Short and post it to YouTube first",
+   "result": "Didn't happen. No new YouTube upload since Dec 16. The API key Short is still gaining (+53 views yesterday, 829 total), so it is still worth recording next week."
   }
  ],
- "dashboard_idea": "Add a pipeline health row for each automated flow (the X queue, the LinkedIn founder brief, the founder voice flow, the contest). Show the last successful post time and turn the row red when a scheduled slot is missed. Then a day like yesterday shows up as \"LinkedIn flow did not run\" rather than an unexplained 0 posts.",
- "watch": "Origami reply rate on tomorrow's sends after the opener switch. Progress means at least 3 replies per 30 people reached (10% or better), up from this week's 7%."
+ "dashboard_idea": "Add an automation heartbeat row that lists each scheduled job (X queue Mon/Wed/Fri 1pm, daily LinkedIn founder brief, weekly research run) with its last successful run and a red flag when a scheduled day passes with no post. That way a two day gap like Dec 17 and 18 shows up the same morning, and you can tell a failed post from a tracker that missed it.",
+ "watch": "Posts tracked per day. Progress is at least 1 LinkedIn post a day starting tomorrow and an X post on Monday at 1pm PT. Another zero means the pipeline is still broken."
 }
