@@ -116,7 +116,11 @@
   .jumps a:hover { color: var(--fg); border-color: #4A4550; }
   body[data-tab] section[data-tab] { display: none; }
   body[data-tab="overview"] section[data-tab="overview"], body[data-tab="content"] section[data-tab="content"],
-  body[data-tab="working"] section[data-tab="working"], body[data-tab="growth"] section[data-tab="growth"] { display: block; }
+  body[data-tab="working"] section[data-tab="working"], body[data-tab="growth"] section[data-tab="growth"],
+  body[data-tab="outreach"] section[data-tab="outreach"] { display: block; }
+  .obar rect.pos { fill: #E21D20; } .obar rect.rch { fill: #3A3640; } .obar circle { fill: #FAFAFA; stroke: #0E0D10; stroke-width: 2; }
+  .obar text { fill: var(--muted); font-size: 11px; } .obar line { stroke: var(--line); }
+  .delta-up { color: #3FB37F; } .delta-down { color: #E21D20; }
   section[hidden] { display: none !important; }
   section { scroll-margin-top: 110px; }
   footer { order: 99; }
@@ -175,6 +179,7 @@
       <a role="tab" href="#content" data-tab="content">Videos &amp; posts</a>
       <a role="tab" href="#working" data-tab="working">What's working</a>
       <a role="tab" href="#growth" data-tab="growth">Growth &amp; niche</a>
+      <a role="tab" href="#outreach" data-tab="outreach">Outreach</a>
     </div>
     <div class="jumps" id="jumps" aria-label="On this tab"></div>
   </nav>
@@ -292,6 +297,34 @@
     <div class="tablebox"><table id="t-grow"><thead><tr><th>Day</th><th class="n">Followers</th><th class="n">Change</th><th class="n">Posts</th><th>Top post that day</th></tr></thead><tbody></tbody></table></div>
   </section>
 
+  <section id="s-out" data-tab="outreach" style="order:40" hidden>
+    <h2>Origami outreach</h2>
+    <p class="note" id="out-note"></p>
+    <div class="kpis" id="out-kpis" style="margin:10px 0"></div>
+    <h3 class="sub" style="margin:14px 0 6px;font-weight:500">People reached and positive replies, by week</h3>
+    <div class="chart"><div class="legend" id="out-legend"></div><svg class="obar" id="out-chart" width="100%" height="220" role="img" aria-label="People reached and positive replies per week"></svg></div>
+    <div class="tablebox"><table id="t-out-weeks"><thead><tr><th>Week of</th><th class="n">Reached</th><th class="n">Replies</th><th class="n">Positive</th><th class="n">Positive rate</th><th class="n">Meetings</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section id="s-out-plays" data-tab="outreach" style="order:41" hidden>
+    <h2>Plays and campaigns</h2>
+    <details class="about"><summary>How to read this</summary><p class="note">Sent counts people messaged or sent a connection request. Positive replies are Origami's own judgement and exist only for Autopilot plays. "Last 7 days" compares with the snapshot a week earlier, so it fills in after the first week of daily snapshots.</p></details>
+    <div class="tablebox"><table id="t-out-plays"><thead><tr><th>Play</th><th>Status</th><th class="n">Sent</th><th class="n">Replies</th><th class="n">Reply rate</th><th class="n">Positive</th><th class="n">Positive rate</th><th class="n">$ per positive</th><th class="n">Last 7 days</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section id="s-out-open" data-tab="outreach" style="order:42" hidden>
+    <h2>Which openers get replies</h2>
+    <details class="about"><summary>How to read this</summary><p class="note">Each row is the line that follows "Hi {name}" in the first message, with the person's name removed. Reply rate counts anyone who replied at all, among people who got that first message. Openers sent to fewer than 3 people are left out, and under about 30 people a rate can swing a lot.</p></details>
+    <div class="tablebox"><table id="t-out-open"><thead><tr><th>Opener</th><th class="n">Messaged</th><th class="n">Replied</th><th class="n">Reply rate</th><th>Used in</th><th>Since</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section id="s-out-meet" data-tab="outreach" style="order:43" hidden>
+    <h2>Meetings from Origami</h2>
+    <details class="about"><summary>How to read this</summary><p class="note">Events on Kevin's Zoho calendar (book.1claw.co bookings and invites) whose title or guests match someone Origami reached. Matching is by name, so a meeting booked under a different name can be missed. Names stay private and aren't published here.</p></details>
+    <div class="tablebox"><table id="t-out-meet"><thead><tr><th>Date</th><th>Came from</th><th>Opener they got</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section id="s-out-lane" data-tab="outreach" style="order:44" hidden>
+    <h2>LinkedIn sending room</h2>
+    <details class="about"><summary>How to read this</summary><p class="note">LinkedIn allows about 20 to 25 connection requests a day. "Used" is what Origami's last nightly run planned to send, "left open" is unused room, and "approvals waiting" is messages that won't send until someone approves them. Room left open while approvals wait means sends are stuck.</p></details>
+    <div class="tablebox"><table id="t-out-lane"><thead><tr><th>Day</th><th class="n">Used</th><th class="n">Left open</th><th class="n">Approvals waiting</th></tr></thead><tbody></tbody></table></div>
+  </section>
   <section id="s-1claw" data-tab="overview" style="order:2"><h2>1Claw accounts</h2><div class="cards" id="cards-1claw"></div></section>
   <section id="s-personal" data-tab="overview" style="order:3"><h2>Personal accounts</h2><div class="cards" id="cards-personal"></div></section>
 
@@ -565,6 +598,7 @@
     renderTimes();
     renderKpis(d);
     renderReport(d.report);
+    renderOutreach(d.outreach);
     showTab(document.body.dataset.tab || curTab());
     renderDaily();
     const when = new Date(d.generated_at);
@@ -642,7 +676,7 @@
 
 
   // ---- tabs + jump chips + KPI tiles (2026-12-01 UX pass) ----
-  const TAB_NAMES = ["overview", "content", "working", "growth"];
+  const TAB_NAMES = ["overview", "content", "working", "growth", "outreach"];
   function curTab() { const h = location.hash.slice(1); if (TAB_NAMES.includes(h)) return h;
     const s = h && document.getElementById(h); return (s && s.dataset.tab) || (function () { try { return localStorage.getItem("st-tab"); } catch (e) { return null; } })() || "overview"; }
   function showTab(t, scroll) {
@@ -704,6 +738,47 @@
     const m = {};
     for (const a of growthAccts(d).filter((a) => a.series)) for (const [dt, v] of a.series) m[dt] = (m[dt] || 0) + v;
     const days = Object.keys(m).sort(); return days.map((dt) => m[dt]);
+  }
+
+  // ---- Outreach tab (2026-12-18): daily Origami snapshot from origami_snapshot.py ----
+  function renderOutreach(o) {
+    if (!o || !o.snapshot) return;
+    const nf = v => v == null ? "–" : fmt.format(v), pct = v => v == null ? "–" : (Math.round(v * 10) / 10) + "%";
+    const td = (t, cls) => { const e = document.createElement("td"); if (cls) e.className = cls; e.textContent = t; return e; };
+    const fill = (id, rows) => { const tb = document.querySelector("#" + id + " tbody"); tb.replaceChildren(...rows.map(cells => { const tr = document.createElement("tr"); cells.forEach(c => tr.appendChild(c)); return tr; })); };
+    const S = o.snapshot;
+    ["s-out", "s-out-plays", "s-out-open", "s-out-meet", "s-out-lane"].forEach(id => document.getElementById(id).hidden = false);
+    document.getElementById("out-note").textContent = "Updated " + (o.updated || "").replace("T", " ") + ". " + (S.approvals_waiting ? S.approvals_waiting + " messages are waiting for approval in active plays." : "No messages waiting for approval.");
+    const kp = document.getElementById("out-kpis"); kp.innerHTML = "";
+    const last = (o.weeks || []).slice(-2)[0] || {};
+    [["People reached", S.total.reached, "all time"], ["Replies", S.total.replies, nf(S.last7.replies) + " in the last 7 days"],
+     ["Positive replies", S.total.positive, nf(S.last7.positive) + " in the last 7 days"], ["Meetings", S.meetings_total, "matched on the calendar"]].forEach(([k, v, d]) => {
+      const box = el("div", { class: "kpi" }); box.append(el("div", { class: "k" }, k), el("div", { class: "v" }, nf(v)), el("div", { class: "d" }, d)); kp.appendChild(box); });
+    // chart: reached (gray) behind positive (red) bars, meetings as dots; one count axis
+    const W = (o.weeks || []), svg = document.getElementById("out-chart"), NS = "http://www.w3.org/2000/svg";
+    const bw = svg.clientWidth || 640, H = 220, pad = { l: 34, r: 8, t: 10, b: 26 }, max = Math.max(1, ...W.map(w => w.reached || 0));
+    const x = i => pad.l + i * (bw - pad.l - pad.r) / W.length, colw = (bw - pad.l - pad.r) / W.length, y = v => H - pad.b - (H - pad.t - pad.b) * v / max;
+    const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    svg.replaceChildren();
+    [0, Math.round(max / 2), max].forEach(v => { svg.appendChild(mk("line", { x1: pad.l, x2: bw - pad.r, y1: y(v), y2: y(v) })); const t = mk("text", { x: pad.l - 6, y: y(v) + 4, "text-anchor": "end" }); t.textContent = v; svg.appendChild(t); });
+    W.forEach((w, i) => {
+      const cx = x(i), g = mk("g", {}), tt = mk("title", {}); tt.textContent = `Week of ${w.week}: ${nf(w.reached)} reached, ${nf(w.replies)} replies, ${nf(w.positive)} positive, ${w.meetings} meetings`;
+      g.appendChild(tt);
+      g.appendChild(mk("rect", { class: "rch", x: cx + colw * .15, width: colw * .7, y: y(w.reached || 0), height: Math.max(0, H - pad.b - y(w.reached || 0)), rx: 3 }));
+      g.appendChild(mk("rect", { class: "pos", x: cx + colw * .3, width: colw * .4, y: y(w.positive || 0), height: Math.max(0, H - pad.b - y(w.positive || 0)), rx: 3 }));
+      if (w.meetings) g.appendChild(mk("circle", { cx: cx + colw / 2, cy: y(w.meetings) - 8, r: 5 }));
+      const lb = mk("text", { x: cx + colw / 2, y: H - 8, "text-anchor": "middle" }); lb.textContent = w.week.slice(5); g.appendChild(lb);
+      svg.appendChild(g); });
+    document.getElementById("out-legend").textContent = "Gray: people reached · Red: positive replies · White dot: meetings";
+    fill("t-out-weeks", W.slice().reverse().map(w => [td(w.week), td(nf(w.reached), "n"), td(nf(w.replies), "n"), td(nf(w.positive), "n"),
+      td(w.reached ? pct(100 * w.positive / w.reached) : "–", "n"), td(nf(w.meetings), "n")]));
+    fill("t-out-plays", (o.plays || []).map(p => { const d = td(p.sent_7d == null ? "–" : `+${p.sent_7d} sent, +${p.replies_7d} replies`, "n");
+      return [td(p.name), td(p.status), td(nf(p.sent), "n"), td(nf(p.replies), "n"), td(pct(p.reply_rate), "n"), td(nf(p.positive), "n"), td(pct(p.positive_rate), "n"),
+        td(p.cost_per_positive == null ? "–" : "$" + p.cost_per_positive.toFixed(2), "n"), d]; }));
+    fill("t-out-open", (o.openers || []).map(x => [td(x.opener), td(nf(x.messaged), "n"), td(nf(x.replied), "n"), td(pct(x.reply_rate), "n"), td((x.campaigns || []).join("; ")), td(x.since)]));
+    fill("t-out-meet", (o.meetings || []).length ? o.meetings.slice().reverse().map(m => [td(m.date), td(m.campaign || ""), td(m.opener || "")])
+      : [[td("None matched yet."), td(""), td("")]]);
+    fill("t-out-lane", (o.daily || []).slice().reverse().map(x => [td(x.date), td(nf(x.used), "n"), td(nf(x.left_open), "n"), td(nf(x.approvals_waiting), "n")]));
   }
   function renderReport(r) {
     if (!r || !(r.placements || []).length) return;
