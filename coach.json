@@ -1,90 +1,82 @@
 {
- "date": "2026-12-19",
- "data_date": "2026-12-19",
- "headline": "Nothing posted anywhere yesterday or on Friday, so the automated LinkedIn flow and the Friday X slot both missed. Yesterday's 2,177 views came entirely from older posts (Dec 16 and 17), and that tail will run out within days.",
- "read": "Views were 9% above average, but 1,308 of the 2,177 came from YouTube, where the Dec 16 Shorts are still collecting views. Nothing new posted on any platform. Engagement was flat at 85, and LinkedIn shows 0 views because the tracker doesn't capture LinkedIn views, not because they dropped. Followers grew by 33 this week, all on YouTube (up 17) and the 1Claw LinkedIn page (up 13), while @1clawAI lost 5 and @DevSecOpz lost 3 after the contest ended on Dec 15.",
+ "date": "2026-12-20",
+ "data_date": "2026-12-20",
+ "headline": "Outreach reached 0 people yesterday and 13 Origami approvals are waiting, up from 3 on Friday, so clearing them is today's biggest lead lever. Your best content right now is the AI regulation Short, which is still gaining views.",
+ "read": "Views fell to 83 against a 2,072 average and posts fell to 0. Sunday had no scheduled X slot and no LinkedIn post was logged, and the 7 day average still includes the contest days. The X numbers did not update: every X post shows 0 views gained, including posts that already had 300 to 400 views. LinkedIn also shows no view counts, so only YouTube and TikTok gave real data, and both were carried by the Dec 18 regulation video. Followers rose by 33 this week, led by YouTube with 17. The two X accounts lost 9 combined after the contest ended.",
  "wins": [
   {
-   "what": "The Santa post on @1clawAI reached 1,045 views at 3.09x normal, and the same idea on the 1Claw LinkedIn page ran at 3.0x with 6 likes and 3 comments.",
-   "why_it_worked": "It was framed as an announcement and tagged a named partner (@OfficialSanta). That is the announcement hook the weekly briefing says beats bold claims, and it worked on both platforms.",
-   "url": "https://x.com/1clawAI/status/2133008232629305605"
+   "what": "The YouTube Short 'What kind of regulation is good for AI?' has reached 1,315 views, 34 likes and 2 comments. It is still adding 38 views a day, and the TikTok version has 16 likes on 196 views.",
+   "why_it_worked": "It is a broad, debatable topic with a real stake. That pulls in people outside security, and it is your top gainer on two platforms at once. It has 1.5 times the views of the API key Short posted two days earlier.",
+   "url": "https://www.youtube.com/shorts/wlKYLaiU6-M"
   },
   {
-   "what": "The YouTube Short on API keys has 849 views and still gained 20 yesterday. The same video on TikTok has 206.",
-   "why_it_worked": "A plain explainer question works as a YouTube title. YouTube is now your only account adding followers every day (4 yesterday, 17 this week).",
-   "url": "https://www.youtube.com/shorts/9b7kbISrOH8"
+   "what": "The LinkedIn post 'MLCommons published the first independent agentic security benchmark yesterday...' got 2.0 lift and 6 likes on Dec 17.",
+   "why_it_worked": "It opened with the specific fact and scope (8,476 attack tests, 13 models, 29% of runs), which matches the briefing's rule to lead with what happened.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_mlcommons-published-the-first-independent-activity-7539315546966769664-GtVb"
   }
  ],
  "misses": [
   {
-   "what": "Zero posts yesterday against a 7 day average of 8.1. Nothing has posted on any account since Dec 17, so the daily LinkedIn flow missed at least 3 days and the Friday X slot was skipped.",
-   "lesson": "The automation fails without any warning. The Dec 18 move to find out why did not fix it, so it needs an alert, not another manual check (see dashboard_idea).",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_posthog-disclosed-a-breach-from-december-activity-7538952468383174657-tha5"
+   "what": "The LinkedIn post 'What is your AI agent doing wrong? Are you logging everything it does?' got 0 likes and 0.0 lift. It went out the same day the MLCommons post got 2.0.",
+   "lesson": "This is the third confirmation that LinkedIn posts opening with a short question fail. Any LinkedIn post that opens with a question should be cut from the queue.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_what-is-your-ai-agent-doing-wrong-are-you-activity-7539468606309437441-L6Aw"
   },
   {
-   "what": "Kevin's LinkedIn valet post ran at 0.5x with 2 likes. It opened with a question and carried 5 hashtags.",
-   "lesson": "It matches the briefing's stop list exactly: question openers on LinkedIn average about a quarter of normal reach, and 3 or more hashtags pull posts down. On LinkedIn, open with a fact or a story and use no hashtags.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_hack-hackers-hacks-activity-7539055490819878914-9LRP"
+   "what": "The regulation video got 54 views on @DevSecOpz and 203 on @1clawAI, against 1,315 on YouTube.",
+   "lesson": "Pasting the Short title with 5 hashtags onto X does not carry the video's reach. On X, use a 120+ character caption with the specific point of the video and 0 to 1 hashtags.",
+   "url": "https://x.com/DevSecOpz/status/2133945769287655704"
   }
  ],
  "today": [
   {
-   "move": "Write and schedule one LinkedIn post on your personal account for Monday 8am",
-   "why": "The founder brief flow hasn't posted since Dec 16, and your own outreach data is your strongest proof point. The shared API keys question got 23 replies from 65 people (35.4%), better than your incident posts.",
-   "how": "Paste this, with no hashtags and no link:\n\nOver the last few weeks I've asked 65 people building with AI agents the same question: are your agents running on shared API keys, or does each one get its own?\n\n23 of them wrote back. That is a 35% reply rate on a cold message, which tells me this is something teams are actively wrestling with.\n\nHere is the pattern I keep hearing. One key gets created for a prototype. The prototype becomes production. Now several agents with different jobs carry the same credential, and nobody can say which agent did what.\n\nIf one of those agents gets tricked by a bad prompt, every system that key can reach is exposed.\n\nThe fix is simple. Give each agent its own key, scope it to the one job it does, and let it expire.\n\nIf your team has already split keys by agent, I would like to hear how you handled the migration.",
-   "metric": "engagement"
-  },
-  {
-   "move": "Clear the 3 Origami approvals and swap out the two weak openers",
-   "why": "You reached 79 people this week against 51 the week before, but positive replies fell from 4 to 3. Two openers are dragging the rate down. 'Quick note, are all of the agents in your organization secure?' got 3 replies from 46 (6.5%), and 'Curious how you're keeping agent credentials scoped' got 1 from 15 (6.7%). The shared keys opener gets 35.4%.",
-   "how": "Open Origami approvals. Approve any message that already opens with the shared keys question or 'Saw you've been reading up on securing AI agents'. If a message opens with either weak opener, replace its first line with: Random question I've been asking people building with AI: are your agents running on shared API keys, or does each one get its own?\nThen pause those two opener variants in their campaigns so new sends don't use them.",
+   "move": "Clear all 13 Origami approvals and answer yesterday's reply",
+   "why": "This repeats the Dec 19 move because it did not happen. Approvals grew from 3 to 13, and people reached dropped to 0 yesterday after averaging about 11 a day. Replies are up (13 this week vs 9) but positive replies are flat at 3. Openers matter: the 'shared API keys' opener gets a 35.4% reply rate on 65 sends, while 'Quick note, are all of the agents in your organization secure?' gets 6.5%.",
+   "how": "1) Answer the 1 reply from yesterday first. Paste and adjust: \"Thanks for getting back to me. Curious how you're handling it today. Is each agent on its own key, or are they sharing one?\" 2) Go through the 13 approvals. Any approval that opens with 'Quick note, are all of the agents...' or 'Curious how you're keeping agent credentials scoped...', replace the opener with: \"Random question I've been asking people building with AI: are your agents running on shared API keys, or does each one get its own?\" 3) Approve the rest as they are. Add no links and no booking link.",
    "metric": "leads"
   },
   {
-   "move": "Record a 45 second YouTube Short that answers the API key question",
-   "why": "This repeats the Dec 17 move, which never happened. No new YouTube post has gone up since Dec 16. I'm bringing it back because YouTube is the only account gaining followers every day (4 yesterday, 17 this week), and the original Short is still gaining 20 views a day.",
-   "how": "Title: One AI agent, one API key. Here is why. #aisecurity\nScript: Last week I asked how many API keys your AI agent needs. The answer is one per agent, per job. If three agents share one key and one of them gets tricked by a bad prompt, the attacker gets everything all three can touch. Separate keys let you see which agent did what, shut one off without breaking the others, and set each key to expire. One agent, one job, one key. Follow for part three.\nPost to YouTube first, then TikTok. Pin this comment on YouTube: This answers the question from my last Short. Are your agents on shared keys right now?",
+   "move": "Record a 45 second follow up to the regulation Short and post it to YouTube, then TikTok",
+   "why": "The regulation Short is the top gainer on YouTube (+38 yesterday) and on TikTok (+16). YouTube is your only clearly growing account (+17 followers this week, +4 yesterday). The API key Short was asked for on Dec 17 and Dec 19 and never recorded, so this replaces it with the topic that is actually working.",
+   "how": "Title: \"Should AI agents need a license to act for you? #aiagents\". Script: \"Last week over a thousand of you watched me ask what kind of AI regulation is good. Here is my answer. Don't regulate the model. Regulate what the agent is allowed to touch. If an agent can move money, read customer data or push code, someone should be able to show which keys it held, what it did with them, and how to shut it off in one click. That isn't red tape. It's the same rule we already use for employees. Would you sign off on that rule? Tell me in the comments.\" Post it on YouTube first, then TikTok with the same title and at most 2 hashtags.",
    "metric": "followers"
+  },
+  {
+   "move": "Answer the 2 comments on the regulation Short and pin a follow up question",
+   "why": "The regulation Short is your only post with comments that is still growing. Replies and a pinned question keep it in the feed, and the answers give you material for the next video.",
+   "how": "Reply to each of the 2 comments in one line that agrees or pushes back on their actual point, then end with: \"Where would you draw the line?\" Then post this comment and pin it: \"Follow up question: if an AI agent buys, books or deletes something on your behalf and gets it wrong, who should be responsible? You, the company that built it, or nobody? I'll answer the best replies in my next Short.\"",
+   "metric": "engagement"
   }
  ],
  "followup": [
   {
-   "move": "Post the reveal as a quote of the teaser, and answer the 5 comments (Dec 16)",
-   "result": "The reveal went out on Dec 16 and ran at 3.09x. The teaser it followed ran at 2.92x with 8 comments. This was the best X result of the week."
+   "move": "Dec 17: Post the reveal as a quote of the teaser on @1clawAI and answer all 7 comments",
+   "result": "Done. The Santa post reached 408 views and 1.17 lift, the best X post that day. But @1clawAI is down 7 followers this week, so it did not hold contest followers."
   },
   {
-   "move": "Pin a question comment on the encryption Short on YouTube (Dec 16)",
-   "result": "The tracker doesn't show pinned comments or Short comment counts, so I can't grade this."
+   "move": "Dec 17 and Dec 19: Record a short follow up to the API key Short",
+   "result": "Did not happen. There has been no new YouTube upload since Dec 18. Today's move replaces it with the regulation topic, which has 1.5 times the views."
   },
   {
-   "move": "Answer yesterday's Origami reply and compare this week's opener with the prior week's (Dec 16)",
-   "result": "Can't confirm the reply was answered. The comparison shows reach up 55% while positive replies fell from 4 to 3. Today's opener move acts on that."
+   "move": "Dec 18: Find out why nothing posted on Dec 17 and 18",
+   "result": "Resolved. Posts from those days now show up (4 on @1clawAI on Dec 17, 2 on Dec 18), so it was tracker lag, not failed posts. The same lag looks like it is hitting X and LinkedIn data today."
   },
   {
-   "move": "Post the reveal as a quote of the teaser on @1clawAI and answer all 7 comments (Dec 17)",
-   "result": "The Dec 17 Santa follow up reached 408 views with 4 comments. @1clawAI followers still fell by 5 this week."
+   "move": "Dec 17 and Dec 18: Answer the Origami replies, positive ones first",
+   "result": "Probably done. Replies rose to 13 this week from 9, and 4 meetings are on the calendar. Positive replies stayed flat at 3."
   },
   {
-   "move": "Answer yesterday's positive Origami reply, then switch the opener back to the one that ran Dec 3 to 10 (Dec 17)",
-   "result": "Too early to tell. No positive replies came in yesterday, and 4 meetings are booked."
+   "move": "Dec 18: Pin the Santa reveal on @1clawAI and add a reply that gives people a reason to follow",
+   "result": "No visible effect. @1clawAI was flat yesterday and is down 7 this week."
   },
   {
-   "move": "Record a short follow up to the API key Short and post it to YouTube first (Dec 17)",
-   "result": "Didn't happen, because no YouTube post has gone up since Dec 16. It's back on today's list."
+   "move": "Dec 19: Clear the 3 Origami approvals and swap out the two weak openers",
+   "result": "Did not happen. Approvals grew to 13 and people reached fell to 0 yesterday. Repeated today because it blocks all outreach."
   },
   {
-   "move": "Find out why nothing posted on Dec 17 and 18 (Dec 18)",
-   "result": "Dec 17 did post (4 X posts and 1 TikTok). Dec 18 and 19 are still at zero, so the problem isn't fixed."
-  },
-  {
-   "move": "Answer all 7 Origami replies from yesterday, the 2 positive ones first (Dec 18)",
-   "result": "2 more replies came in yesterday, none positive. 4 calls are on the calendar (Hamza, Khoi, Franciscus, Chris), so the earlier positive replies may have converted."
-  },
-  {
-   "move": "Pin the Santa reveal on @1clawAI and add a reply that gives people a reason to follow (Dec 18)",
-   "result": "No sign it moved anything. @1clawAI followers were flat yesterday and down 5 for the week."
+   "move": "Dec 19: Write and schedule one LinkedIn post on your personal account for Monday 8am",
+   "result": "Too early to tell. It goes out today, and the tracker currently shows no LinkedIn view counts."
   }
  ],
- "dashboard_idea": "Add a missed slot alert. For each automated slot (X Mon/Wed/Fri 1pm PT and the daily LinkedIn flow), mark it red on the dashboard and send Kevin a ping if no post shows up within 2 hours of the scheduled time. That would have caught Dec 18 on the same day instead of two days later.",
- "watch": "The number of posts tomorrow (Monday). Progress means at least 2: the 1pm X post from the queue plus a LinkedIn post. If either is missing, the automation is still broken and needs a proper fix, not a manual workaround."
+ "dashboard_idea": "Add a 'last successful sync' time for each platform next to its numbers, and blank the day out instead of showing 0 when the sync is stale. Today every X post shows 0 views gained and LinkedIn shows no views at all, so you can't tell a real drop from a missing sync. Also show how many days the oldest Origami approval has been waiting, so a backlog is visible before outreach stops.",
+ "watch": "Origami people reached tomorrow. Progress is 11 or more, back to the 7 day pace, with no approvals older than 1 day."
 }
