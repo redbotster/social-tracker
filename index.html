@@ -793,7 +793,7 @@
     [["Report clicks", tot], ["From LinkedIn", liC], ["From Origami", tot - liC], ["Placements", (r.placements || []).length]].forEach(([l, v]) => {
       const d = document.createElement("div"); d.className = "kpi"; const a = document.createElement("div"); a.className = "k"; a.textContent = l;
       const b = document.createElement("div"); b.className = "v"; b.textContent = fmt.format(v); d.append(a, b); kp.appendChild(d); });
-    fill("t-rep-clicks", cl.length ? cl.map(c => [td(c.where || c.head || c.tag), td(c.source + " " + c.medium), td(n(c.clicks), "n"), td(c.first), td(c.last)])
+    fill("t-rep-clicks", cl.length ? cl.map(c => [td(c.where || c.head || c.tag), td(c.source + " " + c.medium + (c.target && c.target !== "report" ? " → " + c.target.replace(/_/g, "/") : "")), td(n(c.clicks), "n"), td(c.first), td(c.last)])
                                     : [[td("No clicks yet."), td(""), td(""), td(""), td("")]]);
     const li = r.linkedin || {};
     fill("t-rep-li", [[td("With report link"), td(n(li.with_n), "n"), td(n(li.with_likes), "n"), td(n(li.with_comments), "n")],
