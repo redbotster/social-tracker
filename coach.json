@@ -1,90 +1,90 @@
 {
- "date": "2026-12-22",
- "data_date": "2026-12-22",
- "headline": "YouTube Shorts are where almost all of your reach comes from, and the new Short asking who is responsible for AI agents got 1,104 views on day one, so today's best use of time is that video's comments and fixing its title.",
- "read": "Views fell 27% and posts fell 56% because yesterday was a Tuesday. The X queue doesn't post on Tuesdays, and the LinkedIn views count is 0 because LinkedIn views aren't being collected, not because the posts got no views. YouTube brought in 1,130 of the 1,308 views and 17 of the 34 new followers this week, with the 1Claw LinkedIn page adding 14. @1clawAI on X lost 6. Leads are clearly up: 16 replies and 5 positive replies in the last 7 days, against 5 and 1 the week before, and there are 4 meetings on the calendar.",
+ "date": "2026-12-23",
+ "data_date": "2026-12-23",
+ "headline": "No post went out anywhere yesterday, a Wednesday when the X queue and the founder brief should both have posted, and X shows zero even on old posts. Most of the 85% drop in views is missing posts and possibly missing data, not weak content.",
+ "read": "Views fell to 276 against a 1,836 average, and all of them came from Kevin's two Shorts platforms (YouTube 121, TikTok 155). X shows 0 views and 0 engagement, even on old posts, so the X data most likely did not update, and no LinkedIn founder brief post was logged either. The real signal is followers: YouTube is up 17 this week (+4 yesterday), more than every other account combined. The 'Who is responsible' Short is still climbing (+97 on YouTube, +75 on TikTok yesterday).",
  "wins": [
   {
-   "what": "The YouTube Short asking who is responsible for AI agents got 1,104 views, 23 likes and 2 comments in its first day. That's already close to the regulation Short's 1,369 views after 5 days.",
-   "why_it_worked": "It asks one clear question with no single right answer, and it's on the one platform where your Shorts reliably get about 1,000 views. The TikTok version also got 10 likes on 167 views, which is your best like rate there this week.",
+   "what": "The 'Who is responsible for the actions of their AI agents' Short reached 1,201 YouTube views with 23 likes and 3 comments, plus 242 TikTok views with 19 likes. It gained the most views of any post yesterday on both platforms.",
+   "why_it_worked": "It asks a simple opinion question about accountability that anyone can answer without security knowledge. On TikTok it got 19 likes from 242 views, about 8%, the best like rate on that account this week.",
    "url": "https://www.youtube.com/shorts/idNofWaKmds"
   },
   {
-   "what": "The ARTEX LinkedIn post from Dec 21 got 5 likes and 3 comments. That's the most comments of any of your recent LinkedIn posts.",
-   "why_it_worked": "The first sentence names a tool, a victim and what was taken (Julia's CI, AWS keys, PyPI tokens). That's exactly the 'company plus what it did' opener the weekly briefing says wins on LinkedIn.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_an-ai-pentest-tool-called-artex-attacked-activity-7540765229505359873-UvmZ"
+   "what": "Origami had its best week: 17 replies and 5 positive replies from 102 people, against 6 and 2 the week before. 3 meetings are on the calendar (Uwe, Olaosebikan, Chris).",
+   "why_it_worked": "Clearing the 13 approvals on Dec 20 unblocked sends, and most volume goes through the two strongest openers: the shared API keys question (36.6% reply rate) and 'Saw you've been reading up on securing AI agents' (41.7%).",
+   "url": ""
   }
  ],
  "misses": [
   {
-   "what": "The same responsibility question, posted to LinkedIn on Dec 22 with six hashtags, got 1 like. The authentication question posted to LinkedIn on Dec 20 got 0.",
-   "lesson": "A video caption copied onto LinkedIn as a bare question with a hashtag block is the exact pattern the briefing says scores zero. On LinkedIn, the question needs a real incident in the first sentence and no hashtags.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_ai-agentic-aiagents-activity-7540975383051935744-FJjg"
+   "what": "The Shorts topics posted to Kevin's LinkedIn as plain questions flopped. The authentication question got 0 likes and 0 comments (lift 0.0). The 'Who is responsible' post with 6 hashtags got 1 like, while the same topic got 23 likes on YouTube.",
+   "lesson": "On LinkedIn, a question needs an incident to anchor it, and hashtag blocks hurt reach. The ARTEX incident post got 5 likes and 3 comments the day before. If a Short topic goes to LinkedIn, open with the company and what happened.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_aiagents-auth-authentication-activity-7540492750060687360-nVPJ"
   },
   {
-   "what": "The title of the best performing video says 'actioms' instead of 'actions', on YouTube, TikTok and LinkedIn.",
-   "lesson": "A typo on a security brand's top video costs credibility with exactly the buyers you want. Read the caption once before you hit post.",
-   "url": "https://www.youtube.com/shorts/idNofWaKmds"
+   "what": "LinkedIn posts with the report link average 2.9 likes and 0.9 comments, against 4.2 and 1.1 without. The 7 posts with the link drove 11 clicks in total.",
+   "lesson": "The link seems to cost about a third of the likes in exchange for 1 or 2 clicks per post. With only 7 posts that is not proven. Keep testing, but only call it worth it if those clicks lead to replies or bookings.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_codeant-ai-published-research-on-december-activity-7541127761612967936-fTj9"
   }
  ],
  "today": [
   {
-   "move": "Fix the typo on the responsibility Short, reply to both comments and pin a follow up question",
-   "why": "This Short got 1,104 views in day one and is still early. It's the post most likely to bring new YouTube followers (you gained 4 yesterday, 17 this week), and replies plus a pinned question keep people commenting.",
-   "how": "1. In YouTube Studio, change the title to: Who is responsible for the actions of their AI agents? Remove all but two hashtags (keep agenticai and aiagents). 2. Reply to each of the 2 comments by name, in one or two sentences that agree or push back on their actual point. 3. Post this as a comment and pin it: Real scenario. Your agent deletes a production table at 2am using a key someone gave it six months ago. Who gets the call: you, the model vendor, or whoever issued the key?",
+   "move": "Spend 5 minutes checking whether Wednesday's X post and the daily LinkedIn post actually went out",
+   "why": "The tracker shows 0 posts on every platform for Dec 23, a scheduled X day with a daily LinkedIn flow. X shows 0 views even on old posts. Either the queue stalled or the scraper did, and they need different fixes.",
+   "how": "1. Open x.com/1clawAI and check for a post around 1pm PT on Dec 23. 2. Open Kevin's LinkedIn activity and check for a Dec 23 founder brief post. 3. If both posts exist, the tracker is the problem, so treat yesterday's X numbers as missing, not zero. 4. If either is missing, check that queue's run log before the next X slot on Friday Dec 25. Decide now whether you want a Christmas Day post at all.",
    "metric": "engagement"
   },
   {
-   "move": "Rewrite the text of yesterday's LinkedIn responsibility post so it opens with the ARTEX incident",
-   "why": "The bare question got 1 like. The ARTEX post that named a company got 5 likes and 3 comments. Editing the post is faster than writing a new one, and it's still under 3 days old.",
-   "how": "Edit the Dec 22 post, delete all the hashtags, and paste this: Last week an AI pentest tool called ARTEX got into Julia's GitHub Actions CI and walked out with AWS access keys and PyPI publishing tokens. Nobody typed a command. The agent just used what was in reach. So who is responsible when that happens? The person who ran the tool, the vendor who built it, or the team that left long lived keys sitting where an agent could find them? My view: the team that handed over the keys. Agents will do whatever their credentials allow. Curious where you land.",
-   "metric": "engagement"
+   "move": "Record a 45 second follow up to the 'Who is responsible' Short that opens with the ARTEX incident",
+   "why": "This Short gained more views yesterday than any other post (+97 YouTube, +75 TikTok) and has 3 YouTube comments to build on. The weekly briefing says company name openers run about 2x. YouTube is your fastest growing account (+17 followers this week).",
+   "how": "Script: 'This month an AI pentest tool called ARTEX got into Julia's GitHub Actions and walked out with AWS access keys and PyPI publishing tokens. On my last video I asked who is responsible when an agent does something like that. Here is my answer. If your agent can reach a secret, you own what it does with it. The fix is not exciting. Give each agent its own credential, scope it to one job, and make it expire. So who should be on the hook here, the team that built it, the company running it, or the model provider? Tell me below.' Title for YouTube and TikTok: 'An AI agent took AWS keys from Julia's CI. Who is responsible? #aiagents'. Post to YouTube first, then TikTok. Before you post, spell 'actions' correctly in the title.",
+   "metric": "followers"
   },
   {
-   "move": "Answer yesterday's 3 Origami replies and clear the 1 waiting approval",
-   "why": "You got 2 positive replies yesterday, and positive replies went from 1 to 5 week over week after you cleared the 13 approvals on Dec 20. That worked, so it's worth repeating. Fast answers are how these become calls; 3 meetings have already come from Origami.",
-   "how": "If they asked for a call, send: Great, here is my calendar, book.1claw.co. Pick whatever works, even 15 minutes is fine. If they didn't ask, send: Appreciate you getting back to me. How many agents do you have taking real actions today, and who holds their keys right now? For the neutral reply, ask one question about what they said. Don't pitch and don't send a link. Then approve or edit the 1 waiting message.",
+   "move": "Turn off the two weakest Origami openers, answer yesterday's 2 replies, and approve or reject the 1 waiting approval",
+   "why": "'Quick note, are all of the agents in your organization secure?' got 3 replies from 46 people (6.5%). 'Curious how you're keeping agent credentials scoped' got 1 from 16 (6.2%). The shared API keys opener gets 36.6% and 'Saw you've been reading up on securing AI agents' gets 41.7%. Answering replies quickly is the move that worked this week (replies went from 6 to 17), so it is worth doing again. The 1 approval has now been waiting three mornings in a row.",
+   "how": "In Origami, pause both weak openers and send their volume to the shared API keys opener. Reply to each of yesterday's 2 replies with: 'Thanks for getting back to me. When one of your agents needs a new key today, who sets it up, and does it ever expire, or does it just live in an env file?' Then open the approval queue and either approve or reject the one message so it stops blocking.",
    "metric": "leads"
   }
  ],
  "followup": [
   {
-   "move": "Write and schedule one LinkedIn post on your personal account for Monday 8am (Dec 19)",
-   "result": "A post went up Monday (ARTEX, 5 likes, 3 comments, the best this week). The tracker can't tell whether you wrote it or the founder brief flow did, so I can't grade it."
-  },
-  {
-   "move": "Clear the 3 Origami approvals and swap out the two weak openers (Dec 19)",
-   "result": "Approvals got cleared. Both weak openers (6.5% and 6.2% reply rates) still show in the stats, but the counts are all time, so I can't tell whether they were swapped. Check in Origami that neither is still live."
-  },
-  {
-   "move": "Record a 45 second YouTube Short that answers the API key question (Dec 19)",
-   "result": "Not done. The Shorts posted since then were about OAuth and responsibility."
-  },
-  {
    "move": "Clear all 13 Origami approvals and answer yesterday's reply (Dec 20)",
-   "result": "Done. Approvals went from 13 to 1, and replies went from 5 to 16 (positive from 1 to 5) week over week. This one worked."
+   "result": "Done, and it worked. Approvals dropped to 1, and 7 day replies rose from 6 to 17 and positives from 2 to 5."
   },
   {
-   "move": "Record a 45 second follow up to the regulation Short and post it to YouTube, then TikTok (Dec 20)",
-   "result": "Not as written. You posted the OAuth Short instead (1,017 views on YouTube, 149 on TikTok), so the habit of posting a Short every couple of days is paying off."
+   "move": "Record a 45 second follow up to the regulation Short (Dec 20)",
+   "result": "Partly done. A new Short went up the same day, but it was the OAuth Short rather than a follow up. It reached 1,025 views and 13 likes, against 1,372 views and 36 likes for the regulation Short."
   },
   {
    "move": "Answer the 2 comments on the regulation Short and pin a follow up question (Dec 20)",
-   "result": "Can't tell. The comment count is still 2, and the tracker doesn't show replies or pinned comments."
+   "result": "Can't confirm from the data. The Short still shows 2 comments, so no new conversation followed."
   },
   {
    "move": "Post the shared API key number on your personal LinkedIn by hand (Dec 21)",
-   "result": "Not done. No post like it appears. I'm dropping it rather than repeating it."
+   "result": "Not done. No such post appears in the last 3 days."
   },
   {
-   "move": "Record a 45 second follow up to the OAuth Short and post it to YouTube and TikTok (Dec 21)",
-   "result": "A different Short went up instead (responsibility, 1,104 views on YouTube on day one). It's the best result of any move this week, even though it wasn't the topic I suggested."
+   "move": "Record a 45 second follow up to the OAuth Short (Dec 21)",
+   "result": "A different Short went up instead: 'Who is responsible'. It is your best performer this week, so keeping up the cadence of a new Short every 2 days paid off even though the topic changed."
   },
   {
    "move": "Clear the 1 Origami approval, then DM 5 people who engaged with this week's posts (Dec 21)",
-   "result": "There's 1 approval waiting again, and nothing in the data shows the 5 hand sent DMs, so I can't grade this one."
+   "result": "The approval was not cleared and is still waiting. The 5 DMs can't be confirmed from the data."
+  },
+  {
+   "move": "Fix the typo on the responsibility Short, reply to both comments and pin a follow up question (Dec 22)",
+   "result": "The typo fix was not done: 'actioms' is still in the YouTube and TikTok titles. Comments rose to 3 on YouTube. It takes one minute and is folded into today's Short move."
+  },
+  {
+   "move": "Rewrite yesterday's LinkedIn responsibility post so it opens with the ARTEX incident (Dec 22)",
+   "result": "Not done. The tracked text is still the question with 6 hashtags, at 1 like. The ARTEX angle moves into today's Short instead."
+  },
+  {
+   "move": "Answer yesterday's 3 Origami replies and clear the 1 waiting approval (Dec 22)",
+   "result": "The approval is still waiting. Yesterday brought 2 replies and 0 positives, too early to tell what the answers did."
   }
  ],
- "dashboard_idea": "Add a source tag to every post (founder brief flow, video cross post, or written by Kevin) and collect Kevin's LinkedIn impressions. Right now LinkedIn views always show 0, and I can't tell which posts you wrote yourself, so I can't fairly grade the 'write a post by hand' moves or compare LinkedIn reach.",
- "watch": "Views on the YouTube responsibility Short (now 1,104). Progress means passing 1,369 by tomorrow, which would make it your top Short this month, with at least 4 comments after the pinned question."
+ "dashboard_idea": "Add a daily 'expected vs actual posts' row for each automated flow (X queue on Mon, Wed and Fri, founder brief daily on LinkedIn), plus a last updated time for each platform's data. Then a missed post and a scraper that didn't run show up as two different red flags instead of the same row of zeros.",
+ "watch": "Tomorrow, at least 1 LinkedIn founder brief post should be logged, and X should show more than 0 views on older posts. If both are still zero, a pipeline or scraper is broken and needs fixing before anything else."
 }
