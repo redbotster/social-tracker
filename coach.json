@@ -1,90 +1,89 @@
 {
- "date": "2026-12-26",
- "data_date": "2026-12-26",
- "headline": "Your YouTube Shorts are the only thing growing right now (17 of this week's 26 new followers), while Origami reached 0 people yesterday and still has 11 approvals waiting, the same 11 as on Dec 24.",
- "read": "Views fell from a 789 daily average to 20, but most of that is how we measure, not a real collapse. LinkedIn reports no view counts at all, X logged 0 posts and 0 views, and no X post shows up in the last 3 days even though Friday was a queue day. That data is either missing or the queue didn't fire, and it was Boxing Day too. The real signals are smaller: followers are up 26 this week (17 of them on YouTube), Origami replies dropped from 13 to 10 and positive replies from 3 to 2, and outreach stalled at 0 sends yesterday.",
+ "date": "2026-12-27",
+ "data_date": "2026-12-27",
+ "headline": "The Perplexity TikTok drew 355 views on its first day, about 1.9x the account's normal of roughly 185, so record a part two today while people are still watching it.",
+ "read": "Views fell 22% because nothing went out on 12/27. X takes Sundays off, but no LinkedIn post was logged either, even though that flow runs daily, so check whether it skipped or the tracker missed it. Engagement rose 42%, but 18 of the 27 came from TikTok (the Perplexity video and 'Who is responsible'). LinkedIn reports no views, so on LinkedIn we can only read likes. On leads, Origami's reply rate halved week on week (9 of 104, or 8.7%, against 13 of 79, or 16.5%), and the 11 approvals are still waiting.",
  "wins": [
   {
-   "what": "The YouTube Short 'What is public key cryptography?' has 231 views. It gained 12 yesterday, more than anything else we track, and the channel added 4 followers yesterday and 17 this week.",
-   "why_it_worked": "It's a plain explainer that answers one question people actually search for. That keeps it getting found days after posting, unlike news posts that fade in a day.",
-   "url": "https://www.youtube.com/shorts/fr_3TmN7qOQ"
+   "what": "The Perplexity hack TikTok got 355 views, 14 likes and 1 comment on day one. That is about 1.9x the account's normal of roughly 185 views.",
+   "why_it_worked": "It named a real company that people had already heard about. The generic Christmas threat video from the same week got 68.",
+   "url": "https://www.tiktok.com/@1clawai/video/7723663757284543757"
   },
   {
-   "what": "The TikTok 'Who is responsible for the actions of their AI agents?' is at 254 views with 21 likes, 1.37x the account's normal reach, and still collecting.",
-   "why_it_worked": "It asks a real accountability question about agents that people have an opinion on. The Christmas fear post had no such question.",
-   "url": "https://www.tiktok.com/@1clawai/video/7721955346956160270"
+   "what": "Kevin's 'Something is launching at 1Claw' LinkedIn post got 6 likes and 1 comment. That is his best personal post of the week, ahead of the incident posts (0 to 3 likes).",
+   "why_it_worked": "It is framed as an announcement, which the weekly briefing says runs 14% above average. It also speaks directly to people building agents, so the people who liked it are warm."
   }
  ],
  "misses": [
   {
-   "what": "The LinkedIn post 'How do you prove someone sent you a message without ever actually meeting them?' got 0 likes and 0 comments. The same caption on TikTok only reached 0.73x normal.",
-   "lesson": "Copying a TikTok caption onto LinkedIn as is breaks two rules from this week's briefing: a standalone question with no incident behind it, and a block of 5 hashtags. On LinkedIn, open with the company and what it did.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_cryptography-aiagents-infosec-activity-7541643113010782208-vVsH"
+   "what": "The Christmas TikTok 'Something malicious will attempt to steal your secrets' got 68 views, 0 likes and a lift of 0.36.",
+   "lesson": "A vague threat with no company and no number does badly on TikTok too. Name the incident in the first line, the way the Perplexity video did.",
+   "url": "https://www.tiktok.com/@1clawai/video/7723002043073350925"
   },
   {
-   "what": "The TikTok 'Something malicious will attempt to steal your secrets this Christmas' got 67 views and 0 likes.",
-   "lesson": "A vague bold claim, with no named company, number or real event, is the worst hook in the briefing data. Holiday timing didn't save it.",
-   "url": "https://www.tiktok.com/@1clawai/video/7723002043073350925"
+   "what": "The Perplexity video went up on Kevin's LinkedIn with the TikTok caption unchanged (a question plus 5 hashtags). It got 0 likes and 0 comments, while the same video did well on TikTok.",
+   "lesson": "When a video moves to LinkedIn, rewrite the caption. Put the company and what happened in sentence one, and use no hashtags.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_hack-hacks-infosec-activity-7542641401969307649-HFc-"
   }
  ],
  "today": [
   {
-   "move": "Record part two of the public key cryptography Short, built on the Eclipse Adoptium signing key leak, and post it to YouTube Shorts and TikTok",
-   "why": "The public key cryptography Short is the top view gainer and is behind 17 of this week's 26 new followers. A direct sequel gives those viewers a reason to follow. The Eclipse Adoptium story is already in your feed (Dec 25 LinkedIn post) and gets its 2 report clicks, so it's tested material.",
-   "how": "Shoot one take, about 45 seconds. Script: 'Eclipse Adoptium disclosed that two of its CI bot accounts printed a signing key into public GitHub Actions logs. In my last video I explained public key cryptography. Here is why this leak matters. A signing key is the private half. Whoever holds it can sign software, and your computer will trust it as the real thing. Print it in a public log, and anyone who reads that log can sign as you. Now think about AI agents. They hold keys too. API keys, tokens, signing keys. If an agent can read a key, it can leak it, in a log, a prompt, or an error message. The fix is agents that can use a key without ever seeing it. That is the next video. Follow so you catch it.' YouTube title: 'Eclipse Adoptium leaked a signing key. What does that mean?' TikTok caption: 'Eclipse Adoptium leaked a signing key in public CI logs. Here is what a signing key actually is. #cryptography #aiagents'",
+   "move": "Record a 40 second part two of the Perplexity video and post it to TikTok and YouTube Shorts",
+   "why": "The Perplexity TikTok got 355 views in a day against a normal of about 185. Named incidents are the only TikTok format above normal this week ('Who is responsible' is also at 1.47 lift). YouTube added 17 subscribers this week, the most of any account, so Shorts are where followers are coming from.",
+   "how": "Script to read to camera: 'Part two of the Perplexity hack. Perplexity published details of an autonomous AI agent that ran against them and two others. Here is what most people missed. An agent like that does not need to break in. It just needs one key that works. If all your agents share one API key, one leak hands over everything. Give every agent its own credential, scope it to the one job it does, and make it expire. Then a stolen key opens one door, not all of them. So tell me in the comments: are your agents on shared keys, or does each one get its own?' TikTok caption: 'Perplexity hack part two: one key per agent #aiagents #infosec'. Use the same caption on YouTube with no hashtags.",
    "metric": "followers"
   },
   {
-   "move": "Reply to the one commenter on the Anthropic password saving post and add the tracked report link as a comment",
-   "why": "This Dec 24 post is the only recent LinkedIn post with a comment (1 like, 1 comment), and there's no report link on it. Every founder brief post with the link has pulled about 2 report clicks, and answering the commenter keeps the thread going.",
-   "how": "Reply to the commenter: 'Thanks for jumping in. The part I keep thinking about is where that saved password lives once the agent has it. One login per site works for a person. For a team running many agents, each one should get its own scoped credential, and you want a record every time it gets used. How are you handling that today?' Then add a separate comment on the post: 'We track incidents like this one in our AI agent threat report, updated as new ones land: https://book.1claw.co/r/mxysZt'",
-   "metric": "report clicks"
+   "move": "DM everyone who liked the launch teaser and reply to its one comment",
+   "why": "This is Kevin's best LinkedIn post of the week (6 likes, 1 comment), and those people raised their hand themselves. The shared API keys line is your most proven opener, with 29 replies from 77 messages (37.7%). Origami's reply rate has halved this week, so warm manual DMs are the cheapest way to get replies.",
+   "how": "Open the post, click the likes and send each person: 'Hey {first name}, thanks for the like on my launch post. Random question I have been asking people building with AI: are your agents running on shared API keys, or does each one get its own?' Then reply to the commenter: 'Thanks {first name}. It goes live in the next few days and I will tag you when it is out.' Don't include a link or a pitch.",
+   "metric": "leads"
   },
   {
-   "move": "Change the opener on the 'Security leaders who reacted to AI agent posts' play to its best performing line, then rewrite and send the 11 held approvals with it",
-   "why": "The play sent 52 messages this week and got only 2 replies (under 4%). Its own opener 'Saw you've been reading up on securing AI agents' replied at 41.7% (5 of 12, a small sample). The 'shared API keys' question replied at 37.7% across 77 sends. The 11 approvals have sat since Dec 24 and outreach reached 0 people yesterday. Clearing them was the Dec 24 move and it didn't happen. I'm folding it in here because it's the one thing stopping sends.",
-   "how": "In Origami, open the play 'Security leaders who reacted to AI agent posts' and set the first message to: 'Saw you've been reading up on securing AI agents. Random question: are your agents running on shared API keys right now, or does each one get its own?' Then open the approvals queue. In any of the 11 that open with 'Quick note, are all of the agents in your organization secure?' or 'Curious how you're keeping agent credentials scoped', replace the opener with the line above and approve. Skip any that pitch or include a booking link.",
-   "metric": "leads"
+   "move": "Edit the caption on the Perplexity video post on Kevin's LinkedIn",
+   "why": "It got 0 likes because the caption breaks two rules from the weekly briefing: a question with no anchor and 3+ hashtags. Posts that name the company and what it did in sentence one are what drive your top LinkedIn results. It takes 5 minutes and the video is already there.",
+   "how": "Click the three dots, then Edit post, and replace the whole caption with: 'Perplexity published details of an autonomous AI agent that ran against them and two other companies. In this video I walk through what happened and the one control that limits the damage: every agent gets its own scoped credential, so one compromised agent cannot reach everything else. Are your agents on shared keys or their own?'",
+   "metric": "engagement"
   }
  ],
  "followup": [
   {
-   "move": "Dec 23: Check whether Wednesday's X post and the daily LinkedIn post went out",
-   "result": "LinkedIn posted daily. No X post shows up anywhere in the last 3 days, including Friday's queue slot, so either the queue didn't fire or X data stopped updating. Still unresolved."
+   "move": "Clear the 11 Origami approvals, swapping weak openers for the two best ones (12/24)",
+   "result": "Not done. 11 approvals are still waiting four days later, and the reply rate fell from 16.5% to 8.7%. This is the third time it has come up, so I am not repeating it. Either approve them as they are or switch the play to auto send, so they stop sitting there."
   },
   {
-   "move": "Dec 23: Record a 45 second follow up to 'Who is responsible' opening with ARTEX",
-   "result": "Didn't happen. No ARTEX video on TikTok or YouTube. Dropping it. Today's Short continues the series that's actually growing."
+   "move": "Add a first comment with the tracked report link to the ARTEX post and reply to its 3 commenters (12/24)",
+   "result": "No ARTEX click shows up in the click log, so it was either not done or it produced nothing."
   },
   {
-   "move": "Dec 23: Turn off the two weakest Origami openers, answer 2 replies, clear 1 approval",
-   "result": "Can't tell from the data. Approvals went from 1 to 11 instead of down, and replies fell from 13 to 10 week over week."
+   "move": "Record one 40 second Short on ARTEX and post it to YouTube and TikTok (12/24)",
+   "result": "Not done. Kevin recorded the Perplexity video instead, and it did 1.9x normal. Recording itself works, so pick the topic people are already searching for."
   },
   {
-   "move": "Dec 24: Clear the 11 Origami approvals",
-   "result": "Didn't happen. Still 11 waiting, and 0 people were reached yesterday. Folded into today's third move."
+   "move": "Pin a follow up question on the public key cryptography Short (12/25)",
+   "result": "The tracker can't show this, since there is no per-Short data for YouTube. Too early to tell."
   },
   {
-   "move": "Dec 24: Add a tracked report link comment to the ARTEX post and reply to its 3 commenters",
-   "result": "No ARTEX tag in the click data, so no clicks were recorded from it. Most likely it didn't happen."
+   "move": "Upload the 'Who is responsible' video natively to @DevSecOpz on X (12/25)",
+   "result": "Not done. X shows 0 posts and 0 engagement, and @DevSecOpz is flat at 1253 for the week."
   },
   {
-   "move": "Dec 24: Record a 40 second ARTEX Short for YouTube and TikTok",
-   "result": "Didn't happen. Nothing posted to either account after Dec 24."
+   "move": "DM the 5 people who engaged with the CodeAnt Sysbox post (12/25)",
+   "result": "Manual DMs aren't tracked, and replies didn't rise this week. Too early to tell."
   },
   {
-   "move": "Dec 25: Pin a follow up question on the public key cryptography Short",
-   "result": "Too early to tell. YouTube comment counts don't come through in the tracker, but the Short did gain 12 views and the channel 4 followers yesterday."
+   "move": "Record part two of the public key cryptography Short on the Eclipse Adoptium leak (12/26)",
+   "result": "Not done. No new TikTok or YouTube video was posted on 12/27. Today's Perplexity part two takes its place."
   },
   {
-   "move": "Dec 25: Upload 'Who is responsible' natively to @DevSecOpz on X",
-   "result": "No X post shows up and @DevSecOpz is at 0 new followers this week, so it most likely didn't happen."
+   "move": "Reply to the commenter on the Anthropic password saving post and add the tracked report link (12/26)",
+   "result": "The post still has 1 comment and no click has come from it. Most likely not done."
   },
   {
-   "move": "Dec 25: DM the 5 people who engaged with the CodeAnt Sysbox post",
-   "result": "Too early to tell. We don't track manual LinkedIn DMs, and Origami shows 0 replies yesterday."
+   "move": "Change the opener on 'Security leaders who reacted to AI agent posts', then rewrite and send the 11 held approvals (12/26)",
+   "result": "Not done. Approvals are still at 11, and the play got 2 replies from 52 messages this week."
   }
  ],
- "dashboard_idea": "Add a per platform data freshness check plus a 'scheduled vs actually published' row for the X queue. Right now X shows 0 posts with no way to tell whether the queue failed or the data feed broke. LinkedIn views are null on every post, so the headline views number swings on X alone and gives false alarms like today's 97% drop.",
- "watch": "Origami people reached tomorrow. It was 0 yesterday against about 15 a day over the last week. Progress means back to 15 or more, with approvals waiting below 11."
+ "dashboard_idea": "Track views per YouTube Short. @kevinjonescreates gained 4 subscribers yesterday and 17 this week, but the tracker only saw 2 views (on the March demo video). We can't tell which Short is bringing in subscribers or check whether Short moves like the pinned question did anything.",
+ "watch": "Views on the Perplexity part two TikTok 24 hours after posting. Above 250 (about 1.35x the normal of roughly 185) means named incident follow ups are worth doing every week."
 }
