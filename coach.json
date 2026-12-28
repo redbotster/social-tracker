@@ -1,89 +1,9 @@
 {
- "date": "2026-12-27",
- "data_date": "2026-12-27",
- "headline": "The Perplexity TikTok drew 355 views on its first day, about 1.9x the account's normal of roughly 185, so record a part two today while people are still watching it.",
- "read": "Views fell 22% because nothing went out on 12/27. X takes Sundays off, but no LinkedIn post was logged either, even though that flow runs daily, so check whether it skipped or the tracker missed it. Engagement rose 42%, but 18 of the 27 came from TikTok (the Perplexity video and 'Who is responsible'). LinkedIn reports no views, so on LinkedIn we can only read likes. On leads, Origami's reply rate halved week on week (9 of 104, or 8.7%, against 13 of 79, or 16.5%), and the 11 approvals are still waiting.",
- "wins": [
-  {
-   "what": "The Perplexity hack TikTok got 355 views, 14 likes and 1 comment on day one. That is about 1.9x the account's normal of roughly 185 views.",
-   "why_it_worked": "It named a real company that people had already heard about. The generic Christmas threat video from the same week got 68.",
-   "url": "https://www.tiktok.com/@1clawai/video/7723663757284543757"
-  },
-  {
-   "what": "Kevin's 'Something is launching at 1Claw' LinkedIn post got 6 likes and 1 comment. That is his best personal post of the week, ahead of the incident posts (0 to 3 likes).",
-   "why_it_worked": "It is framed as an announcement, which the weekly briefing says runs 14% above average. It also speaks directly to people building agents, so the people who liked it are warm."
-  }
- ],
- "misses": [
-  {
-   "what": "The Christmas TikTok 'Something malicious will attempt to steal your secrets' got 68 views, 0 likes and a lift of 0.36.",
-   "lesson": "A vague threat with no company and no number does badly on TikTok too. Name the incident in the first line, the way the Perplexity video did.",
-   "url": "https://www.tiktok.com/@1clawai/video/7723002043073350925"
-  },
-  {
-   "what": "The Perplexity video went up on Kevin's LinkedIn with the TikTok caption unchanged (a question plus 5 hashtags). It got 0 likes and 0 comments, while the same video did well on TikTok.",
-   "lesson": "When a video moves to LinkedIn, rewrite the caption. Put the company and what happened in sentence one, and use no hashtags.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_hack-hacks-infosec-activity-7542641401969307649-HFc-"
-  }
- ],
- "today": [
-  {
-   "move": "Record a 40 second part two of the Perplexity video and post it to TikTok and YouTube Shorts",
-   "why": "The Perplexity TikTok got 355 views in a day against a normal of about 185. Named incidents are the only TikTok format above normal this week ('Who is responsible' is also at 1.47 lift). YouTube added 17 subscribers this week, the most of any account, so Shorts are where followers are coming from.",
-   "how": "Script to read to camera: 'Part two of the Perplexity hack. Perplexity published details of an autonomous AI agent that ran against them and two others. Here is what most people missed. An agent like that does not need to break in. It just needs one key that works. If all your agents share one API key, one leak hands over everything. Give every agent its own credential, scope it to the one job it does, and make it expire. Then a stolen key opens one door, not all of them. So tell me in the comments: are your agents on shared keys, or does each one get its own?' TikTok caption: 'Perplexity hack part two: one key per agent #aiagents #infosec'. Use the same caption on YouTube with no hashtags.",
-   "metric": "followers"
-  },
-  {
-   "move": "DM everyone who liked the launch teaser and reply to its one comment",
-   "why": "This is Kevin's best LinkedIn post of the week (6 likes, 1 comment), and those people raised their hand themselves. The shared API keys line is your most proven opener, with 29 replies from 77 messages (37.7%). Origami's reply rate has halved this week, so warm manual DMs are the cheapest way to get replies.",
-   "how": "Open the post, click the likes and send each person: 'Hey {first name}, thanks for the like on my launch post. Random question I have been asking people building with AI: are your agents running on shared API keys, or does each one get its own?' Then reply to the commenter: 'Thanks {first name}. It goes live in the next few days and I will tag you when it is out.' Don't include a link or a pitch.",
-   "metric": "leads"
-  },
-  {
-   "move": "Edit the caption on the Perplexity video post on Kevin's LinkedIn",
-   "why": "It got 0 likes because the caption breaks two rules from the weekly briefing: a question with no anchor and 3+ hashtags. Posts that name the company and what it did in sentence one are what drive your top LinkedIn results. It takes 5 minutes and the video is already there.",
-   "how": "Click the three dots, then Edit post, and replace the whole caption with: 'Perplexity published details of an autonomous AI agent that ran against them and two other companies. In this video I walk through what happened and the one control that limits the damage: every agent gets its own scoped credential, so one compromised agent cannot reach everything else. Are your agents on shared keys or their own?'",
-   "metric": "engagement"
-  }
- ],
- "followup": [
-  {
-   "move": "Clear the 11 Origami approvals, swapping weak openers for the two best ones (12/24)",
-   "result": "Not done. 11 approvals are still waiting four days later, and the reply rate fell from 16.5% to 8.7%. This is the third time it has come up, so I am not repeating it. Either approve them as they are or switch the play to auto send, so they stop sitting there."
-  },
-  {
-   "move": "Add a first comment with the tracked report link to the ARTEX post and reply to its 3 commenters (12/24)",
-   "result": "No ARTEX click shows up in the click log, so it was either not done or it produced nothing."
-  },
-  {
-   "move": "Record one 40 second Short on ARTEX and post it to YouTube and TikTok (12/24)",
-   "result": "Not done. Kevin recorded the Perplexity video instead, and it did 1.9x normal. Recording itself works, so pick the topic people are already searching for."
-  },
-  {
-   "move": "Pin a follow up question on the public key cryptography Short (12/25)",
-   "result": "The tracker can't show this, since there is no per-Short data for YouTube. Too early to tell."
-  },
-  {
-   "move": "Upload the 'Who is responsible' video natively to @DevSecOpz on X (12/25)",
-   "result": "Not done. X shows 0 posts and 0 engagement, and @DevSecOpz is flat at 1253 for the week."
-  },
-  {
-   "move": "DM the 5 people who engaged with the CodeAnt Sysbox post (12/25)",
-   "result": "Manual DMs aren't tracked, and replies didn't rise this week. Too early to tell."
-  },
-  {
-   "move": "Record part two of the public key cryptography Short on the Eclipse Adoptium leak (12/26)",
-   "result": "Not done. No new TikTok or YouTube video was posted on 12/27. Today's Perplexity part two takes its place."
-  },
-  {
-   "move": "Reply to the commenter on the Anthropic password saving post and add the tracked report link (12/26)",
-   "result": "The post still has 1 comment and no click has come from it. Most likely not done."
-  },
-  {
-   "move": "Change the opener on 'Security leaders who reacted to AI agent posts', then rewrite and send the 11 held approvals (12/26)",
-   "result": "Not done. Approvals are still at 11, and the play got 2 replies from 52 messages this week."
-  }
- ],
- "dashboard_idea": "Track views per YouTube Short. @kevinjonescreates gained 4 subscribers yesterday and 17 this week, but the tracker only saw 2 views (on the March demo video). We can't tell which Short is bringing in subscribers or check whether Short moves like the pinned question did anything.",
- "watch": "Views on the Perplexity part two TikTok 24 hours after posting. Above 250 (about 1.35x the normal of roughly 185) means named incident follow ups are worth doing every week."
+ "date": "2026-12-28",
+ "data_date": "2026-12-28",
+ "headline": "Coach could not write today's advice (the AI step failed), here are the numbers. The cause is in announce.log.",
+ "read": "",
+ "today": [],
+ "watch": "",
+ "dashboard_idea": ""
 }
