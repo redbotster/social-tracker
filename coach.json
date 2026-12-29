@@ -1,9 +1,90 @@
 {
  "date": "2026-12-29",
  "data_date": "2026-12-29",
- "headline": "Coach could not write today's advice (the AI step failed), here are the numbers. The cause is in announce.log.",
- "read": "",
- "today": [],
- "watch": "",
- "dashboard_idea": ""
+ "headline": "RedClaw went live only on the 1Claw company page, where it got 3 likes, while Kevin's personal teaser for it ran at 2.67x normal. Post the launch on Kevin's own LinkedIn today so the people who saw the teaser see the launch.",
+ "read": "Views fell 63%, but much of that is missing data and not a real drop. LinkedIn reports no views, and X shows 0 views and 0 follower change on both accounts for the whole week, which looks like the X collector stopped. So the real numbers are only TikTok (144) and YouTube (62). Followers grew by 33 this week, and YouTube brought in 17 of them, so it is the account growing fastest. Leads got worse: 7 replies and 1 positive reply in the last 7 days, against 18 and 5 the week before. That fits where the sends went: 62 of the 95 went to the 'More people like Competitors' post engagers' play, which has a 1.2% positive rate.",
+ "wins": [
+  {
+   "what": "The 'What does your AI agent have access to?' Short on @kevinjonescreates has 1,303 views and 14 likes. It gained 55 views yesterday, which is still the most of any post, three days in.",
+   "why_it_worked": "It asks the viewer a direct question about their own setup. That got about 5x the views of the explainer style public key Short (234).",
+   "url": "https://www.youtube.com/shorts/xavqoYOXQMo"
+  },
+  {
+   "what": "GitHub comments sent 15 clicks to docs.1claw.co on Dec 27 and 28. All eight tracked LinkedIn report posts together made 16 clicks over the whole month.",
+   "why_it_worked": "People reading GitHub comments are developers already looking at the problem. One useful comment at the right moment beats a feed post for clicks.",
+   "url": ""
+  }
+ ],
+ "misses": [
+  {
+   "what": "The RedClaw open source launch on the 1Claw company page got 3 likes and 0 comments. Kevin's 'Something is launching' teaser got 7 likes, 1 comment and 2.67x lift.",
+   "lesson": "Launches belong where the teaser ran. The personal page has the audience, and the company page reaches fewer people.",
+   "url": "https://www.linkedin.com/posts/1claw_we-built-a-tool-to-attack-our-own-ai-agents-activity-7543425953734053888-1g4v"
+  },
+  {
+   "what": "Two TikTok captions were copied onto Kevin's LinkedIn with a block of 5 hashtags. 'Did you follow the perplexity hack?' ran at 0.33x with 1 like. 'What is your AI leaking?' got 2 likes. The Dec 29 TikTok and LinkedIn posts went up with no caption at all.",
+   "lesson": "TikTok captions do not work on LinkedIn. A 3+ hashtag block runs 15% below normal there. A LinkedIn post needs its own first line that names something specific.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_hack-hacks-infosec-activity-7542641401969307649-HFc-"
+  }
+ ],
+ "today": [
+  {
+   "move": "Post the RedClaw launch on your personal LinkedIn",
+   "why": "Your teaser got 7 likes and 2.67x lift. The real launch on the company page got 3 likes. Announcement openers run 14% above normal. Posts with the report link average 3.0 likes against 4.1 without, so keep links out of the post body.",
+   "how": "Post this on Kevin Jones, no hashtags:\n\nWe just open sourced RedClaw.\n\nLast week I said something was launching at 1Claw. This is it. We built RedClaw to attack our own AI agents before someone else did.\n\nIt plants a canary token where your agent can see it, then tries to get the agent to leak it. If the token shows up somewhere it should not, you know exactly which prompt got through.\n\nRun it against your agent before you ship. Tell me what it catches. The repo link is in the first comment.\n\nThen put the GitHub repo link in the first comment. Reply to the one person who commented on the teaser with: \"It's live now, would love your take on it.\"",
+   "metric": "engagement"
+  },
+  {
+   "move": "Record a 30 second follow up to the 'What does your AI agent have access to?' Short and post it to YouTube Shorts and TikTok",
+   "why": "That Short has 1,303 views and still gained 55 yesterday. YouTube brought in 17 of this week's 33 new followers. A follow up gives the people watching it now a reason to subscribe.",
+   "how": "Title: How to find out what your AI agent can leak\n\nScript: \"Last week I asked what your AI agent has access to. Here's how to actually find out. We open sourced a tool called RedClaw. It hides a fake secret, called a canary token, where your agent can see it. Then it tries to trick the agent into leaking it. If the canary shows up, you found the leak before an attacker did. Link is in my profile. Follow for the live demo.\"\n\nOn TikTok, use the same title as the caption with 2 hashtags at most: #aiagents #aisecurity. While you're in TikTok, give the Dec 29 video a caption too. It went up blank.",
+   "metric": "followers"
+  },
+  {
+   "move": "Move Origami sends off the lookalike play and onto the two plays that convert",
+   "why": "In the last 7 days, 'More people like Competitors' post engagers' got 62 of 95 sends at 1.2% positive. 'Competitors' post engagers' (5.3%) got 34 and 'Security leaders who reacted to AI agent posts' (4.7%) got 20. LinkedIn room left is 0, so every send slot counts. 42 approvals are waiting.",
+   "how": "1. In Origami, hold 'More people like Competitors' post engagers'.\n2. Open the 42 waiting approvals. Reject any from the lookalike play, and any using 'Quick note, are all of the agents...' (6.5%) or 'Curious how you're keeping agent credentials scoped...' (6.2%).\n3. For the ones you keep, use this opener:\n\nSaw you've been reading up on securing AI agents. Random question I've been asking people building with them: are your agents running on shared API keys, or does each one get its own?\n\n4. Reply to yesterday's one positive reply before you do anything else.",
+   "metric": "leads"
+  }
+ ],
+ "followup": [
+  {
+   "move": "Pin a follow up question on the public key cryptography Short",
+   "result": "Can't tell. The tracker doesn't collect YouTube comments. The Short gained 3 views yesterday (234 total)."
+  },
+  {
+   "move": "Upload the 'Who is responsible' video natively to @DevSecOpz on X",
+   "result": "No sign it happened. There's no X post in the last 3 days and @DevSecOpz is at 0 new followers for the week. X data also looks stale."
+  },
+  {
+   "move": "DM the 5 people who engaged with the CodeAnt Sysbox post",
+   "result": "Can't verify from the data. That post still leads the report links with 3 clicks, but none after Dec 27."
+  },
+  {
+   "move": "Record part two of the public key cryptography Short, built on the Eclipse Adoptium signing key leak",
+   "result": "Didn't happen. None of the videos from the last 3 days is on this topic."
+  },
+  {
+   "move": "Reply to the commenter on the Anthropic password saving post and add the tracked report link",
+   "result": "Can't verify. No new LinkedIn report clicks were recorded after Dec 27."
+  },
+  {
+   "move": "Change the opener on 'Security leaders who reacted to AI agent posts' and send the 11 held approvals",
+   "result": "Only partly done, if at all. Held approvals grew from 11 to 42, and the play sent just 20 this week with 2 replies. Today's Origami move replaces it."
+  },
+  {
+   "move": "Record a 40 second part two of the Perplexity video for TikTok and YouTube Shorts",
+   "result": "Too early to tell. A TikTok with no caption went up Dec 29 (112 views) and may be it. It needs a caption."
+  },
+  {
+   "move": "DM everyone who liked the launch teaser and reply to its one comment",
+   "result": "Can't verify. Origami shows 1 reply and 1 positive reply yesterday, but nothing links them to the teaser."
+  },
+  {
+   "move": "Edit the caption on the Perplexity video post on Kevin's LinkedIn",
+   "result": "Probably not done. The tracker still shows the original caption with 5 hashtags, at 0.33x lift and 1 like."
+  }
+ ],
+ "dashboard_idea": "Show a 'last successful fetch' time for each platform and flag any platform with 0 views and 0 follower change for 2 or more days. Right now X shows 0 everywhere, LinkedIn never reports views, and the overall view numbers look like a 63% crash when part of it is just missing data.",
+ "watch": "Likes on the RedClaw post on Kevin's LinkedIn by tomorrow morning. Beating the teaser's 7 likes and 1 comment would show the personal page is the right place to launch from."
 }
