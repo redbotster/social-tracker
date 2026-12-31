@@ -1,90 +1,90 @@
 {
- "date": "2026-12-30",
- "data_date": "2026-12-30",
- "headline": "The RedClaw launch post on @1clawAI is still gaining 1,248 views a day, but Origami replies fell from 19 to 5 week over week, so today is about turning launch attention into conversations.",
- "read": "Views were 2,318 against a 1,352 average and engagements were 82 against 41. Most of that came from the RedClaw launch post, which accounts for 1,248 of the 1,916 X views, plus a TikTok that pulled 44 engagements on only 378 views. The 7 day averages still include the Dec 19 to 28 X data gap and its catch up on Dec 29, so treat these comparisons loosely. Posts show 0 because nothing went out yet today and the Wednesday X post fires at 1pm PT. LinkedIn shows 0 views because LinkedIn doesn't report views, not because reach dropped. Followers rose 14 on the day and 60 on the week, led by @1clawAI (+19 week) and YouTube (+17 week), while @DevSecOpz was flat.",
+ "date": "2026-12-31",
+ "data_date": "2026-12-31",
+ "headline": "Origami replies fell from 19 to 4 week over week while 90 approvals sit unsent, so clearing that queue is the most valuable 20 minutes today.",
+ "read": "Views were 2,525 against a 1,644 average (up 54%) and engagements were 155 against 49.7. Almost all of it came from X (2,296 views, 107 engagements), where the RedClaw launch is still adding about 400 views a day and the two Dec 30 Base ranking posts added roughly 850 more. The 7 day averages still include the Dec 19 to 28 X data gap and its Dec 29 catch up, so treat these comparisons loosely. LinkedIn shows 0 views because the tracker does not pull LinkedIn impressions, not because nobody saw the posts. The real drop is in leads: 66 people reached and 4 replies this week, against 123 and 19 the week before.",
  "wins": [
   {
-   "what": "The RedClaw launch post on @1clawAI has 5,444 views, 40 likes and 5 comments, and it added 1,248 views yesterday on day 3.",
-   "why_it_worked": "It opens as an announcement, which the weekly briefing says drives the most clicks. The Dec 27 teaser ('Something special is coming this week') primed it and ran at 1.62 lift.",
+   "what": "RedClaw launch on @1clawAI: 5,845 views, 40 likes, 6 comments, lift 17.12. It is still the top gainer three days later, with 401 views added yesterday.",
+   "why_it_worked": "It used an announcement hook backed by a concrete story ('We spent months watching people try to hack our infrastructure'). That is the announcement framing the weekly briefing says drives the most reach. It also shipped something real and open source.",
    "url": "https://x.com/1clawAI/status/2137658313529577560"
   },
   {
-   "what": "The Dec 29 TikTok gained 134 views and 16 likes in its first full day. TikTok produced 44 engagements on 378 views, an 11.6% rate, compared with X at 1.8%.",
-   "why_it_worked": "This looks like the RedClaw demo Short from yesterday's move, posted while launch attention was peaking. TikTok rewards short demos far better than X does per view.",
-   "url": "https://www.tiktok.com/@1clawai/video/7724576969278508302"
+   "what": "Founder brief on Kevin's LinkedIn about Anthropic and the Claude Desktop module: 10 likes, 3 comments and 3 report clicks in about a day. That is the best founder brief this month. The other eight got 1 to 6 likes.",
+   "why_it_worked": "The first sentence names the company, the product and what happened, which matches the LinkedIn writer rule. A household name like Anthropic pulls more than an infrastructure name like Sysbox or Temurin.",
+   "url": "https://www.linkedin.com/posts/kevinjones-crypto_anthropic-disclosed-this-week-that-claude-activity-7544026496026341376-9XjG"
   }
  ],
  "misses": [
   {
-   "what": "Origami leads fell hard. People reached dropped from 123 to 80, replies from 19 to 5, and positive replies from 5 to 1. Yesterday had 4 reached and 0 replies, and approvals waiting grew from 42 to 66.",
-   "lesson": "The two plays sending the most volume, Competitors' post engagers (36 sent) and More people like them (41 sent), got 4 replies combined. Volume isn't the problem. The openers on those plays are. Unsent approvals also mean fresh prospects go stale.",
-   "url": ""
+   "what": "The RedClaw launch on the 1Claw company LinkedIn page got 3 likes and 0 comments at lift 0.75. The same launch ran at 17x on X.",
+   "lesson": "The company page has 200 followers and gained 2 this week, so it cannot carry a launch alone. The next launch should go out on Kevin's personal LinkedIn, where the Anthropic post just showed people engage.",
+   "url": "https://www.linkedin.com/posts/1claw_we-built-a-tool-to-attack-our-own-ai-agents-activity-7543425953734053888-1g4v"
   },
   {
-   "what": "Kevin's LinkedIn cross posts of 'What is your AI leaking?' and 'Something special is coming this week' both ran at 0.67 lift, with 2 and 1 likes. The RedClaw post on the 1Claw LinkedIn page got 3 likes and 0 comments.",
-   "lesson": "Both Kevin posts break the briefing rules: question or tease openers, and 5 or 6 hashtags. Captions copied from TikTok don't work on LinkedIn. The named incident post on Intel D270 did better at 1.33 lift.",
-   "url": "https://www.linkedin.com/posts/kevinjones-crypto_hack-hacks-hackers-activity-7543093515950645248-hfGl"
+   "what": "'Would you give your agent a wallet?' went out on @1clawAI with a question opener and 5 hashtags. Both are on this week's stop list. It has 282 views so far, but it is under a day old, so its reach is not settled yet.",
+   "lesson": "Check the X queue for question hooks and posts with 3 or more hashtags. Rewrite them to lead with a number or an announcement and keep two hashtags at most.",
+   "url": "https://x.com/1clawAI/status/2138428003281461461"
   }
  ],
  "today": [
   {
-   "move": "Upload the RedClaw demo Short to YouTube Shorts",
-   "why": "Yesterday's move was to post the demo to YouTube and TikTok, but only the TikTok shows in the data, where it gained 134 views in a day. YouTube is the fastest growing account at +17 followers this week, and the Dec 27 Short reached 1,323 views. The video already exists, so this is a 5 minute upload.",
-   "how": "Upload the same file to @kevinjonescreates as a Short. Title: We planted 1 canary token in our own AI agent. Then RedClaw went after it. Description: RedClaw is our open source tool for attacking your own AI agents before someone else does. Docs: docs.1claw.co #aisecurity #aiagents. Pin this comment: What would you want RedClaw to test next on your agents?",
-   "metric": "followers"
-  },
-  {
-   "move": "Add a tracked report link reply to the RedClaw launch thread and answer the new comment",
-   "why": "The launch post is still adding over 1,000 views a day but has no link to the threat report. The report gets about 2 clicks per LinkedIn post, so a post with this much reach is the best click source available today. Comments went from 4 to 5 since yesterday, so one is unanswered.",
-   "how": "Reply to your own launch post from @1clawAI with: 5,444 people have seen this since Monday. If you want the background on why we built RedClaw, our threat report covers the AI agent attacks we kept running into. https://book.1claw.co/r/mxysZt  Then reply to the newest comment directly, answering what they asked in one or two sentences.",
-   "metric": "report clicks"
-  },
-  {
-   "move": "Swap the opener on both Competitors' engager plays, then approve 20 messages from those plays only",
-   "why": "Those two plays sent 77 messages this week and got 4 replies. The shared API keys opener has a 35.7% reply rate on 84 sends, which makes it the most reliable line you have. Yesterday's move to clear all 42 approvals didn't happen, and the queue is now 66. A smaller, targeted batch is easier to finish. LinkedIn room left open shows 0, so approved messages may queue until capacity frees up.",
-   "how": "In Origami, open 'Competitors' post engagers' and 'More people like Competitors' post engagers'. Replace the opener with: Random question I've been asking people building with AI: are your agents running on shared API keys, or does each one get its own? Mine were all on one key for way too long. Then approve the first 20 waiting messages from those two plays and stop there.",
+   "move": "Clear the Origami approvals queue using the two strong openers only",
+   "why": "There are 90 approvals waiting. People reached dropped from 123 to 66 and replies from 19 to 4 week over week. The Dec 29 move to clear 42 approvals did not happen, since the queue has more than doubled. This repeats that move because the number it ties to got worse. The openers 'Quick note, are all of the agents in your organization secure?' (6.5%) and 'Curious how you're keeping agent credentials scoped' (6.2%) reply at about a sixth of the 'shared API keys' opener (35.7%).",
+   "how": "1. Open the approvals queue in Origami. Origami shows 28.8 of LinkedIn room left, so approve about 25, not all 90. 2. Start with 'Security leaders who reacted to AI agent posts'. Its 'Saw you've been reading up on securing AI agents' opener replies at 41.7%. 3. Any message that uses one of the two weak openers, edit the first line to: \"Random question I've been asking people building with AI: are your agents running on shared API keys, or does each one get its own?\" 4. Leave out any pitch or booking link.",
    "metric": "leads"
+  },
+  {
+   "move": "Reply to the 3 comments on the Anthropic post on Kevin's LinkedIn",
+   "why": "This is the best LinkedIn post this month at 10 likes, 3 comments and 3 report clicks. Replying to comments while the post is young keeps it in feeds longer, and a question back turns each commenter into a thread.",
+   "how": "Reply to each commenter by name, then paste: \"Thanks for reading this. What stuck with me is that it shipped inside an app people install on work laptops without a second thought. Does your team have any review step for desktop AI apps today, or is it still open?\" If a commenter asked a direct question, answer it in one or two plain sentences first.",
+   "metric": "engagement"
+  },
+  {
+   "move": "Quote post the RedClaw launch from @1clawAI with a number hook",
+   "why": "The launch post is still adding about 400 views a day. The experiment 'Run 8 product feature posts on X that open with a specific number' has 0 posts tried after 2 days. Number hooks doubled baseline this month with a 56% hit rate. This is a new account and angle, not a repeat of the Dec 29 @DevSecOpz quote post.",
+   "how": "Check the current view count on the launch post first and use that number. Quote post from @1clawAI and paste: \"5,845 views in three days for RedClaw, our open source tool that attacks your own AI agents before someone else does. It plants a canary token, then tries to trick your agent into handing it over. Run it against your setup and tell us what it found.\" Do not add hashtags. Reply to anyone who answers within the hour.",
+   "metric": "followers"
   }
  ],
  "followup": [
   {
-   "move": "Dec 26: Record part two of the public key cryptography Short on the Eclipse Adoptium leak and post to YouTube Shorts and TikTok",
-   "result": "No matching video appears in the last 3 days of posts, so this most likely didn't happen. Drop it, since RedClaw is the better topic now."
+   "move": "Record a 40 second part two of the Perplexity video and post it to TikTok and YouTube Shorts (Dec 27)",
+   "result": "Partly. Two TikToks went up on Dec 29, with 253 views and 16 likes, and 263 views and 33 likes. The tracker has no captions, so we cannot confirm either was Perplexity part two. No YouTube Short shows up in the last 3 days."
   },
   {
-   "move": "Dec 26: Reply to the commenter on the Anthropic password saving post and add the tracked report link",
-   "result": "That post isn't in this data, and no click source matches it. Can't confirm."
+   "move": "DM everyone who liked the launch teaser and reply to its one comment (Dec 27)",
+   "result": "Cannot tell. The tracker does not capture X DMs or comment replies."
   },
   {
-   "move": "Dec 26: Change the opener on 'Security leaders who reacted to AI agent posts' and send the 11 held approvals",
-   "result": "The play sent 12 in the last 7 days with 1 reply, so something went out. Its best opener converts at 41.7% on 12 sends, but the sample is too small to judge the change. Too early to tell."
+   "move": "Edit the caption on the Perplexity video post on Kevin's LinkedIn (Dec 27)",
+   "result": "Cannot tell. LinkedIn post text shows only as 'Post by Kevin Jones' and there is no impression data."
   },
   {
-   "move": "Dec 27: Record a 40 second part two of the Perplexity video for TikTok and YouTube Shorts",
-   "result": "No Perplexity video shows in the last 3 days. Most likely didn't happen."
+   "move": "Reply to the 4 comments on the RedClaw launch post, then quote post it from @DevSecOpz (Dec 29)",
+   "result": "The quote post likely happened. A @DevSecOpz post went out on Dec 29 at 352 views and lift 1.76, and @DevSecOpz gained 7 followers this week. The launch now has 6 comments, but we cannot see whether Kevin replied."
   },
   {
-   "move": "Dec 27: DM everyone who liked the launch teaser and reply to its one comment",
-   "result": "The teaser now has 23 likes, 3 comments and 1.62 lift. There's no DM data to confirm the outreach, and Origami replies fell this week."
+   "move": "Clear the 42 Origami approvals and swap out the two weak openers (Dec 29)",
+   "result": "Did not happen. Approvals rose to 90 and people reached fell to 66 from 123. Repeated today."
   },
   {
-   "move": "Dec 27: Edit the caption on the Perplexity video post on Kevin's LinkedIn",
-   "result": "That post isn't in the last 3 days of data. Can't confirm."
+   "move": "Record a 40 second RedClaw demo Short and post it to YouTube Shorts and TikTok (Dec 29)",
+   "result": "TikTok probably happened, since the Dec 29 video with 33 likes is the best TikTok of the week. YouTube did not: there were 0 YouTube posts and 8 views yesterday."
   },
   {
-   "move": "Dec 29: Reply to the 4 comments on the RedClaw launch post, then quote post it from @DevSecOpz",
-   "result": "There's a Dec 29 @DevSecOpz post at 351 views and 15 likes that may be the quote post. The launch post kept climbing to 5,444 views, but @DevSecOpz gained 0 followers yesterday. Partial result."
+   "move": "Upload the RedClaw demo Short to YouTube Shorts (Dec 30)",
+   "result": "Did not happen. There are still no YouTube posts in the last 3 days. The channel gained 4 followers yesterday without a new upload, so the file is worth uploading when there is a spare five minutes."
   },
   {
-   "move": "Dec 29: Clear the 42 Origami approvals and swap out the two weak openers",
-   "result": "Didn't happen. Approvals grew to 66, yesterday reached only 4 people, and the weak openers (6.5% and 6.2%) are still listed. Today's move replaces this with a smaller, targeted version."
+   "move": "Add a tracked report link reply to the RedClaw launch thread and answer the new comment (Dec 30)",
+   "result": "No sign of it. No report clicks from an X source were logged after Dec 21."
   },
   {
-   "move": "Dec 29: Record a 40 second RedClaw demo Short and post to YouTube Shorts and TikTok",
-   "result": "The TikTok went up and gained 134 views and 16 likes in a day, which is a win. The YouTube upload is missing, so it carries into today."
+   "move": "Swap the opener on both Competitors' engager plays, then approve 20 messages from those plays only (Dec 30)",
+   "result": "Approvals happened in part. The two plays sent 34 and 20 messages this week with 1 reply each. We cannot tell whether the openers were swapped. It is too early to judge reply rate."
   }
  ],
- "dashboard_idea": "Show the live opener on each Origami play, the date it was last changed, and how old the oldest waiting approval is. Then a morning report can see whether an opener swap actually happened and whether replies moved afterward, instead of guessing from sent counts.",
- "watch": "Watch Origami replies on the two Competitors' engager plays. Progress is at least 1 reply within 48 hours of the opener swap, which would beat the current pace of 4 replies on 77 sends."
+ "dashboard_idea": "Pull LinkedIn impressions and the first line of text for every personal and company post, and pull TikTok captions. Right now LinkedIn shows 0 views and 'Post by Kevin Jones', and TikToks have no text. That makes it impossible to judge LinkedIn reach or to confirm which video a past move produced.",
+ "watch": "Origami people reached and replies. Progress tomorrow is at least 20 people reached in one day and approvals under 40, with replies back above 1 a day by the weekend."
 }
